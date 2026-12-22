@@ -115,10 +115,11 @@
     let ws;
     try { ws = new WebSocket(url); } catch (e) { this.retry(); return; }
     this.ws = ws;
-    ws.onopen = function () { self.tries = 0; self.set('online'); self.q.splice(0).forEach(function (m) { self.send(m); }); };
+    ws.onopen = function () { if (self.ws !== ws) return; self.tries = 0; self.heard = Date.now(); self.set('online'); self.q.splice(0).forEach(function (m) { self.send(m); }); };
     ws.onmessage = function (ev) {
       let m;
       try { m = JSON.parse(ev.data); } catch (e) { return; }
+      self.heard = Date.now();
       if (m.t === 'pong') return;
       if (m.t === 'error' && (m.code === 'noroom' || m.code === 'badkey')) self.stop = 'gone';
       if (m.t === 'closed') self.stop = 'ended';
@@ -131,7 +132,7 @@
       if (self.stop) { self.set(self.stop); return; }
       self.set('reconnecting'); self.retry();
     };
-    if (!this.ping) this.ping = setInterval(function () { self.send({ t: 'ping' }, true); }, 20000);
+    if (!this.ping) this.ping = setInterval(function () { if (self.ws && self.ws.readyState === 1 && Date.now() - self.heard > 50000) self.renew(); else self.send({ t: 'ping' }, true); }, 20000);
   };
   Live.prototype.retry = function () {
     const self = this;
@@ -139,8 +140,25 @@
     clearTimeout(this.again);
     this.again = setTimeout(function () { if (!self.stop && !self.ws) self.connect(); }, Math.min(7000, 500 * Math.pow(1.7, this.tries)));
   };
-  /* A phone that wakes up reconnects at once. */
-  Live.prototype.wake = function () { if (!this.stop && !this.ws) { clearTimeout(this.again); this.tries = 0; this.connect(); } };
+  /* The line looks open but nothing comes through: start again. */
+  Live.prototype.renew = function () {
+    const old = this.ws;
+    clearTimeout(this.again); clearTimeout(this.check);
+    this.ws = null; this.tries = 0;
+    if (old) try { old.close(); } catch (e) { /* already gone */ }
+    if (this.stop) return;
+    this.set('reconnecting'); this.connect();
+  };
+  /* A phone that wakes up reconnects at once, and asks for a sign of life when the line still looks open. */
+  Live.prototype.wake = function () {
+    const self = this, ws = this.ws, t = Date.now();
+    if (this.stop) return;
+    if (!ws) { this.renew(); return; }
+    if (ws.readyState !== 1) return;
+    this.send({ t: 'ping' }, true);
+    clearTimeout(this.check);
+    this.check = setTimeout(function () { if (self.ws === ws && self.heard < t) self.renew(); }, 2500);
+  };
   Live.prototype.set = function (s) { this.state = s; if (this.o.state) this.o.state(s); };
   Live.prototype.send = function (m, drop) {
     if (this.ws && this.ws.readyState === 1) { this.ws.send(JSON.stringify(m)); return true; }

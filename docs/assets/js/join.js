@@ -64,7 +64,6 @@
     if (was !== s.id + s.phase || (s.phase !== 'open' && (J.gain !== g0 || J.card !== c0))) {
       render();
       if (s.phase === 'open' && J.me) { root.scrollTo(0, 0); if (navigator.vibrate) try { navigator.vibrate(70); } catch (e) { /* not allowed */ } }
-      if (J.gain > 0 && J.me) X.play('win');
     } else { head(); tick(); }
   }
 
