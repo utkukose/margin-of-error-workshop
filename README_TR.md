@@ -52,7 +52,7 @@ Konu anlatımı ve oyunlar tek bir uygulamada ilerler. Katılımcılar karekodu 
 
 **Mesajı okumak.** Sinyalin içinde bir mesaj vardır ve salon bu mesajı harf harf tahmin eder. Bu, Shannon'un deneyidir [5]. Küçük bir harf modeli de oyuna katılır. Bu model, 1913'te Markov'un yaptığı gibi yalnızca harfleri sayarak öğrenmiştir [4]. Saymaktan bugünün dil modellerine geçiş kısadır, derin katman bu geçişi en çok olabilirlik olarak yazar.
 
-**Ne kadar emin?** Altı gök bilimi sorusu, rastgeleleştirilmiş çapraz bir düzende iki ayrı puanlama kuralıyla yanıtlanır. Yanlışın cezası, "Bilmiyorum" yanıtının sıklığını değiştirir. Dil modellerinin uydurmasının bir nedeni de aynı mekanizmadır [7]. Kalibrasyon ve Brier puanı [9], "%99,9 eminim" sözünü sınanabilir hâle getirir.
+**Ne kadar emin?** Altı gök bilimi sorusu, çapraz bir düzende iki ayrı puanlama kuralıyla yanıtlanır. Yanlışın cezası, "Bilmiyorum" yanıtının sıklığını değiştirir. Dil modellerinin uydurmasının bir nedeni de aynı mekanizmadır [7]. Kalibrasyon ve Brier puanı [9], "%99,9 eminim" sözünü sınanabilir hâle getirir.
 
 **Kaç kez denedi?** Her telefona ayrı bir kayıt ve 120 olası analiz gelir. Her katılımcı kayıtta sinyal olup olmadığına karar verir. Sonuç, analiz esnekliğini [10, 11], yüzlerce analiz çalıştıran YZ etmenlerini [12] ve alınacak önlemleri [13, 14] tartışmaya açar.
 
@@ -108,7 +108,7 @@ Seminerin sonunda katılımcıların, bir dil modelini veriden tahmin edilen bir
 |---|---|---|---|
 | Açılış | Katılım, sinyal için ilk olasılık, rastgele sayı | Dağılım, güven aralığı, ki-kare uyum testi | 14 |
 | Mesajı okumak | Shannon'un tahmin oyunu | Koşullu olasılık, Markov zinciri, entropi, en çok olabilirlik, aşırı öğrenme | 16 |
-| Ne kadar emin? | İki kuralla altı soru | Rastgeleleştirilmiş çapraz düzen, beklenen puan, kalibrasyon, Brier puanı | 15 |
+| Ne kadar emin? | İki kuralla altı soru | Çapraz düzen, beklenen puan, kalibrasyon, Brier puanı | 15 |
 | Kaç kez denedi? | Sinyal avı | p değeri, çoklu test, analiz esnekliği, ön kayıt, Bonferroni düzeltmesi | 15 |
 | Veriyi kim üretti? | Üç nesil uzaylı portresi | Sentetik veri, varyans kaybı, model çöküşü, yanlılık ve örneklem büyüklüğü | 10 |
 | Yanlılık nerede? | Gökada sayımı | Sınıflandırıcı yanlılığı, rastgele örnekleme, tahmin destekli çıkarım | 15 |

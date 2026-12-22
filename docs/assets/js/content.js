@@ -6,7 +6,7 @@
   C.L = L;
 
   C.APP = {
-    version: '1.0.1',
+    version: '1.0.2',
     name: L('Hata Payı', 'Margin of Error'),
     tagline: L('YZ yanıtı verir, istatistikçi hata payını söyler.', 'AI gives the answer. The statistician gives the margin of error.'),
     title: L('Üretken Yapay Zeka Çağında İstatistik ve Veri Bilimi', 'Statistics and Data Science in the Age of Generative Artificial Intelligence'),

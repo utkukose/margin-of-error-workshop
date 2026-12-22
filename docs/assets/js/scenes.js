@@ -49,7 +49,7 @@
       el('div.stack', [
         el('div.rowx', { style: { justifyContent: 'space-between', alignItems: 'flex-end' } }, [el('div', [el('h1', X.ui('joinTitle')), el('p.lead', X.ui('joinText'))]), el('div', { style: { textAlign: 'right' } }, [el('div.big', X.num(n)), el('div.unit', X.ui('people'))])]),
         el('div.cols.c2', { style: { gap: '1.4rem' } }, [bench('m'), bench('s')]),
-        el('p.small', T('Katılımcılar düzeylerine göre dengelenerek iki ekibe rastgele dağıtılır.', 'Participants are split into two teams at random, balanced by level.'))
+        el('p.small', T('Katılımcılar iki ekibe düzeylerine göre dengeli dağıtılır, eşitlikte kura çekilir.', 'Participants are split into two teams in balance by level, with a random draw for ties.'))
       ])]));
   } };
 

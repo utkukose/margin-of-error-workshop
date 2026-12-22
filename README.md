@@ -52,7 +52,7 @@ The lecture and the games run in one application. Participants join with their p
 
 **Reading the message.** The signal contains a message, and the room guesses it letter by letter. This is the experiment of Shannon [5]. A small letter model plays along. It has learned only by counting letters, as Markov did in 1913 [4]. The step from counting to today's language models is short, and the deep layer writes it as maximum likelihood.
 
-**How sure?** Six astronomy questions are answered under two scoring rules, in a randomised crossover design. A penalty for wrong answers changes how often people say "I don't know". The same mechanism is one reason why language models make things up [7]. Calibration and the Brier score [9] then turn "99.9% sure" into something that can be tested.
+**How sure?** Six astronomy questions are answered under two scoring rules, in a crossover design. A penalty for wrong answers changes how often people say "I don't know". The same mechanism is one reason why language models make things up [7]. Calibration and the Brier score [9] then turn "99.9% sure" into something that can be tested.
 
 **How many tries?** Every phone receives its own recording and 120 possible analyses, and each participant decides whether there is a signal. The result opens the discussion on analytic flexibility [10, 11], on AI agents that run hundreds of analyses [12] and on the safeguards [13, 14].
 
@@ -108,7 +108,7 @@ By the end of the seminar, participants are expected to explain a language model
 |---|---|---|---|
 | Opening | Joining, a first probability for the signal, a random number | Distribution, confidence interval, chi-square goodness of fit | 14 |
 | Reading the message | Shannon's guessing game | Conditional probability, Markov chain, entropy, maximum likelihood, overfitting | 16 |
-| How sure? | Six questions under two rules | Randomised crossover design, expected score, calibration, Brier score | 15 |
+| How sure? | Six questions under two rules | Crossover design, expected score, calibration, Brier score | 15 |
 | How many tries? | Signal hunt | p-value, multiple testing, analytic flexibility, preregistration, Bonferroni correction | 15 |
 | Who made the data? | Alien portraits over three generations | Synthetic data, loss of variance, model collapse, bias and sample size | 10 |
 | Where is the bias? | Counting galaxies | Classifier bias, random sampling, prediction-powered inference | 15 |

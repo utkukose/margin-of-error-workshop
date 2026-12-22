@@ -125,6 +125,8 @@ The guide gives away the end of the story. It should not be shared with particip
 
 **Are the 120 analyses independent?** No, they share the same data. The chance of at least one false alarm is therefore about 70% by simulation and not 99.8%. The deep layer of "What the hunt found" explains this.
 
+**Is the assignment to teams random?** Not fully. It resembles minimisation: The levels are kept in balance across the two teams, and ties are broken by a random draw.
+
 **Is there a carry-over effect in the crossover design?** It is expected to be small, because the rule is written above every question, but it is not tested in this session. The average of the two team means removes only the period effect.
 
 **When does prediction-powered inference fail?** It loses its validity when the labelled records are not a random sample. If the AI predictions are unrelated to the labels, its interval can be wider than the interval from the labels alone.

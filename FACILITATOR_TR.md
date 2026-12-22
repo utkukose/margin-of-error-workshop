@@ -125,6 +125,8 @@ Bir ekran `Shift` + `→` ile atlanabilir. En az kayıpla atlanabilecek ekranlar
 
 **Yüz yirmi analiz bağımsız mıdır?** Hayır, aynı veriyi paylaşırlar. Bu yüzden en az bir yanlış alarm olasılığı %99,8 değil, simülasyonla %70 dolayındadır. Avın sonucu ekranındaki derin katman bunu açıklar.
 
+**Ekiplere atama rastgele midir?** Tam rastgele değildir, minimizasyona benzer: Atamada düzeylerin iki ekipte dengeli olması gözetilir, eşitlik durumunda kura çekilir.
+
 **Çapraz düzende taşıma etkisi var mıdır?** Kural her sorunun üstünde yeniden yazıldığı için küçük olması beklenir, ancak bu oturumda sınanmamıştır. Ekip ortalamalarının ortalaması yalnızca dönem etkisini giderir.
 
 **Tahmin destekli çıkarım ne zaman işe yaramaz?** Etiketlenen kayıtlar rastgele seçilmediyse yöntem geçerliliğini yitirir. YZ tahminleri etiketlerle ilişkili değilse aralık, yalnız etiketlerden kurulan aralıktan daha geniş olabilir.
