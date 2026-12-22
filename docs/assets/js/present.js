@@ -1,0 +1,496 @@
+/* The projector: navigation, the live room, the answer windows, scoring and the stage frame. The scenes are in scenes.js. */
+(function (root) {
+  'use strict';
+  const H = root.HP, C = H.C, X = H.X, S = H.S, A = H.A, B = H.Bots, D = H.D, L = C.L, el = X.el;
+  if (!document.documentElement.classList.contains('pres')) return;
+  X.initLang();
+
+  const P = { i: 0, step: 0, fwd: true, room: null, key: null, live: null, conn: 'idle', sample: false, people: {}, order: [], act: {}, pts: {}, cur: null, timer: null, model: null, bits: null, cat: null, t0: null };
+  H.P = P;
+  const SC = H.SC = {};
+  const app = document.getElementById('app');
+  P.scenes = C.SCENES;
+
+  /* ---------- people ---------- */
+  function person(p) { const id = A.idOf(p); if (!P.people[id]) P.order.push(id); P.people[id] = p; }
+  P.team = function (id) { return (P.people[id] || {}).team === 's' ? 's' : 'm'; };
+  P.count = function () { return P.order.length; };
+
+  /* ---------- scores ---------- */
+  P.total = function (id) { let t = 0; Object.keys(P.pts).forEach(function (k) { t += P.pts[k][id] || 0; }); return t; };
+  P.board = function () {
+    const at = {};
+    P.order.forEach(function (id, i) { at[id] = i; });
+    const l = P.order.map(function (id) { return { id: id, p: P.people[id], pts: P.total(id) }; }).sort(function (a, b) { return b.pts - a.pts || at[a.id] - at[b.id]; });
+    l.forEach(function (x, i) { x.rank = i && l[i - 1].pts === x.pts ? l[i - 1].rank : i + 1; });
+    return l;
+  };
+  function results(gain) {
+    const o = {};
+    P.board().forEach(function (x) { o[x.id] = [gain && gain[x.id] != null ? gain[x.id] : 0, x.pts, x.rank]; });
+    return o;
+  }
+
+  /* Points that would give the answer away are held back until the screen has shown it. */
+  const HOLD = { av: ['avson', 1], ilk: ['final', 1], son: ['final', 1] };
+  function release(silent) {
+    if (P.run) return;
+    const gain = {};
+    let any = false;
+    Object.keys(HOLD).forEach(function (k) {
+      const a = P.act[k], h = HOLD[k], at = P.scenes.findIndex(function (s) { return s.id === h[0]; });
+      if (!a || a.status !== 'done' || !a.res || (a.sample && !P.sample) || P.pts[k] || P.i < at || (P.i === at && P.step < h[1])) return;
+      let o = a.res.pts;
+      if (!o) { o = {}; a.rows.forEach(function (r) { o[r.id] = A.brierPts(r.v.v[0], k === 'son' ? 20 : 10); }); }
+      P.pts[k] = o;
+      any = true;
+      Object.keys(o).forEach(function (id) { gain[id] = (gain[id] || 0) + o[id]; });
+    });
+    if (any && !silent) waiting(gain);
+  }
+  /* What the phones show between the activities: points, rank and, at the end, the card. */
+  function waiting(gain) {
+    push('b-' + cur().id, 'x', { a: 'bekle', sc: cur().id, w: cur().act && P.step === 0 ? 1 : 0, r: P.sample ? {} : results(gain), g: gain ? 1 : 0, fin: !P.sample && ending() ? finals() : null });
+  }
+  function ending() { return cur().id === 'podyum' || cur().id === 'tesekkur'; }
+
+  /* ---------- live room ---------- */
+  function push(id, phase, pub, secs) {
+    P.cur = { id: id, phase: phase };
+    pub.n = P.count();
+    if (P.live) P.live.send({ t: 'stage', stage: { id: id, type: phase === 'x' ? 'bekle' : 'map', phase: phase, pub: pub } });
+    if (secs) {
+      P.timer = { ends: Date.now() + secs * 1000, total: secs * 1000, id: id };
+      if (P.live) P.live.send({ t: 'timer', id: id, phase: 'open', left: secs, total: secs });
+    } else P.timer = null;
+  }
+  P.push = push;
+  function onMsg(m) {
+    if (m.t === 'welcome') {
+      (m.people || []).forEach(person);
+      if (m.saved && !P.restored) restore(m.saved);
+      P.restored = true;
+      render();
+    } else if (m.t === 'joined') { person(m); if (cur().id === 'katil') { X.play('pop'); render(true); } top(); }
+    else if (m.t === 'roster') { P.online = m.online; top(); }
+    else if (m.t === 'agg' && P.cur && m.id === P.cur.id && P.run) incoming(A.parse(m.data));
+    else if (m.t === 'closed') { P.ended = true; render(); }
+  }
+  function connect(room, key) {
+    P.room = room; P.key = key;
+    X.store('hp.session', { room: room, key: key, at: Date.now() });
+    P.live = new X.Live({ room: room, role: 'presenter', key: key, on: onMsg, state: function (s) {
+      P.conn = s;
+      if (s === 'gone') { X.store('hp.session', null); P.live = null; P.msg = X.ui('noServer'); goScreen(); return; }
+      if (s === 'online' && P.cur && P.again) P.again();
+      top();
+    } });
+    P.live.connect();
+  }
+  P.again = null;
+
+  /* ---------- saving, so that a reload of the projector loses nothing ---------- */
+  function pack(rows) { return rows.map(function (r) { return [r.id, r.lvl, r.v]; }); }
+  function unpack(rows) { return (rows || []).map(function (r) { return { id: r[0], lvl: r[1], v: r[2] }; }); }
+  function save() {
+    if (!P.live || P.sample) return;
+    const act = {};
+    Object.keys(P.act).forEach(function (k) {
+      const a = P.act[k];
+      if (a.status === 'done') act[k] = { sample: a.sample, lang: a.lang, rows: a.rows && pack(a.rows), list: a.list && a.list.map(pack), gens: a.gens, pool: a.pool };
+    });
+    P.live.send({ t: 'save', blob: { i: P.i, step: P.step, act: act } });
+  }
+  function restore(b) {
+    Object.keys(b.act || {}).forEach(function (k) {
+      const a = b.act[k];
+      P.act[k] = { status: 'done', sample: a.sample, lang: a.lang, rows: a.rows && unpack(a.rows), list: a.list && a.list.map(unpack), gens: a.gens, pool: a.pool };
+      compute(k);
+    });
+    P.i = Math.min(P.scenes.length - 1, b.i || 0);
+    P.step = b.step || 0;
+    if (cur().act && P.step >= 1 && !(P.act[cur().id] && P.act[cur().id].status === 'done')) P.step = 0;
+    release(true);
+    waiting();
+  }
+
+  /* ---------- activities ---------- */
+  function cur() { return P.scenes[P.i]; }
+  P.scene = cur;
+  function ctxFor(sc, k) {
+    const a = P.act[sc.id];
+    return { room: P.room || '0', lang: a.lang, model: P.model, msg: C.MSG[a.lang], quiz: C.QUIZ, pool: sc.id === 'atlas' ? a.gens[a.gens.length - 1] : a.pool, gen: sc.id === 'atlas' ? a.gens.length : 0, k: k, late: sc.id === 'son' };
+  }
+  /* A run is one opening of the answer window; the letter game and the portraits open several windows one after another. */
+  function open(sc) {
+    const a = P.act[sc.id] = { status: 'open', rows: [], sample: P.sample, lang: X.lang };
+    if (sc.act === 'harf') { a.list = []; }
+    if (sc.act === 'portre') { a.gens = [A.archive()]; }
+    if (sc.act === 'gokada') { a.pool = A.pool(P.room || '0', A.poolSize(P.count() || 42)); }
+    delete P.pts[sc.id];
+    windowOpen(sc);
+  }
+  function windowOpen(sc) {
+    const a = P.act[sc.id], sub = sc.act === 'harf' ? a.list.length : sc.act === 'portre' ? a.gens.length : null;
+    const id = sub == null ? sc.id : sc.id + '-' + sub, pub = { a: sc.act, l: a.lang };
+    if (sc.act === 'harf') { pub.k = sub; pub.m = C.MSG[a.lang].slice(0, sub + 1); }
+    if (sc.act === 'portre') { pub.g = sub; pub.pool = a.gens[a.gens.length - 1]; }
+    if (sc.act === 'gokada') pub.pool = a.pool;
+    if (sc.id === 'son') pub.late = 1;
+    a.now = [];
+    P.run = { sc: sc, id: id, sub: sub };
+    P.again = function () { if (P.run && P.run.id === id && P.timer) { const left = (P.timer.ends - Date.now()) / 1000; if (left > 1) { const t = P.timer.total / 1000; push(id, 'open', pub); P.timer = { ends: Date.now() + left * 1000, total: t * 1000, id: id }; P.live.send({ t: 'timer', id: id, phase: 'open', left: left, total: t }); } } };
+    push(id, 'open', pub, sc.secs);
+    X.play('show');
+    if (P.sample) botRun(sc, id, sub);
+  }
+  function botRun(sc, id, sub) {
+    const c = ctxFor(sc, sub), T = sc.secs * 1000 / (P.speed || 1), a = P.act[sc.id];
+    P.order.forEach(function (pid, i) {
+      const wait = T * (0.12 + 0.72 * ((i * 0.618 + 0.11) % 1));
+      setTimeout(function () {
+        if (!P.run || P.run.id !== id) return;
+        a.now = a.now.concat([B.row(sc.act, P.people[pid], c)]);
+        incoming(a.now);
+        if (a.now.length === P.order.length && P.speed) windowClose();
+      }, wait);
+    });
+  }
+  function incoming(rows) {
+    const a = P.act[P.run.sc.id];
+    rows = rows.filter(function (r) { return P.people[r.id]; });
+    a.now = rows;
+    if (cur() !== P.run.sc) return;
+    const f = SC[cur().id];
+    if (f && f.live) f.live(rows, a);
+    const c = document.getElementById('cnt');
+    if (c) c.textContent = X.num(rows.length);
+  }
+  /* The presenter closes a window early: the phones send what is set, and the window shuts a moment later. */
+  function finish() {
+    if (!P.timer || P.timer.ends <= Date.now()) return;
+    P.timer.ends = Date.now();
+    if (P.live) P.live.send({ t: 'timer', id: P.run.id, phase: 'open', left: 0, total: P.timer.total / 1000 });
+  }
+  function windowClose() {
+    if (!P.run) return;
+    const r = P.run, sc = r.sc, a = P.act[sc.id];
+    P.run = null; P.timer = null; P.again = null;
+    X.play('end');
+    if (sc.act === 'harf') a.list.push(a.now);
+    else if (sc.act === 'portre') a.gens.push(a.now.length ? a.now.map(function (x) { return x.v.v; }) : a.gens[a.gens.length - 1]), (a.rowsAll = a.rowsAll || []).push(a.now);
+    else a.rows = a.now;
+    const more = (sc.act === 'harf' && a.list.length < C.MSG[a.lang].length - 1) || (sc.act === 'portre' && a.gens.length < 4);
+    if (more) {
+      push(r.id, 'closed', { a: sc.act, l: a.lang });
+      if (cur() === sc) render(true);
+      a.pause = setTimeout(function () { if (cur() === sc && a.status === 'open') { windowOpen(sc); render(true); } }, (sc.act === 'harf' ? 2300 : 3200) / (P.speed || 1));
+      return;
+    }
+    a.status = 'done';
+    if (sc.act === 'portre') a.rows = [].concat.apply([], a.rowsAll.map(function (g, i) { return g.map(function (x) { return { id: x.id, lvl: x.lvl, v: { v: x.v.v, g: [i + 1, 0] } }; }); }));
+    compute(sc.id);
+    push(r.id, 'closed', { a: sc.act, l: a.lang, r: P.sample ? {} : results(P.pts[sc.id]), done: 1 });
+    save();
+    if (cur() === sc) render(true);
+  }
+  function compute(id) {
+    const a = P.act[id], sc = P.scenes.filter(function (x) { return x.id === id; })[0], room = P.room || '0';
+    let r = null;
+    if (sc.act === 'olasilik') r = A.olasilik(a.rows);
+    if (sc.act === 'sayi') r = A.sayi(a.rows);
+    if (sc.act === 'harf') r = A.harf(a.list, C.MSG[a.lang], a.lang, P.modelFor(a.lang));
+    if (sc.act === 'bilmem') r = A.bilmem(a.rows, a.teams ? function (x) { return a.teams[x]; } : P.team, C.QUIZ);
+    if (sc.act === 'av') r = A.av(a.rows, room);
+    if (sc.act === 'portre') {
+      r = { gens: a.gens.map(function (g, i) { return A.spread(g, 'nesil' + i); }), pts: {} };
+      a.rows.forEach(function (x) { const g = x.v.g[0]; r.pts[x.id] = (r.pts[x.id] || 0) + A.closeness(x.v.v, A.five(a.gens[g - 1], room, x.id, g)); });
+    }
+    if (sc.act === 'gokada') {
+      if (!P.cat) {
+        H.Galaxy.catalogue(function (c) {
+          P.cat = c; compute(id); render(true);
+          if (P.run || !P.live || P.sample) return;
+          if (P.cur && P.cur.phase === 'closed') push(P.cur.id, 'closed', { a: sc.act, l: a.lang, r: results(P.pts[id]), done: 1 }); else waiting();
+        });
+        return;
+      }
+      r = A.gokada(a.rows, room, a.pool, P.cat);
+    }
+    a.res = r;
+    if (r && r.pts && !HOLD[id] && !(a.sample && !P.sample)) P.pts[id] = r.pts;
+  }
+  P.compute = compute;
+  /* Results of an activity; when it was skipped, sample data take its place and the screen says so. */
+  P.res = function (id) {
+    const a = P.act[id];
+    if (a && a.status === 'done' && a.res && (a.rows && a.rows.length || a.list && a.list.some(function (l) { return l.length; }))) return a.res;
+    if (a && a.status === 'done' && !a.res) return null;
+    fill(id);
+    return P.act[id].res;
+  };
+  function fill(id) {
+    const sc = P.scenes.filter(function (x) { return x.id === id; })[0], bots = P.sample ? P.order.map(function (k) { return P.people[k]; }) : B.people(42, 'ornek');
+    const a = P.act[id] = { status: 'done', sample: true, lang: X.lang, rows: [], teams: {} };
+    bots.forEach(function (b) { a.teams[A.idOf(b)] = b.team; });
+    if (sc.act === 'harf') { a.list = []; for (let k = 0; k < C.MSG[a.lang].length - 1; k++) { const c = ctxFor(sc, k); c.model = P.modelFor(a.lang); a.list.push(bots.map(function (b) { return B.row('harf', b, c); })); } }
+    else if (sc.act === 'portre') {
+      a.gens = [A.archive()];
+      for (let g = 1; g < 4; g++) { const rows = bots.map(function (b) { return B.row('portre', b, ctxFor(sc)); }); a.gens.push(rows.map(function (r) { return r.v.v; })); rows.forEach(function (r) { a.rows.push({ id: r.id, lvl: r.lvl, v: { v: r.v.v, g: [g, 0] } }); }); }
+    } else {
+      if (sc.act === 'gokada') a.pool = A.pool(P.room || '0', A.poolSize(42));
+      a.rows = bots.map(function (b) { return B.row(sc.act, b, ctxFor(sc)); });
+    }
+    compute(id);
+  }
+  P.isSample = function (id) { return !!(P.act[id] && P.act[id].sample); };
+
+  /* ---------- letter model ---------- */
+  const models = {};
+  P.modelFor = function (lang) {
+    if (!models[lang]) models[lang] = new H.Markov.Model(root.HP_CORPUS[lang], lang, 5);
+    P.model = models[lang];
+    return models[lang];
+  };
+  const held = {};
+  P.heldFor = function (lang) {
+    if (!held[lang]) {
+      const t = root.HP_CORPUS[lang], c = Math.floor(t.length * 0.95), m = new H.Markov.Model(t.slice(0, c), lang, 5), x = t.slice(c, c + 6000);
+      held[lang] = [0, 1, 2, 3, 4, 5].map(function (k) { return m.bits(x, k); });
+    }
+    return held[lang];
+  };
+
+  /* ---------- navigation ---------- */
+  function go(i, step) {
+    if (i < 0 || i >= P.scenes.length) return;
+    const old = cur(), a = P.act[old.id];
+    if (P.run && P.run.sc === old) { clearTimeout(a.pause); P.run = null; P.timer = null; a.status = 'idle'; }
+    else if (a && a.status === 'open') { clearTimeout(a.pause); a.status = 'idle'; }
+    P.fwd = i >= P.i;
+    P.i = i;
+    P.step = step == null ? 0 : step;
+    P.deepOpen = false;
+    const sc = cur();
+    if (sc.act && P.step > 0 && !(P.act[sc.id] && P.act[sc.id].status === 'done')) P.step = 0;
+    if (!(sc.act && P.act[sc.id] && P.act[sc.id].status === 'done' && P.step > 0)) waiting();
+    save();
+    render();
+  }
+  function next() {
+    if (P.over) { closeOver(); return; }
+    if (P.deepOpen) { P.deepOpen = false; render(true); return; }
+    const sc = cur(), a = P.act[sc.id];
+    P.fwd = true;
+    if (sc.act) {
+      if (P.step === 0) { P.step = 1; if (!(a && a.status === 'done')) open(sc); render(); return; }
+      if (P.step === 1 && a && a.status === 'open') { if (P.run) finish(); else if (a.pause) { clearTimeout(a.pause); windowOpen(sc); render(true); } return; }
+    }
+    if (P.step < sc.steps) { P.step++; save(); render(); X.play('tick'); } else go(P.i + 1);
+  }
+  function prev() {
+    if (P.over) { closeOver(); return; }
+    if (P.deepOpen) { P.deepOpen = false; render(true); return; }
+    P.fwd = false;
+    if (P.step > 0 && !P.run) { P.step--; render(); } else if (P.i > 0) { const t = P.scenes[P.i - 1]; go(P.i - 1, t.act && !(P.act[t.id] && P.act[t.id].status === 'done') ? 0 : t.steps); }
+  }
+
+  /* ---------- final cards for the phones ---------- */
+  function finals() {
+    const o = {}, g = function (k) { const a = P.act[k]; return a && a.status === 'done' && (P.sample || !a.sample) ? a : null; };
+    const by = function (a) { const m = {}; if (a) a.rows.forEach(function (r) { m[r.id] = r.v; }); return m; };
+    const ilk = by(g('ilk')), son = by(g('son')), av = by(g('av')), h = g('oyun') && g('oyun').res, b = g('bilmem') && g('bilmem').res, gk = g('gokada') && g('gokada').res;
+    P.order.forEach(function (id) {
+      const bd = [];
+      const v = { i: ilk[id] ? ilk[id].v[0] : null, s: son[id] ? son[id].v[0] : null, h: h && h.hits[id] != null ? h.hits[id] : null, d: av[id] ? av[id].d[0] : null, t: av[id] ? av[id].t[0] : null, g: gk && gk.right[id] != null ? gk.right[id] : null };
+      if (v.h >= 6) bd.push('kod');
+      if (b && b.clean[id]) bd.push('olcu');
+      if (v.d === 2) bd.push('sogukkanli');
+      if (v.g === 8) bd.push('goz');
+      if (v.i != null && v.s != null && v.s < v.i) bd.push('guncel');
+      if (v.s != null && v.s <= 10) bd.push('isabet');
+      o[id] = [v.i, v.s, v.h, v.d, v.t, v.g, bd];
+    });
+    P.finalCards = o;
+    return o;
+  }
+  P.finals = finals;
+
+  /* ---------- frame ---------- */
+  let topEl, progEl, viewEl, stageEl;
+  function frame() {
+    X.clear(app);
+    topEl = el('div.top'); progEl = el('nav.prog', { 'aria-label': X.t(L('Akış', 'Flow')) }); viewEl = el('main.view');
+    stageEl = el('div.stage', [topEl, viewEl, progEl]);
+    app.appendChild(stageEl);
+  }
+  function top() {
+    if (!topEl) return;
+    X.clear(topEl);
+    const sc = cur(), s = P.sample ? ['sample', X.ui('sample')] : P.conn === 'online' ? ['', X.ui('live')] : P.conn === 'reconnecting' ? ['off', X.ui('re')] : ['off', X.ui('off')];
+    const mins = P.t0 ? Math.floor((Date.now() - P.t0) / 60000) : 0, plan = P.scenes.slice(0, P.i + 1).reduce(function (a, x) { return a + x.min; }, 0);
+    const d = new Date();
+    X.put(topEl, 
+      el('span.brand', [X.t(C.APP.name), ' ', el('b', '±')]),
+      el('span.where', [el('b', X.t(C.SECTIONS[sc.sec])), X.t(sc.t)]),
+      el('span.sp'),
+      el('span.st' + (s[0] ? '.' + s[0] : ''), [el('i'), P.ended ? X.ui('ended') : s[1]]),
+      el('span.st', [el('b', X.num(P.count())), X.ui('people')]),
+      P.room && !P.sample ? el('span.st', [X.ui('room'), el('b', P.room)]) : null,
+      el('span.st', { title: X.t(L('Saat, geçen süre / planlanan süre', 'Clock, time used / time planned')) }, [el('span', String(d.getHours()).padStart(2, '0') + X.t(L('.', ':')) + String(d.getMinutes()).padStart(2, '0')), el('span', mins + ' / ' + plan + ' ' + X.t(L('dk', 'min')))])
+    );
+  }
+  function prog() {
+    X.clear(progEl);
+    Object.keys(C.SECTIONS).forEach(function (k) {
+      const l = P.scenes.map(function (s, i) { return [s, i]; }).filter(function (x) { return x[0].sec === k; });
+      progEl.appendChild(el('div.g' + (cur().sec === k ? '.on' : ''), { style: { flex: String(l.length) } }, [el('span', X.t(C.SECTIONS[k])),
+        el('div', l.map(function (x) { return el('i' + (x[1] < P.i ? '.d' : x[1] === P.i ? '.c' : ''), { title: X.t(x[0].t), onclick: function () { go(x[1]); } }); }))]));
+    });
+  }
+  function render(soft) {
+    if (!P.started) return;
+    const sc = cur(), f = SC[sc.id];
+    if (!viewEl) frame();
+    X.clear(viewEl);
+    viewEl.className = 'view' + (f.bleed ? ' bleed' : '');
+    stageEl.classList.toggle('full', !!f.bleed);
+    P.soft = !!soft;
+    release();
+    top(); prog();
+    f.view(viewEl, P.step);
+    const dep = (f.uses || (sc.act && P.step > 0 ? [sc.id] : [])).some(P.isSample);
+    if (dep) viewEl.appendChild(el('div.stamp', X.ui('simulated')));
+    if (P.deepOpen && f.deep) {
+      const d = f.deep(P.step);
+      viewEl.appendChild(el('section.deep', [el('h3', X.ui('deep'))].concat(d)));
+    }
+    if (f.after) f.after(viewEl, P.step);
+    fit(!f.bleed);
+    clock();
+  }
+  /* A screen that does not fit (longer text, another aspect ratio) is drawn slightly smaller. */
+  function fit(on) {
+    viewEl.style.zoom = '';
+    if (!on) return;
+    for (let z = 0.98; z > 0.7 && viewEl.scrollHeight > viewEl.clientHeight + 1; z -= 0.02) viewEl.style.zoom = z.toFixed(2);
+  }
+  root.addEventListener('resize', function () { if (P.started && viewEl) fit(!SC[cur().id].bleed); });
+  P.render = render;
+  /* A node that belongs to step n: hidden before it, animated when it is new. */
+  P.at = function (n, node) {
+    if (P.step < n) return null;
+    if (P.step === n && P.fwd && !P.soft && n > 0) node.classList.add('in', 'now');
+    return node;
+  };
+  P.formula = function (k) { return el('div.f', { html: H.F[k][X.lang] }); };
+
+  /* The timer block of an open activity. */
+  P.timerBox = function () {
+    return el('div.stack', [el('div.clock', [el('b', { id: 'clk' }, ''), el('span', [el('span', { id: 'cnt' }, X.num((P.act[cur().id] && P.act[cur().id].now || []).length)), ' / ' + X.num(P.count()) + ' ' + X.ui('answers')])]), el('div.tm', { id: 'tm' }, el('i'))]);
+  };
+  P.startHint = function () { return el('div.start', X.ui('begin')); };
+  let lastSec = null;
+  function clock() {
+    const c = document.getElementById('clk'), b = document.getElementById('tm');
+    if (!P.timer) { if (c) c.textContent = X.ui('timeUp'); if (b) { b.firstChild.style.width = '0'; } return; }
+    const left = P.timer.ends - Date.now(), sec = Math.max(0, Math.ceil(left / 1000));
+    if (c) c.textContent = sec + ' ' + X.ui('sec');
+    if (b) { b.firstChild.style.width = Math.max(0, 100 * left / P.timer.total) + '%'; b.classList.toggle('hot', sec <= 5); }
+    if (sec !== lastSec && sec <= 5 && sec > 0 && P.run) X.play('tick');
+    lastSec = sec;
+    if (left <= -900 && P.run) windowClose();   /* the last answers are still on their way */
+  }
+  setInterval(clock, 100);
+  setInterval(top, 20000);
+
+  /* ---------- overlays ---------- */
+  function over(kids) { closeOver(); P.over = el('div.ov', { onclick: function (e) { if (e.target === P.over) closeOver(); } }, el('div.box', kids)); document.body.appendChild(P.over); }
+  function closeOver() { if (P.over) { P.over.remove(); P.over = null; } }
+  function mark(s) { const out = []; s.split('*').forEach(function (x, i) { if (x) out.push(i % 2 ? el('em', x) : x); }); return out; }
+  P.refList = function () {
+    return el('ol.refs', Object.keys(C.REFS).map(function (k) { const r = C.REFS[k]; return el('li', [r.a + ' ' + r.t + ' '].concat(mark(r.s), [' ', el('a', { href: r.u, target: '_blank', rel: 'noopener' }, r.u)])); }));
+  };
+  function qrOver() {
+    over([el('div', { style: { width: P.room && !P.sample ? '36rem' : '30rem', textAlign: 'center' } }, P.room && !P.sample ? P.joinCard() : el('p', X.ui('demoHint')))]);
+  }
+  P.joinCard = function () {
+    const u = X.joinUrl(P.room);
+    return el('div.qrc', [X.qr(u), el('b', P.room), el('span', u.replace(/^https?:\/\//, '').replace(/\?.*$/, ''))]);
+  };
+  function confirmBox(q, yes, f) {
+    over([el('h2', q), el('div.rowx', [el('button.btn.p', { onclick: function () { closeOver(); f(); } }, yes), el('button.btn', { onclick: closeOver }, X.ui('no'))])]);
+  }
+  function endSession() { confirmBox(X.ui('endQ'), X.ui('yes'), function () { if (P.live) P.live.send({ t: 'close' }); P.ended = true; X.store('hp.session', null); render(); }); }
+  function resetSession() {
+    confirmBox(X.ui('resetQ'), X.ui('reset'), function () { P.act = {}; P.pts = {}; P.run = null; P.timer = null; if (P.live) P.live.send({ t: 'reset' }); go(1); });
+  }
+
+  document.addEventListener('keydown', function (e) {
+    if (!P.started || e.ctrlKey || e.metaKey || e.altKey) return;
+    const k = e.key;
+    if (k === 'Escape') { closeOver(); if (P.deepOpen) { P.deepOpen = false; render(true); } return; }
+    if (k === 'ArrowRight' && e.shiftKey) { go(P.i + 1); e.preventDefault(); return; }
+    if (k === 'ArrowLeft' && e.shiftKey) { go(P.i - 1); e.preventDefault(); return; }
+    if (k === 'ArrowRight' || k === ' ' || k === 'PageDown' || k === 'Enter') { next(); e.preventDefault(); return; }
+    if (k === 'ArrowLeft' || k === 'PageUp' || k === 'Backspace') { prev(); e.preventDefault(); return; }
+    if (/^[0-9]$/.test(k) && SC[cur().id].digit) { SC[cur().id].digit(Number(k)); return; }
+    const c = k.toLowerCase();
+    if (c === 'd') { if (SC[cur().id].deep) { P.deepOpen = !P.deepOpen; render(true); } }
+    else if (c === 'k') { if (P.over) closeOver(); else over([el('h2', X.ui('refs')), P.refList()]); }
+    else if (c === 'h' || k === '?') { if (P.over) closeOver(); else over([el('h2', X.ui('helpTitle')), el('table.t.keys', C.HELP.map(function (h) { return el('tr', [el('td.mono', h[0]), el('td', X.t(h[1]))]); }))]); }
+    else if (c === 'q') { if (P.over) closeOver(); else qrOver(); }
+    else if (c === '+' || c === '=') { if (P.timer && P.run) { P.timer.ends += 15000; P.timer.total += 15000; if (P.live) P.live.send({ t: 'timer', id: P.run.id, phase: 'open', left: (P.timer.ends - Date.now()) / 1000, total: P.timer.total / 1000 }); } }
+    else if (c === 'g') { const sc = cur(); if (sc.act) { if (P.run) { P.run = null; P.timer = null; push('b-' + sc.id, 'x', { a: 'bekle' }); } fill(sc.id); P.step = Math.max(P.step, Math.min(2, sc.steps)); render(); } }
+    else if (c === 'a') { X.hideNames = !X.hideNames; render(true); }
+    else if (c === 'l') X.setLang(X.lang === 'tr' ? 'en' : 'tr');
+    else if (c === 'm') X.mute();
+    else if (c === 'f') { if (document.fullscreenElement) document.exitFullscreen(); else if (document.documentElement.requestFullscreen) document.documentElement.requestFullscreen(); }
+    else if (c === 'e') endSession();
+    else if (c === 'x') resetSession();
+  });
+  document.addEventListener('click', function (e) {
+    if (!P.started || P.over || e.target.closest('button,a,input,.prog,.deep,.nav')) return;
+    if (matchMedia('(pointer:coarse)').matches) { if (e.clientX < innerWidth * 0.25) prev(); else next(); }
+  });
+  document.addEventListener('hp:lang', function () { if (P.started) render(true); else goScreen(); });
+
+  /* ---------- start ---------- */
+  function begin() {
+    P.started = true; P.t0 = Date.now();
+    frame();
+    setTimeout(function () { P.modelFor(X.lang); }, 300);
+    setTimeout(function () { H.Galaxy.catalogue(function (c) { P.cat = c; }); }, 900);
+    setTimeout(function () { P.heldFor(X.lang); }, 1600);
+  }
+  P.demo = function (n) {
+    P.sample = true; P.room = '0000';
+    B.people(n || 42, 'prova').forEach(person);
+    begin(); go(0);
+  };
+  function startLive() {
+    X.api('/api/rooms', 'POST').then(function (r) { P.restored = true; begin(); connect(r.room, r.key); go(0); }).catch(function () { P.msg = X.ui('noServer'); goScreen(); });
+  }
+  function goScreen() {
+    P.started = false;
+    X.clear(app);
+    topEl = progEl = viewEl = null;
+    const s = X.store('hp.session'), ok = s && Date.now() - s.at < 9 * 3600e3;
+    app.appendChild(el('div.cover', [D.night({}), el('div.tx', { style: { top: '9rem' } }, [
+      el('h1', { style: { fontSize: '7.4rem' } }, X.t(C.APP.name)), el('p.sub', { style: { fontSize: '2rem' } }, X.t(C.APP.title)),
+      el('div.go', { style: { position: 'static', padding: '2.6rem 0 0', color: '#17233A' } }, [
+        P.msg ? el('p.note', P.msg) : null,
+        el('button.btn.p', { id: 'live', onclick: startLive }, X.ui('start')),
+        ok ? el('button.btn', { onclick: function () { begin(); connect(s.room, s.key); render(); } }, X.ui('back') + ': ' + X.ui('room') + ' ' + s.room) : null,
+        el('button.btn', { id: 'demo', onclick: function () { P.demo(); } }, X.ui('demo')),
+        el('p.small', { style: { color: '#C9D2EE', maxWidth: '44rem' } }, X.ui('demoHint')),
+        el('button.btn', { onclick: function () { X.setLang(X.lang === 'tr' ? 'en' : 'tr'); } }, X.lang === 'tr' ? 'English' : 'Türkçe')
+      ])])]));
+  }
+  H.boot = function () {
+    const q = new URLSearchParams(location.search);
+    if (q.get('demo') != null) { P.speed = Number(q.get('speed')) || 0; P.demo(Number(q.get('demo')) || 42); if (q.get('sc')) { const i = P.scenes.findIndex(function (s) { return s.id === q.get('sc'); }); if (i >= 0) go(i, 0); for (let k = 0; k < (Number(q.get('st')) || 0); k++) { if (P.step === 0 && cur().act) { fill(cur().id); P.step = 1; } else P.step = Math.min(cur().steps, P.step + 1); } if (q.get('deep')) P.deepOpen = true; render(); } return; }
+    goScreen();
+  };
+  P.go = go; P.next = next; P.prev = prev; P.fill = fill;
+})(window);
