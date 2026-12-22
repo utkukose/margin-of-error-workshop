@@ -162,6 +162,8 @@
       }, wait);
     });
   }
+  /* During the signal hunt every phone reports its search, so only the decisions count as answers. */
+  function answered(rows) { return cur().act === 'av' ? rows.filter(function (r) { return r.v.d[0]; }).length : rows.length; }
   function incoming(rows) {
     const a = P.act[P.run.sc.id];
     rows = rows.filter(function (r) { return P.people[r.id]; });
@@ -170,7 +172,7 @@
     const f = SC[cur().id];
     if (f && f.live) f.live(rows, a);
     const c = document.getElementById('cnt');
-    if (c) c.textContent = X.num(rows.length);
+    if (c) c.textContent = X.num(answered(rows));
   }
   /* The presenter closes a window early: the phones send what is set, and the window shuts a moment later. */
   function finish() {
@@ -416,7 +418,7 @@
 
   /* The timer block of an open activity. */
   P.timerBox = function () {
-    return el('div.stack', [el('div.clock', [el('b', { id: 'clk' }, ''), el('span', [el('span', { id: 'cnt' }, X.num((P.act[cur().id] && P.act[cur().id].now || []).length)), ' / ' + X.num(P.count()) + ' ' + X.ui('answers')])]), el('div.tm', { id: 'tm' }, el('i'))]);
+    return el('div.stack', [el('div.clock', [el('b', { id: 'clk' }, ''), el('span', [el('span', { id: 'cnt' }, X.num(answered(P.act[cur().id] && P.act[cur().id].now || []))), ' / ' + X.num(P.count()) + ' ' + X.ui(cur().act === 'av' ? 'decisions' : 'answers')])]), el('div.tm', { id: 'tm' }, el('i'))]);
   };
   P.startHint = function () { return el('button.start', { type: 'button', onclick: next }, X.ui(TOUCH ? 'beginTap' : 'begin')); };
   let lastSec = null;

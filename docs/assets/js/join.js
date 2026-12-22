@@ -84,8 +84,9 @@
   function state(id, make) { if (!J.st[id]) { const p = J.saved && J.saved[id] && J.saved[id].p; J.st[id] = make(p || null); if (p) { J.st[id].sent = 'x'; J.ack[id] = 1; } } return J.st[id]; }
   function ok() {
     if (!okEl || !J.stage) return;
-    const id = J.stage.id, s = J.st[id];
-    okEl.textContent = !s || !s.sent ? '' : J.ack[id] ? X.ui('sent') + ' ' + (over ? '' : X.ui('change')) : T('Yanıtınız gönderilmektedir.', 'Sending.');
+    const id = J.stage.id, s = J.st[id], need = !!(s && s.need && s.need());
+    okEl.classList.toggle('need', need);
+    okEl.textContent = need ? (over ? T('Karar işaretlenmeden süre doldu.', 'Time ran out before a decision.') : T('Süre dolmadan kararınızı işaretleyiniz.', 'Mark your decision before time runs out.')) : !s || !s.sent ? '' : J.ack[id] ? X.ui('sent') + ' ' + (over ? '' : X.ui('change')) : T('Yanıtınız gönderilmektedir.', 'Sending.');
     okEl.style.visibility = okEl.textContent ? 'visible' : 'hidden';
   }
   function okLine() { return el('p.ok.live', { 'aria-live': 'polite', style: 'visibility:hidden' }, ' '); }
@@ -122,6 +123,7 @@
     i.style.width = Math.max(0, Math.min(100, 100 * left / J.timer.total)) + '%';
     barEl.classList.toggle('hot', s <= 5);
     b.textContent = s > 0 ? s + ' ' + X.ui('sec') : X.ui('timeUp');
+    if (okEl) okEl.classList.toggle('hot', s <= 20);
     if (left <= 0 && !over) {
       over = true;
       /* what has been set but not sent yet goes out now */
@@ -185,9 +187,15 @@
     gokada: ['Her doğru etiket 3 puan kazandırır.', 'Every correct label earns 3 points.']
   };
   function gainBox(g) { return el('div', [el('div.gain', (g > 0 ? '+' : g < 0 ? '−' : '') + X.num(Math.abs(g))), el('p.mut', X.ui('gain'))]); }
+  /* true when the time of the signal hunt has run out without a decision on this phone */
+  function undecided() {
+    const id = J.stage.id, s = J.st[id], old = J.saved && J.saved[id] && J.saved[id].p;
+    return s ? !s.d : !(old && old.d && old.d[0]);
+  }
   function vClosed(p) {
     const a = AFTER[p.a], held = p.a === 'olasilik' || p.a === 'av';
     if (!p.done) { vWait(X.ui('watch')); return; }
+    if (p.a === 'av' && undecided()) { vWait(X.ui('closed'), T('Kararınızı işaretlemediniz. Sonuç birazdan sunum ekranında açıklanacak.', 'You did not mark a decision. The main screen will show what the hunt found.')); return; }
     if (TRY || held || J.gain == null) { vWait(X.ui('closed'), a ? T(a[0], a[1]) : ''); return; }
     vWait(X.ui('closed'), a ? T(a[0], a[1]) : '', gainBox(J.gain));
   }
@@ -270,7 +278,7 @@
 
   /* the signal hunt */
   V.av = function (id) {
-    const Dt = A.recording(TRY ? 'dene' : J.room, J.id);
+    const Dt = TRY ? A.example() : A.recording(J.room, J.id), line = okLine();
     const st = state(id, function (s) {
       const b = s ? s.m[0] * 100 + s.m[1] : null, c = s && s.d[0] ? s.s[0] * 100 + s.s[1] : null, o = (c != null ? Hunt.ALL[c] : Hunt.START).slice();
       return { o: o, seen: {}, extra: s ? Math.max(0, s.t[0] - 1) : 0, best: b == null ? Hunt.index(Hunt.START) : b, d: s ? s.d[0] : 0, s: c == null ? Hunt.index(o) : c, touched: true };
@@ -278,6 +286,7 @@
     const pv = el('div.pval'), plot = el('div.plot'), segs = el('div.col.tight.hunt'), tries = el('span.mut'), dock = el('div.dock');
     const out = function () { const t = Math.min(100, Object.keys(st.seen).length + st.extra); return { t: [t, 0], d: [st.d, 0], s: [Math.floor(st.s / 100), st.s % 100], m: [Math.floor(st.best / 100), st.best % 100] }; };
     st.last = out;
+    st.need = function () { return !st.d; };
     const pof = {};
     const P = function (k) { if (pof[k] == null) pof[k] = Hunt.analyse(Dt, Hunt.ALL[k]).p; return pof[k]; };
     const upd = function (first) {
@@ -286,28 +295,17 @@
       if (P(k) < P(st.best)) st.best = k;
       X.clear(pv); X.clear(plot); X.clear(segs); X.clear(dock);
       X.put(pv, el('b', X.pval(r.p)), el('span.tag' + (r.p < 0.05 ? '.hit' : ''), r.p < 0.05 ? T('p < 0,05', 'p < 0.05') : T('p ≥ 0,05', 'p ≥ 0.05')));
-      X.put(plot, strip(r));
+      X.put(plot, X.strip(r));
       C.HUNT.rows.forEach(function (row, j) {
         X.put(segs, el('div', [el('div.lab', X.t(row.t)), el('div.seg', row.o.map(function (o, i) { return el('button', { type: 'button', 'aria-pressed': st.o[j] === i ? 'true' : 'false', onclick: function () { st.o[j] = i; upd(); } }, X.t(row.short && row.short[i] || o)); }))]));
       });
       tries.textContent = X.t(C.HUNT.tries) + ': ' + Math.min(100, Object.keys(st.seen).length + st.extra) + '.  ' + X.t(C.HUNT.best) + ': ' + X.num(P(st.best), 3);
-      X.put(dock, [[1, C.HUNT.yes, '.red'], [2, C.HUNT.no, '']].map(function (q) { return btn(q[2] + (st.d === q[0] ? '.on' : ''), X.t(q[1]), function () { st.d = q[0]; st.s = Hunt.index(st.o); upd(); flush(id); }, { 'aria-pressed': st.d === q[0] ? 'true' : 'false' }); }));
+      X.put(dock, line, [[1, C.HUNT.yes, '.red'], [2, C.HUNT.no, '']].map(function (q) { return btn(q[2] + (st.d === q[0] ? '.on' : ''), X.t(q[1]), function () { st.d = q[0]; st.s = Hunt.index(st.o); upd(); flush(id); }, { 'aria-pressed': st.d === q[0] ? 'true' : 'false' }); }));
       if (!first || !st.sent) later(id, out(), first ? 50 : 350);
     };
     upd(true);
-    page([el('h1', { style: { fontSize: '20px' } }, X.t(C.HUNT.q)), pv, plot, tries, segs, dock, okLine()], true);
+    page([el('h1', { style: { fontSize: '20px' } }, X.t(C.HUNT.q)), pv, plot, tries, segs, dock], true);
   };
-  function strip(r) {
-    const w = 340, h = 86, k = [], x = function (v) { return 8 + (Math.max(18, Math.min(82, v)) - 18) / 64 * (w - 16); }, rnd = S.rng('nokta');
-    [0, 1].forEach(function (g) {
-      const y = 27 + g * 44, m = g ? r.mb : r.ma;
-      k.push(sv('text', { x: 0, y: y - 15, 'font-size': 11.5, fill: '#56616F' }, X.t(g ? C.HUNT.offs : C.HUNT.on)), sv('line', { x1: 0, x2: w, y1: y, y2: y, stroke: '#CFD8C9' }));
-      r.pts.forEach(function (o) { const dy = (rnd() - 0.5) * 13; if (o.g !== g) return; k.push(sv('circle', { cx: x(o.v), cy: y + dy, r: 3.6, fill: o.out ? 'none' : g ? '#9DB4CE' : '#2A6FBB', stroke: o.out ? '#C9791A' : '#fff', 'stroke-width': o.out ? 1.3 : 0.6 })); });
-      if (isFinite(m)) k.push(sv('line', { x1: x(m), x2: x(m), y1: y - 11, y2: y + 11, stroke: '#D22B2B', 'stroke-width': 3, 'stroke-linecap': 'round' }));
-    });
-    return sv('svg', { viewBox: '0 0 ' + w + ' ' + h, style: 'width:100%;height:auto', role: 'img', 'aria-label': T('İki grubun ölçümleri ve ortalamaları', 'Readings and means of the two groups') }, k);
-  }
-
   V.portre = function (id, p) {
     const room = TRY ? 'dene' : J.room, five = A.five(p.pool, room, J.id, p.g);
     const st = state(id, function (s) { const r = S.rng(A.seed(room, J.id, 'ilk' + p.g)); return { v: s ? s.v.slice() : [r.int(101), r.int(101)], touched: !!s }; });

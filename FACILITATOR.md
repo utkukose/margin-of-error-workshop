@@ -69,11 +69,13 @@ When the mouse moves, back and forward buttons appear at the edges of the screen
 
 **Standings, 1 min.** A short pause.
 
-### How many tries?, 15 minutes
+### How many tries?, 18 minutes
 
-**Signal hunt, 3 min.** The window lasts 90 seconds. The facilitator should not say here that the recordings are pure noise. The dots on the screen slide below 0.05 as the search goes on.
+**The p-value, 2 min.** A sample recording introduces the screen that the phones will show in the signal hunt. The first step explains the blue and the light dots and why the two means are compared. The first `→` explains what the p-value means. The second `→` changes two options, and the p-value falls from 0.567 to 0.041. A click on an option of the drawn phone computes the p-value again, so other analyses can be shown as well. The last question goes to the room. The facilitator should not say yet that the sample recording holds no signal.
 
-**What the hunt found, 5 min.** The announced signals are read out, followed by a short pause. `→` brings "It was all noise". The planned analysis and the smallest p-values then appear side by side. The last step shows how many recordings give a "significant" result when all 120 analyses are tried. The expected share is about 70%.
+**Signal hunt, 3 min.** The window lasts 90 seconds. The facilitator should not say here that the recordings are pure noise. The dots on the screen slide below 0.05 as the search goes on. The number next to the clock counts the participants who have marked a decision.
+
+**What the hunt found, 6 min.** The announced signals are read out, followed by a short pause. `→` brings "It was all noise". The next step returns to the sample recording and shows three of its p-values side by side: 0.567 in the first analysis, 0.041 after two choices and 0.950 in the planned analysis. Main idea: The recording is the same, only the analysis has changed. For all recordings together, the planned analysis and the smallest p-values then appear side by side. The last step shows how many recordings give a "significant" result when all 120 analyses are tried. The expected share is about 70%.
 
 **Forking paths, 4 min.** Researchers, 29 teams and LLMs meet the same problem. The third chart is schematic and carries no numerical values.
 

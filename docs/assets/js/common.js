@@ -107,6 +107,17 @@
       [X.svg('rect', { x: -2, y: -2, width: n + 4, height: n + 4, fill: '#fff' }), X.svg('path', { d: d, fill: '#101733' })]);
   };
 
+  /* One analysis of the signal hunt: two rows of dots with their means. The phones and the projector draw it the same way. */
+  X.strip = function (r) {
+    const w = 340, h = 86, k = [], x = function (v) { return 8 + (Math.max(18, Math.min(82, v)) - 18) / 64 * (w - 16); }, rnd = H.S.rng('nokta');
+    [0, 1].forEach(function (g) {
+      const y = 27 + g * 44, m = g ? r.mb : r.ma;
+      k.push(X.svg('text', { x: 0, y: y - 15, 'font-size': 11.5, fill: '#56616F' }, X.t(g ? C.HUNT.offs : C.HUNT.on)), X.svg('line', { x1: 0, x2: w, y1: y, y2: y, stroke: '#CFD8C9' }));
+      r.pts.forEach(function (o) { const dy = (rnd() - 0.5) * 13; if (o.g !== g) return; k.push(X.svg('circle', { cx: x(o.v), cy: y + dy, r: 3.6, fill: o.out ? 'none' : g ? '#9DB4CE' : '#2A6FBB', stroke: o.out ? '#C9791A' : '#fff', 'stroke-width': o.out ? 1.3 : 0.6 })); });
+      if (isFinite(m)) k.push(X.svg('line', { x1: x(m), x2: x(m), y1: y - 11, y2: y + 11, stroke: '#D22B2B', 'stroke-width': 3, 'stroke-linecap': 'round' }));
+    });
+    return X.svg('svg', { viewBox: '0 0 ' + w + ' ' + h, style: 'width:100%;height:auto', role: 'img', 'aria-label': X.lang === 'en' ? 'Readings and means of the two groups' : 'İki grubun ölçümleri ve ortalamaları' }, k);
+  };
   X.download = function (name, text) {
     const a = X.el('a', { href: URL.createObjectURL(new Blob([text], { type: 'application/json' })), download: name });
     document.body.appendChild(a); a.click(); a.remove();

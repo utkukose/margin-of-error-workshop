@@ -54,7 +54,7 @@ Konu anlatımı ile oyunlar aynı uygulama üzerinden yürütülmektedir. Katıl
 
 **Yanıtın güvenilirliği.** Katılımcılar, astronomiyle ilgili altı soruyu iki farklı puanlama kuralıyla yanıtlar. Yanlış yanıtın cezası olduğunda "Bilmiyorum" diyenlerin oranı değişebilmektedir. Dil modellerinin bilgi uydurmasının nedenlerinden biri de testlerde kullanılan puanlama kurallarıdır [7]. Ardından kalibrasyon ve Brier puanı [9] anlatılır ve "%99,9 eminim" gibi bir sözün nasıl sınanabileceği gösterilir.
 
-**Deneme sayısı.** Her telefona farklı bir gözlem kaydı gönderilir. Katılımcılar bu kayıt üzerinde 120 farklı analiz deneyebilir ve kayıtta sinyal olup olmadığına karar verir. Elde edilen sonuçlar üzerinden analiz esnekliği [10, 11], yüzlerce analizi kısa sürede deneyebilen YZ etmenleri [12] ve alınabilecek önlemler [13, 14] tartışılır.
+**Deneme sayısı.** Önce p değerinin nasıl yorumlandığı örnek bir kayıt üzerinde açıklanır. Ardından her telefona farklı bir gözlem kaydı gönderilir. Katılımcılar bu kayıt üzerinde 120 farklı analiz deneyebilir ve kayıtta sinyal olup olmadığına karar verir. Elde edilen sonuçlar üzerinden analiz esnekliği [10, 11], yüzlerce analizi kısa sürede deneyebilen YZ etmenleri [12] ve alınabilecek önlemler [13, 14] tartışılır.
 
 **Verinin kaynağı.** Uzaylı portreleri, üç nesil boyunca bir önceki neslin portrelerine bakılarak yeniden hazırlanır ve portrelerdeki çeşitlilik her nesilde biraz daha azalır. Model çöküşü de buna benzer bir süreçtir [15]. Eğitimde gerçek veriler kullanılmaya devam edildiğinde bu çöküş önlenebilmektedir [16]. İkinci bir örnekte ise bir milyon sentetik yanıttan elde edilen dar güven aralığının gerçek değeri neden içermediği anlatılmaktadır.
 
@@ -82,7 +82,8 @@ Aşağıdaki ekranlar, 42 sanal katılımcıyla yapılan bir provadan alınmış
 | ![Yapay zeka aracı Yankı](screenshots/tr/ai-tool.jpg) **Yapay zeka aracı Yankı.** Etkinliğin başında ÜYZ tabanlı bir yapay zeka aracı olan Yankı tanıtılır. | ![Gizemli sinyal](screenshots/tr/signal.jpg) **Gizemli sinyal.** Yankı kesin bir yanıt verir. Elde ise tek bir gözlem vardır. |
 | ![Rastgele sayılar](screenshots/tr/random-numbers.jpg) **Rastgele sayılar.** İnsanların ve dil modellerinin en sık söylediği sayı aynıdır. | ![Katılımcılar ve model](screenshots/tr/room-and-model.jpg) **Katılımcılar ve model.** Katılımcıların ve Markov modelinin tahminleri harf harf karşılaştırılır. |
 | ![Metin üretimi](screenshots/tr/writing-by-counting.jpg) **Metin üretimi.** Yalnızca harfler sayılarak eğitilen modelin ürettiği metinler ve modelin görmediği bir metindeki hatası gösterilir. | !["Bilmiyorum" deneyi](screenshots/tr/dont-know-experiment.jpg) **"Bilmiyorum" deneyi.** Yanlış yanıta verilen cezanın etkisi, çapraz düzenle tahmin edilir. |
-| ![LLM'ler neden bilgi uydurur?](screenshots/tr/why-llms-make-things-up.jpg) **LLM'ler neden bilgi uydurur?.** Puanlama kuralı değiştikçe yanıt vermek için gereken güven eşiği de değişir. | ![Sinyal avı](screenshots/tr/signal-hunt.jpg) **Sinyal avı.** Denemeler sürdükçe her telefonda bulunan en küçük p değeri sola doğru kayar. |
+| ![LLM'ler neden bilgi uydurur?](screenshots/tr/why-llms-make-things-up.jpg) **LLM'ler neden bilgi uydurur?** Puanlama kuralı değiştikçe yanıt vermek için gereken güven eşiği de değişir. | ![Tahminin güvenilirliği](screenshots/tr/measuring-sureness.jpg) **Tahminin güvenilirliği.** Söylenen olasılıkların ne kadar güvenilir olduğu, kalibrasyon ve Brier puanı ile değerlendirilir. |
+| ![p değeri](screenshots/tr/p-value.jpg) **p değeri.** Sinyal avından önce örnek bir kaydın analizi sunum ekranında açıklanır. | ![Sinyal avı](screenshots/tr/signal-hunt.jpg) **Sinyal avı.** Denemeler sürdükçe her telefonda bulunan en küçük p değeri sola doğru kayar. |
 | ![Analiz tercihleri](screenshots/tr/forking-paths.jpg) **Analiz tercihleri.** Bir araştırmacı, 29 ekip ve 14 dil modeli aynı sorunla karşılaşır. | ![Azalan çeşitlilik](screenshots/tr/lost-variety.jpg) **Azalan çeşitlilik.** Üç nesil boyunca hazırlanan portrelerde standart sapma küçülür. |
 | ![Üç güven aralığı](screenshots/tr/three-intervals.jpg) **Üç güven aralığı.** Az sayıda güvenilir etiket ile çok sayıda yanlı tahmin bir arada kullanılır. | ![Galaksi sayımı](screenshots/tr/galaxies.jpg) **Galaksi sayımı.** Her telefonda sekiz galaksi, katalogda ise 2.000 galaksi bulunur. |
 | ![İstatistikçinin rolü](screenshots/tr/statisticians-desk.jpg) **İstatistikçinin rolü.** YZ araçlarının ve istatistikçinin üstlendiği işler aşama aşama verilir. | ![Ayrıntılı bilgi](screenshots/tr/deep-layer.jpg) **Ayrıntılı bilgi.** D tuşuyla formül, varsayımlar ve katılımcıların verileriyle yapılan hesaplama açılır. |
@@ -110,12 +111,12 @@ Seminerin sonunda katılımcıların, dil modellerinin veriden tahmin edilen bir
 | Açılış | Katılım, Yankı'nın tanıtılması, sinyalle ilgili ilk tahmin, rastgele sayı seçimi | Dağılım, güven aralığı, ki-kare uyum iyiliği testi | 16 |
 | Mesajın çözülmesi | Harf tahmini | Koşullu olasılık, Markov zinciri, entropi, en çok olabilirlik, aşırı öğrenme | 16 |
 | Yanıtın güvenilirliği | İki puanlama kuralıyla altı soru | Çapraz düzen, beklenen puan, kalibrasyon, Brier puanı | 15 |
-| Deneme sayısı | Sinyal avı | p değeri, çoklu test, analiz esnekliği, ön kayıt, Bonferroni düzeltmesi | 15 |
+| Deneme sayısı | Sinyal avı | p değeri, çoklu test, analiz esnekliği, ön kayıt, Bonferroni düzeltmesi | 18 |
 | Verinin kaynağı | Üç nesil boyunca hazırlanan uzaylı portreleri | Sentetik veri, varyans kaybı, model çöküşü, yanlılık ve örneklem büyüklüğü | 10 |
 | Yanlılık | Galaksi etiketleme | Sınıflandırıcı yanlılığı, rastgele örnekleme, tahmin destekli çıkarım | 15 |
 | Sinyalin kaynağı | İpucu, son tahmin ve sinyalin kaynağının açıklanması | Olabilirlik oranı, kanıtlarla güncelleme, başka açıklamaların sınanması | 14 |
 
-Oturum yaklaşık 100 dakika sürmekte ve sorular için zaman kalmaktadır. Bir etkinlik atlandığında anlatım kesintiye uğramaz: Sonuç ekranında örnek veriler kullanılır ve bu durum ekranda belirtilir. Bütün ekranlar [anlatım rehberinde](FACILITATOR_TR.md) tek tek açıklanmaktadır.
+Oturum yaklaşık 105 dakika sürmekte ve sorular için zaman kalmaktadır. Bir etkinlik atlandığında anlatım kesintiye uğramaz: Sonuç ekranında örnek veriler kullanılır ve bu durum ekranda belirtilir. Bütün ekranlar [anlatım rehberinde](FACILITATOR_TR.md) tek tek açıklanmaktadır.
 
 ## Puanlar ve rozetler
 

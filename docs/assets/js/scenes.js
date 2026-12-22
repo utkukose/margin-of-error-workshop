@@ -54,10 +54,10 @@
       ])]));
   } };
 
+  U.part = function (b, t) { return el('div.rule', [el('h2', { style: { marginBottom: '.4rem' } }, b), el('p.body', t)]); };
   /* The AI tool of the observatory: a chat window beside what it is, what it is used for and what the participants will do. */
   SC.yanki = { view: function (v, s) {
     const said = function (who, t) { return el('p.' + who, t); };
-    const part = function (b, t) { return el('div.rule', [el('h2', { style: { marginBottom: '.4rem' } }, b), el('p.body', t)]); };
     X.put(v, el('h1', T('Gözlemevinin yapay zeka aracı: Yankı', 'Yankı, the AI tool of the observatory')),
       el('p.lead', { style: { margin: '.7rem 0 1.5rem', maxWidth: '88rem' } }, T('Yankı, Ufuk Gözlemevi\'nde kullanılan, üretken yapay zeka (ÜYZ) tabanlı bir yapay zeka aracıdır.', 'Yankı (Turkish for "echo") is an AI tool based on generative AI. Ufuk Observatory uses it every day.')),
       el('div.cols', { style: { gridTemplateColumns: '40rem minmax(0,1fr)', gap: '3.4rem' } }, [
@@ -68,9 +68,9 @@
             at(1, said('me', T('Yarın gece hava açık olacak mı?', 'Will the sky be clear tomorrow night?'))), at(1, said('ai', T('Evet, yarın gece hava açık olacak.', 'Yes, it will be clear tomorrow night.')))]),
           el('div.ft', [el('span', T('Yankı\'ya bir soru yazınız', 'Write a question to Yankı')), sv('svg', { viewBox: '0 0 24 24', 'aria-hidden': 'true' }, sv('path', { d: 'M12 19V6M6 11.5 12 5.5l6 6' }))])]),
         el('div.stack', [
-          part(T('Üretken yapay zeka nedir?', 'What is generative AI?'), T('ÜYZ araçları, çok büyük veri setlerindeki örüntüleri öğrenir ve bunlardan yararlanarak yeni metin, görüntü, ses ya da kod üretir. Metin üreten araçların temelinde büyük dil modelleri (LLM) yer almaktadır.', 'Generative AI tools learn the patterns in very large data sets and use them to produce new text, images, sound or code. Large language models (LLMs) are the basis of the tools that produce text.')),
-          at(1, part(T('Yankı hangi işlerde kullanılmaktadır?', 'What is Yankı used for?'), T('Yankı gözlem kayıtlarını inceler, sinyallerin kaynağını yorumlar, galaksi görüntülerini etiketler, veri analizi yapar ve rapor yazar. Kendisine yöneltilen soruları birkaç saniye içinde yanıtlar.', 'Yankı examines the recordings, interprets the source of signals, labels images of galaxies, analyses data and writes reports. It answers every question in a few seconds.'))),
-          at(2, part(T('Sizin göreviniz nedir?', 'What is your task?'), T('Bu etkinlikte gözlemevinin istatistik ekibinde yer alacaksınız. Yankı\'nın verdiği yanıtları birlikte inceleyecek ve bu yanıtlara ne kadar güvenilebileceğini araştıracağız.', 'You are the statistics team of the observatory. Together we will examine the answers of Yankı and find out how far they can be trusted.')))])]),
+          U.part(T('Üretken yapay zeka nedir?', 'What is generative AI?'), T('ÜYZ araçları, çok büyük veri setlerindeki örüntüleri öğrenir ve bunlardan yararlanarak yeni metin, görüntü, ses ya da kod üretir. Metin üreten araçların temelinde büyük dil modelleri (LLM) yer almaktadır.', 'Generative AI tools learn the patterns in very large data sets and use them to produce new text, images, sound or code. Large language models (LLMs) are the basis of the tools that produce text.')),
+          at(1, U.part(T('Yankı hangi işlerde kullanılmaktadır?', 'What is Yankı used for?'), T('Yankı gözlem kayıtlarını inceler, sinyallerin kaynağını yorumlar, galaksi görüntülerini etiketler, veri analizi yapar ve rapor yazar. Kendisine yöneltilen soruları birkaç saniye içinde yanıtlar.', 'Yankı examines the recordings, interprets the source of signals, labels images of galaxies, analyses data and writes reports. It answers every question in a few seconds.'))),
+          at(2, U.part(T('Sizin göreviniz nedir?', 'What is your task?'), T('Bu etkinlikte gözlemevinin istatistik ekibinde yer alacaksınız. Yankı\'nın verdiği yanıtları birlikte inceleyecek ve bu yanıtlara ne kadar güvenilebileceğini araştıracağız.', 'You are the statistics team of the observatory. Together we will examine the answers of Yankı and find out how far they can be trusted.')))])]),
       el('p.small', { style: { marginTop: '1rem' } }, T('Ufuk Gözlemevi ve Yankı kurgusaldır. Etkinlikte gerçek bir YZ aracına bağlanılmamakta, Yankı\'nın sözleri önceden hazırlanmış metinlerden gelmektedir.', 'Ufuk Observatory and Yankı are fictional. No real AI tool is connected, and the words of Yankı were written in advance.')));
   } };
 

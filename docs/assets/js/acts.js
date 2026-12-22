@@ -115,6 +115,9 @@
 
   /* ---------- the signal hunt ---------- */
   A.recording = function (room, id) { return Hunt.make(A.seed(room, id, 'kayit')); };
+  /* One recording for explanations: noise, like all the others. Two choices bring its p-value from 0.567 to 0.041. */
+  A.example = function () { return A.recording('dene', '11.6.11'); };
+  A.CHOSEN = [0, 0, 1, 0];
   A.av = function (rows, room, cb) {
     const out = { n: rows.length, yes: 0, no: 0, tries: 0, plan: [], best: [], any: 0, pts: {}, list: [], bonf: 0, scanned: 0 };
     rows.forEach(function (r) {

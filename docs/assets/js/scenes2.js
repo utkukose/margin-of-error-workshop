@@ -25,6 +25,30 @@
     k.push(tx(160, h - 18, T('Zayıf', 'Weak'), {}), tx(w - 6, h - 18, T('Güçlü', 'Strong'), { 'text-anchor': 'end' }), tx((160 + w) / 2, h - 18, T('Ölçülen güç (kırmızı çizgi ortalamadır)', 'Measured power, the red line is the mean'), { 'text-anchor': 'middle' }));
     return ch(w / 10, h / 10, k, T('Örnek kayıt: Anten yıldıza ve başka yöne dönükken ölçülen değerler', 'Sample recording: Readings on and off the star'));
   };
+  /* The phone screen of the hunt on the projector: one recording and one set of options. press(row, option) makes the options work. */
+  U.phone = function (o, opt) {
+    const r = Hunt.analyse(A.example(), o);
+    return el('div.phone', { style: { fontSize: opt.size + 'rem' } }, [
+      opt.q ? el('p.q', X.t(C.HUNT.q)) : null,
+      el('div.pv', [el('b', X.pval(r.p)), el('span.tag' + (r.p < 0.05 ? '.hit' : ''), r.p < 0.05 ? T('p < 0,05', 'p < 0.05') : T('p ≥ 0,05', 'p ≥ 0.05'))]),
+      X.strip(r),
+      C.HUNT.rows.map(function (row, j) {
+        return [el('span.l', X.t(row.t)), el('div.sg', row.o.map(function (q, i) {
+          return el('button' + (opt.mark && o[j] === i && o[j] !== Hunt.START[j] ? '.new' : ''), { type: 'button', tabindex: -1, 'aria-pressed': o[j] === i ? 'true' : 'false', disabled: !opt.press, onclick: function () { this.blur(); opt.press(j, i); } }, X.t(row.short && row.short[i] || q));
+        }))];
+      })]);
+  };
+  let ex = null;   /* the options that are set on the screen */
+  SC.pdeger = { view: function (v, s) {
+    if (!P.soft || !ex || ex.s !== s) ex = { s: s, o: (s < 2 ? Hunt.START : A.CHOSEN).slice() };
+    X.put(v, el('h1', T('p değeri nasıl yorumlanır?', 'How to read a p-value')),
+      el('div.cols', { style: { gridTemplateColumns: '31rem minmax(0,1fr)', gap: '3.6rem', marginTop: '1.6rem', alignItems: 'start' } }, [
+        U.phone(ex.o, { size: 1, q: true, mark: s === 2, press: function (j, i) { ex.o[j] = i; P.render(true); } }),
+        el('div.stack', [
+          U.part(T('Kayıtta neler var?', 'What is in the recording?'), T('Gözlemevindeki her kayıtta 60 ölçüm bulunmaktadır. Mavi noktalar anten yıldıza dönükken, açık renkli noktalar başka bir yöne dönükken yapılan ölçümlerdir. Kırmızı çizgiler iki grubun ortalamasını göstermektedir. Kayıtta sinyal varsa bu iki ortalamanın farklı olması beklenir.', 'Each recording of the observatory has 60 readings. The blue dots were measured with the antenna on the star, the light ones with the antenna pointing elsewhere. The red lines are the means of the two groups. If there is a signal, the two means are expected to differ.')),
+          at(1, U.part(T('p değeri neyi göstermektedir?', 'What does the p-value show?'), T('p değeri, gerçekte hiçbir fark yokken en az bu kadar büyük bir farkın şans eseri ortaya çıkma olasılığıdır. p\u00a0=\u00a00,567 ise sinyal bulunmayan 100 kaydın yaklaşık 57\'sinde böyle bir fark görülür. 0,05\'in altındaki değerler genellikle istatistiksel olarak anlamlı kabul edilmektedir.', 'It is the probability that a difference at least this large appears by chance when there is no real difference. When p\u00a0=\u00a00.567, about 57 of 100 recordings without a signal would show such a difference. Values below 0.05 are commonly called statistically significant.'))),
+          at(2, U.part(T('Seçenekler değiştirildiğinde ne olur?', 'What happens when the options change?'), T('Seçenekler değiştirildiğinde aynı kayıt yeniden analiz edilir. Bu örnekte "1,2\u00a0GHz" ve "Rüzgârsız" seçildiğinde p\u00a0=\u00a00,041 olmuştur. Sizce bu kayıtta sinyal var mıdır?', 'The same recording is analysed again. In this example, "1.2\u00a0GHz" and "No wind" give p\u00a0=\u00a00.041. Is there a signal in this recording?')))])]));
+  } };
   const pc1 = {};
   function bestP(id, k) { const q = P.room + id + ':' + k; if (pc1[q] == null) pc1[q] = Hunt.analyse(A.recording(P.room || '0', id), Hunt.ALL[k]).p; return pc1[q]; }
   SC.av = { view: function (v, s) {
@@ -91,10 +115,20 @@
           el('div.rule', [el('div.big', { style: { color: RED } }, X.pc(r.rate.p)), el('p.unit', [T('sizin yanlış alarm oranınız', 'false alarm rate of the room'), el('br'), T('%95 GA: ', '95% CI: ') + X.pc(r.rate.lo) + T(' ile ', ' to ') + X.pc(r.rate.hi)])])]));
       return;
     }
+    if (s === 2) {
+      const n = Hunt.scan(A.example()).filter(function (p) { return p < 0.05; }).length;
+      const col = function (t, sub, o) { return el('div', [el('h2', t), el('p.small', { style: { margin: '.1rem 0 .8rem' } }, sub), U.phone(o, { size: 0.8 })]); };
+      X.put(v, el('h1', T('Aynı kayıt, üç farklı p değeri', 'The same recording, three p-values')), el('div.cols', { style: { gridTemplateColumns: 'repeat(3,minmax(0,1fr))', gap: '2.4rem', marginTop: '1.1rem' } }, [
+        col(T('İlk analiz', 'The first analysis'), T('Üç bandın ortalaması, bütün saatler, ilk 40 gözlem', 'Mean of the bands, all hours, first 40'), Hunt.START),
+        col(T('İki seçim sonra', 'Two choices later'), T('1,2 GHz bandı ve yalnızca rüzgârsız saatler', '1.2 GHz and only the hours without wind'), A.CHOSEN),
+        col(T('Önceden planlanan analiz', 'The planned analysis'), T('Hiçbir seçim yapılmadan 60 gözlemin tamamı', 'All 60 observations without any choice'), Hunt.PLAN)]),
+        el('p.lead', { style: { marginTop: '1.1rem', maxWidth: '89rem' } }, [el('b', T('Örnek kayıtta da sinyal yoktu. ', 'There was no signal in the sample recording either. ')), T('Üç ekranda da aynı kayıt kullanılmış, sadece analiz seçenekleri değiştirilmiştir. Bu kayıtla yapılabilecek 120 analizin ' + n + '\'ünde p değeri 0,05\'in altındadır. Raporda yalnızca ortadaki ekrana yer verilirse okuyucu bir sinyal bulunduğunu düşünür.', 'All three screens show the same recording, and only the options differ. Of its 120 possible analyses, ' + n + ' give a p-value below 0.05. A reader who is shown only the middle screen will believe in a signal.')]));
+      return;
+    }
     X.put(v, el('h1', T('Aynı kayıtlardan iki farklı sonuç', 'The same noise, two different p')), el('div.cols.c2', { style: { marginTop: '1.4rem' } }, [
       el('div.stack', [el('h2', T('Önceden planlanan tek analiz', 'The one planned analysis')), hist(r.plan, 420, 190, '#9DB4CE', T('Planlanan analizin p değerleri', 'p-values of the planned analysis')), el('p.body', T('Analiz, veriye bakılmadan önce seçildiğinde p değerleri 0 ile 1 arasına dengeli biçimde dağılmaktadır. 0,05\'in altında kalan kayıt sayısı: ', 'With the analysis chosen before seeing the data, p-values spread between 0 and 1. Below 0.05: ') + r.plan.filter(function (p) { return p < 0.05; }).length + ' / ' + r.n)]),
       el('div.stack', [el('h2', T('Denemelerde bulunan en küçük p', 'The smallest p found by searching')), hist(r.best, 420, 190, '#9DB4CE', T('Bulunan en küçük p değerleri', 'Smallest p-values found')), el('p.body', T('Aynı kayıtlarda farklı analizler denendiğinde p değerleri sıfıra doğru yığılmaktadır. 0,05\'in altında kalan kayıt sayısı: ', 'On the same recordings, the p-values reached by trying pile up on the left. Below 0.05: ') + r.best.filter(function (p) { return p < 0.05; }).length + ' / ' + r.n)])]),
-      at(3, el('div.cols', { style: { gridTemplateColumns: '22rem minmax(0,1fr)', marginTop: '1.4rem', alignItems: 'center' } }, [el('div.big', { style: { color: RED } }, X.pc(r.any / r.n)), el('p.lead', [T('Bir YZ etmeni de aynı işi yapabilir. Bu ekranda toplam ', 'As an AI agent could do, '), el('b', X.num(r.scanned) + T(' analiz', ' analyses')), T(' bir saniyeden kısa sürede tarandı. En az bir "anlamlı" sonuç bulunan kayıtların oranı ' + X.pc(r.any / r.n) + ' oldu. Raporda yalnızca o sonuç yer alırsa okuyucu diğer 119 denemeden haberdar olamaz.', ' were scanned on this screen in less than a second. This share of the recordings gave at least one "significant" result. If only that result is reported, the reader never sees the other 119 tries.')])])));
+      at(4, el('div.cols', { style: { gridTemplateColumns: '22rem minmax(0,1fr)', marginTop: '1.4rem', alignItems: 'center' } }, [el('div.big', { style: { color: RED } }, X.pc(r.any / r.n)), el('p.lead', [T('Bir YZ etmeni de aynı işi yapabilir. Bu ekranda toplam ', 'As an AI agent could do, '), el('b', X.num(r.scanned) + T(' analiz', ' analyses')), T(' bir saniyeden kısa sürede tarandı. En az bir "anlamlı" sonuç bulunan kayıtların oranı ' + X.pc(r.any / r.n) + ' oldu. Raporda yalnızca o sonuç yer alırsa okuyucu diğer 119 denemeden haberdar olamaz.', ' were scanned on this screen in less than a second. This share of the recordings gave at least one "significant" result. If only that result is reported, the reader never sees the other 119 tries.')])])));
   }, deep: function () {
     const r = P.res('av');
     return [P.formula('fwer'), el('p', T('α tek bir testteki yanlış alarm oranını, k ise test sayısını göstermektedir. Formül, testlerin birbirinden bağımsız olduğu durum için geçerlidir. Buradaki 120 analiz aynı veriye dayandığı için birbiriyle ilişkilidir. Bu nedenle oran 1 - 0,95¹²⁰ ≈ 0,998 yerine, simülasyona göre yaklaşık 0,70 olmaktadır. Bu oturumda elde edilen oran: ', 'α is the false alarm rate of one test and k the number of tests. The formula holds for independent tests. The 120 analyses share the same data and are correlated, so the rate is not 1 - 0.95¹²⁰ ≈ 0.998 but about 0.70 by simulation. In the room it was ') + X.pc(r.anyCI.p) + T(' (%95 GA: ', ' (95% CI: ') + X.pc(r.anyCI.lo) + T(' ile ', ' to ') + X.pc(r.anyCI.hi) + ').')];

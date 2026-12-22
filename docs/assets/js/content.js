@@ -6,7 +6,7 @@
   C.L = L;
 
   C.APP = {
-    version: '1.2.0',
+    version: '1.3.0',
     name: L('Hata Payı', 'Margin of Error'),
     tagline: L('Her yanıtın bir hata payı vardır.', 'AI gives the answer. The statistician gives the margin of error.'),
     title: L('Üretken Yapay Zeka Çağında İstatistik ve Veri Bilimi', 'Statistics and Data Science in the Age of Generative Artificial Intelligence'),
@@ -63,8 +63,9 @@
     { id: 'uydurma', sec: 'emin', min: 5, steps: 3, t: L('LLM\'ler neden bilgi uydurur?', 'Why LLMs make things up') },
     { id: 'olcek', sec: 'emin', min: 4, steps: 2, t: L('Tahminin güvenilirliği', 'Measuring sureness') },
     { id: 'sira1', sec: 'emin', min: 1, steps: 0, board: 1, t: L('Ara sıralama', 'Standings') },
+    { id: 'pdeger', sec: 'av', min: 2, steps: 2, t: L('p değeri', 'The p-value') },
     { id: 'av', sec: 'av', min: 3, act: 'av', secs: 90, steps: 1, t: L('Sinyal avı', 'Signal hunt') },
-    { id: 'avson', sec: 'av', min: 5, steps: 3, t: L('Sinyal avının sonucu', 'What the hunt found') },
+    { id: 'avson', sec: 'av', min: 6, steps: 4, t: L('Sinyal avının sonucu', 'What the hunt found') },
     { id: 'catal', sec: 'av', min: 4, steps: 2, t: L('Analiz tercihleri', 'Forking paths') },
     { id: 'onlem', sec: 'av', min: 3, steps: 3, t: L('Analiz öncesinde yapılacaklar', 'Before AI runs the analysis') },
     { id: 'atlas', sec: 'uret', min: 3, act: 'portre', secs: 24, steps: 1, t: L('Uzaylı portresi', 'Alien portraits') },
@@ -90,7 +91,7 @@
     noServer: L('Sunucuya ulaşılamadı. İsterseniz örnek verilerle devam edebilirsiniz.', 'The live server could not be reached. The session can continue with sample data.'),
     live: L('Canlı', 'Live'), off: L('Bağlantı yok', 'Offline'), re: L('Bağlantı yeniden kurulmaktadır', 'Reconnecting'), sample: L('Örnek veri', 'Sample data'), ended: L('Oturum sona erdi', 'Session ended'),
     simulated: L('Örnek veri (simülasyon)', 'Sample data: Simulation'),
-    room: L('Oda', 'Room'), people: L('katılımcı', 'participants'), answers: L('yanıt', 'answers'),
+    room: L('Oda', 'Room'), people: L('katılımcı', 'participants'), answers: L('yanıt', 'answers'), decisions: L('karar', 'decisions'),
     go: L('Başlamak için → tuşuna basınız ya da buraya tıklayınız', 'Press → or click here to begin'),
     begin: L('Etkinliği başlatmak için → tuşuna basınız', 'Press → to open the activity'),
     goTap: L('Başlamak için dokununuz', 'Tap to begin'), beginTap: L('Etkinliği başlatmak için dokununuz', 'Tap to open the activity'),

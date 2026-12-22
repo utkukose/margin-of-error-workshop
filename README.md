@@ -54,7 +54,7 @@ The lecture and the games run in one application. Participants join with their p
 
 **How sure?** Six astronomy questions are answered under two scoring rules, in a crossover design. A penalty for wrong answers changes how often people say "I don't know". The same mechanism is one reason why language models make things up [7]. Calibration and the Brier score [9] then turn "99.9% sure" into something that can be tested.
 
-**How many tries?** Every phone receives its own recording and 120 possible analyses, and each participant decides whether there is a signal. The result opens the discussion on analytic flexibility [10, 11], on AI agents that run hundreds of analyses [12] and on the safeguards [13, 14].
+**How many tries?** A sample recording first shows how to read a p-value. Every phone then receives its own recording and 120 possible analyses, and each participant decides whether there is a signal. The result opens the discussion on analytic flexibility [10, 11], on AI agents that run hundreds of analyses [12] and on the safeguards [13, 14].
 
 **Who made the data?** Portraits are generated anew from earlier portraits for three generations. The standard deviation of the room falls, which is the idea behind model collapse [15], and real data prevent it [16]. A second example shows why a million generated answers give a narrow interval in the wrong place.
 
@@ -82,7 +82,8 @@ The screens below come from a rehearsal with 42 simulated participants. Simulate
 | ![Yankı, the AI tool](screenshots/en/ai-tool.jpg) **Yankı, the AI tool.** The session begins by introducing Yankı, a tool based on generative AI. | ![A peak in the noise](screenshots/en/signal.jpg) **A peak in the noise.** The AI tool has an answer. The room has one observation. |
 | ![The room's random numbers](screenshots/en/random-numbers.jpg) **The room's random numbers.** People and language models share the same favourite number. | ![The room and the counting model](screenshots/en/room-and-model.jpg) **The room and the counting model.** Surprise per letter, for the room and for a Markov model. |
 | ![Writing by counting](screenshots/en/writing-by-counting.jpg) **Writing by counting.** Text written by a model that only counts letters, and its error on unseen text. | ![The "I don't know" experiment](screenshots/en/dont-know-experiment.jpg) **The "I don't know" experiment.** The effect of a penalty, estimated with a crossover design. |
-| ![Why LLMs make things up](screenshots/en/why-llms-make-things-up.jpg) **Why LLMs make things up.** The confidence threshold that follows from a scoring rule. | ![Signal hunt](screenshots/en/signal-hunt.jpg) **Signal hunt.** The smallest p-value on each phone moves to the left as the search goes on. |
+| ![Why LLMs make things up](screenshots/en/why-llms-make-things-up.jpg) **Why LLMs make things up.** The confidence threshold that follows from a scoring rule. | ![Measuring sureness](screenshots/en/measuring-sureness.jpg) **Measuring sureness.** Calibration needs many answers. The Brier score rewards the probability that one really believes. |
+| ![The p-value](screenshots/en/p-value.jpg) **The p-value.** Before the signal hunt, the analysis of a sample recording is explained on the main screen. | ![Signal hunt](screenshots/en/signal-hunt.jpg) **Signal hunt.** The smallest p-value on each phone moves to the left as the search goes on. |
 | ![Forking paths](screenshots/en/forking-paths.jpg) **Forking paths.** One researcher, 29 teams and 14 language models face the same problem. | ![Lost variety](screenshots/en/lost-variety.jpg) **Lost variety.** Three generations of portraits and the shrinking standard deviation. |
 | ![Three intervals](screenshots/en/three-intervals.jpg) **Three intervals.** Few reliable labels, many biased predictions, and both together. | ![Counting galaxies](screenshots/en/galaxies.jpg) **Counting galaxies.** Eight galaxies on every phone, 2,000 in the catalogue. |
 | ![The statistician's desk](screenshots/en/statisticians-desk.jpg) **The statistician's desk.** What AI speeds up and what the statistician takes on. | ![Deep layer](screenshots/en/deep-layer.jpg) **Deep layer.** The D key opens the formula, its assumptions and the numbers of the room. |
@@ -110,12 +111,12 @@ By the end of the seminar, participants are expected to explain a language model
 | Opening | Joining, meeting Yankı, a first probability for the signal, a random number | Distribution, confidence interval, chi-square goodness of fit | 16 |
 | Reading the message | Shannon's guessing game | Conditional probability, Markov chain, entropy, maximum likelihood, overfitting | 16 |
 | How sure? | Six questions under two rules | Crossover design, expected score, calibration, Brier score | 15 |
-| How many tries? | Signal hunt | p-value, multiple testing, analytic flexibility, preregistration, Bonferroni correction | 15 |
+| How many tries? | Signal hunt | p-value, multiple testing, analytic flexibility, preregistration, Bonferroni correction | 18 |
 | Who made the data? | Alien portraits over three generations | Synthetic data, loss of variance, model collapse, bias and sample size | 10 |
 | Where is the bias? | Counting galaxies | Classifier bias, random sampling, prediction-powered inference | 15 |
 | The source | A clue, the second probability, the answer | Likelihood ratio, updating, rival explanations | 14 |
 
-The plan takes about 100 minutes and leaves time for questions. An activity that is skipped does not break the lecture: Sample data take its place and the screen says so. The [facilitator guide](FACILITATOR.md) goes through every screen.
+The plan takes about 105 minutes and leaves time for questions. An activity that is skipped does not break the lecture: Sample data take its place and the screen says so. The [facilitator guide](FACILITATOR.md) goes through every screen.
 
 ## How points are earned
 

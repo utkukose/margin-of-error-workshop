@@ -69,11 +69,13 @@ Fare hareket ettirildiğinde ekranın kenarlarında geri ve ileri düğmeleri g�
 
 **Ara sıralama (1 dk).** Kısa bir ara vermek için kullanılabilir.
 
-### Deneme sayısı (15 dakika)
+### Deneme sayısı (18 dakika)
 
-**Sinyal avı (3 dk).** Süre 90 saniyedir. Kayıtlarda yalnızca gürültü bulunduğu bu aşamada söylenmemelidir. Denemeler sürdükçe ekrandaki noktalar 0,05'in altına doğru kayar.
+**p değeri (2 dk).** Sinyal avında telefonlarda açılacak ekran, örnek bir kayıt üzerinde tanıtılır. İlk olarak mavi ve açık renkli noktaların hangi ölçümleri gösterdiği ve iki ortalamanın neden karşılaştırıldığı anlatılır. İlk `→` ile p değerinin anlamı açıklanır. İkinci `→` ile iki seçenek değiştirilir ve p değeri 0,567'den 0,041'e iner. Ekrandaki telefonda bir seçeneğe tıklandığında p değeri yeniden hesaplanır, böylece başka analizler de gösterilebilir. Son soru katılımcılara yöneltilmelidir, ancak örnek kayıtta sinyal bulunmadığı bu aşamada söylenmemelidir.
 
-**Sinyal avının sonucu (5 dk).** İlk ekranda duyurulan sinyaller okunur ve kısa bir süre beklenir. `→` tuşuna basıldığında "Hepsi gürültüydü" yazısı görünür. Ardından önceden planlanan tek analizin ve denemelerde bulunan en küçük p değerlerinin dağılımı yan yana gösterilir. Son adımda, 120 analizin tamamı denendiğinde kayıtların yüzde kaçında "anlamlı" bir sonuç çıktığı verilir. Bu oranın %70 civarında olması beklenir.
+**Sinyal avı (3 dk).** Süre 90 saniyedir. Kayıtlarda yalnızca gürültü bulunduğu bu aşamada söylenmemelidir. Denemeler sürdükçe ekrandaki noktalar 0,05'in altına doğru kayar. Sürenin yanındaki sayı, kararını işaretleyen katılımcıları göstermektedir.
+
+**Sinyal avının sonucu (6 dk).** İlk ekranda duyurulan sinyaller okunur ve kısa bir süre beklenir. `→` tuşuna basıldığında "Hepsi gürültüydü" yazısı görünür. Sonraki adımda örnek kayda dönülür ve aynı kayıttan elde edilen üç p değeri yan yana gösterilir: İlk analizde 0,567, iki seçimden sonra 0,041, önceden planlanan analizde 0,950. Ana fikir: Kayıt aynıdır, yalnızca analiz değişmiştir. Ardından bütün kayıtlar için önceden planlanan tek analizin ve denemelerde bulunan en küçük p değerlerinin dağılımı yan yana gösterilir. Son adımda, 120 analizin tamamı denendiğinde kayıtların yüzde kaçında "anlamlı" bir sonuç çıktığı verilir. Bu oranın %70 civarında olması beklenir.
 
 **Analiz tercihleri (4 dk).** Aynı sorunun araştırmacılarda, 29 ekipte ve LLM'lerde nasıl ortaya çıktığı anlatılır. Üçüncü grafik bir şemadır ve sayısal değer içermez.
 
