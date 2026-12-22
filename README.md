@@ -151,9 +151,9 @@ Points that would give an answer away are held back until the screen has shown i
 
 ## Running the materials
 
-- **Live session:** Open [present.html](https://hatapayi.utkukose.com/present.html) on the presenter's computer and press "Start a live session". The second screen shows the QR code and the room code. `→`, `Space` or `PageDown` moves forward and opens the activities, so a presentation clicker works as well. `←` goes back one step.
+- **Live session:** Open [present.html](https://hatapayi.utkukose.com/present.html) on the presenter's computer and press "Start a live session". The second screen shows the QR code and the room code. `→`, `Space` or `PageDown` moves forward and opens the activities, so a presentation clicker works as well. `←` goes back one step. With a mouse, the buttons at the edges of the screen do the same.
 - **Keys:** `D` opens the deep layer, `K` the references, `Q` the QR code and `H` the list of all keys. `+` adds 15 seconds, `G` fills an activity with sample data, `L` switches the language, `F` toggles full screen and `E` ends the session.
-- **Rehearsal alone:** [present.html?demo=42](https://hatapayi.utkukose.com/present.html?demo=42&lang=en) needs no server and no phones.
+- **Rehearsal alone:** [present.html?demo=42](https://hatapayi.utkukose.com/present.html?demo=42&lang=en) needs no server and no phones. The button on the cover or the `→` key begins the rehearsal.
 - **Phone screens alone:** [join.html?try=av](https://hatapayi.utkukose.com/join.html?try=av&lang=en) shows every activity without a room.
 - **Rehearsal with simulated phones:** `node tools/rehearsal.mjs https://hatapayi.utkukose.com <room code> 40` lets 40 simulated phones join a live room. Simulated answers must never be presented to an audience as real data.
 - **Own server:** [deploy/DEPLOY.md](deploy/DEPLOY.md) explains how to run the workshop at another address. On a server with Nginx, `deploy/install.sh` does the whole installation.

@@ -28,6 +28,8 @@ The guide gives away the end of the story. It should not be shared with particip
 | `K`, `H` | References and all shortcuts |
 | `E` | Ends the session |
 
+When the mouse moves, back and forward buttons appear at the edges of the screen.
+
 ## Flow
 
 ### Opening, 14 minutes

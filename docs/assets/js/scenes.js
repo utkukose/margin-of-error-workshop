@@ -28,7 +28,8 @@
   SC.kapak = { bleed: true, view: function (v) {
     X.put(v, el('div.cover', [D.night({}), el('div.tx.now', [
       el('h1', { style: X.lang === 'en' ? { fontSize: '8.3rem', whiteSpace: 'nowrap', lineHeight: 1.1 } : {} }, X.t(C.APP.name)), el('div', { style: { width: X.lang === 'en' ? '55rem' : '43rem', margin: '-.6rem 0 0 .4rem' } }, D.under('now')),
-      el('p.sub', X.t(C.APP.title)), el('p.hand.tag', { style: X.lang === 'en' ? { fontSize: '2.5rem', whiteSpace: 'nowrap' } : {} }, X.t(C.APP.tagline))
+      el('p.sub', X.t(C.APP.title)), el('p.hand.tag', { style: X.lang === 'en' ? { fontSize: '2.5rem', whiteSpace: 'nowrap' } : {} }, X.t(C.APP.tagline)),
+      P.coverHint()
     ]), el('div.who', [el('b', C.APP.presenter), X.t(C.APP.position), el('br'), U.idLine(), el('br'), X.t(C.APP.host) + ', ' + X.t(C.APP.date)]),
     el('div.logo', el('img', { src: 'assets/img/aiarc-logo.png', alt: 'SDÜ AIARC / YAZEM' }))]));
   } };

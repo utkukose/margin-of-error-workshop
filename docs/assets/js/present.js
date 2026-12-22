@@ -317,13 +317,28 @@
   P.finals = finals;
 
   /* ---------- frame ---------- */
-  let topEl, progEl, viewEl, stageEl;
+  let topEl, progEl, viewEl, stageEl, backEl, nextEl, still = null;
+  function edge(cls, d, f) {
+    return el('button.edge.' + cls, { type: 'button', tabindex: -1, onclick: function () { this.blur(); f(); } }, X.svg('svg', { viewBox: '0 0 10 16', 'aria-hidden': 'true' }, X.svg('path', { d: d })));
+  }
   function frame() {
     X.clear(app);
     topEl = el('div.top'); progEl = el('nav.prog', { 'aria-label': X.t(L('Akış', 'Flow')) }); viewEl = el('main.view');
-    stageEl = el('div.stage', [topEl, viewEl, progEl]);
+    backEl = edge('l', 'M8 1 2 8l6 7', prev); nextEl = edge('r', 'M2 1l6 7-6 7', next);
+    stageEl = el('div.stage' + (P.sample ? '.smp' : ''), [topEl, viewEl, progEl, backEl, nextEl]);
     app.appendChild(stageEl);
+    mouse(8000);
   }
+  /* The buttons for the mouse: always there in a rehearsal, and for a few seconds after a movement in a live session. */
+  function mouse(ms) {
+    if (!stageEl) return;
+    stageEl.classList.add('mv');
+    clearTimeout(still);
+    still = setTimeout(function () { stageEl.classList.remove('mv'); }, ms);
+  }
+  document.addEventListener('pointermove', function (e) { if (P.started && e.pointerType !== 'touch') mouse(2500); });
+  const TOUCH = matchMedia('(pointer:coarse)').matches;
+  P.coverHint = function () { return el('button.go1', { type: 'button', onclick: next }, X.ui(TOUCH ? 'goTap' : 'go')); };
   function top() {
     if (!topEl) return;
     X.clear(topEl);
@@ -342,6 +357,9 @@
   }
   function prog() {
     X.clear(progEl);
+    [[backEl, 'prev', '←'], [nextEl, 'next', '→']].forEach(function (b) { const t = X.ui(b[1]) + ' (' + b[2] + ')'; b[0].title = t; b[0].setAttribute('aria-label', t); });
+    backEl.hidden = P.i === 0;
+    nextEl.hidden = P.i === P.scenes.length - 1 && P.step >= cur().steps;
     Object.keys(C.SECTIONS).forEach(function (k) {
       const l = P.scenes.map(function (s, i) { return [s, i]; }).filter(function (x) { return x[0].sec === k; });
       progEl.appendChild(el('div.g' + (cur().sec === k ? '.on' : ''), { style: { flex: String(l.length) } }, [el('span', X.t(C.SECTIONS[k])),
@@ -389,7 +407,7 @@
   P.timerBox = function () {
     return el('div.stack', [el('div.clock', [el('b', { id: 'clk' }, ''), el('span', [el('span', { id: 'cnt' }, X.num((P.act[cur().id] && P.act[cur().id].now || []).length)), ' / ' + X.num(P.count()) + ' ' + X.ui('answers')])]), el('div.tm', { id: 'tm' }, el('i'))]);
   };
-  P.startHint = function () { return el('div.start', X.ui('begin')); };
+  P.startHint = function () { return el('button.start', { type: 'button', onclick: next }, X.ui(TOUCH ? 'beginTap' : 'begin')); };
   let lastSec = null;
   function clock() {
     const c = document.getElementById('clk'), b = document.getElementById('tm');
@@ -451,7 +469,7 @@
   });
   document.addEventListener('click', function (e) {
     if (!P.started || P.over || e.target.closest('button,a,input,.prog,.deep,.nav')) return;
-    if (matchMedia('(pointer:coarse)').matches) { if (e.clientX < innerWidth * 0.25) prev(); else next(); }
+    if (TOUCH) { if (e.clientX < innerWidth * 0.25) prev(); else next(); }
   });
   document.addEventListener('hp:lang', function () { if (P.started) render(true); else goScreen(); });
 

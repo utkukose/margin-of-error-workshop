@@ -151,9 +151,9 @@ Yanıtı ele verecek puanlar, ekran yanıtı gösterene kadar bekletilir.
 
 ## Kullanım
 
-- **Canlı oturum:** Sunum bilgisayarında [present.html](https://hatapayi.utkukose.com/present.html) açılır ve "Canlı oturum başlat" düğmesine basılır. İkinci ekranda karekod ve oda kodu bulunur. `→`, `Space` ya da `PageDown` ilerletir ve etkinlikleri başlatır. Sunum kumandası da kullanılabilir. `←` bir adım geri döner.
+- **Canlı oturum:** Sunum bilgisayarında [present.html](https://hatapayi.utkukose.com/present.html) açılır ve "Canlı oturum başlat" düğmesine basılır. İkinci ekranda karekod ve oda kodu bulunur. `→`, `Space` ya da `PageDown` ilerletir ve etkinlikleri başlatır. Sunum kumandası da kullanılabilir. `←` bir adım geri döner. Ekranın kenarlarındaki düğmeler fareyle aynı işi görür.
 - **Tuşlar:** `D` derin katmanı, `K` kaynakları, `Q` karekodu, `H` bütün kısayolları açar. `+` süreye 15 saniye ekler, `G` etkinliği örnek veriyle doldurur, `L` dili değiştirir, `F` tam ekrana geçer, `E` oturumu sonlandırır.
-- **Tek başına prova:** [present.html?demo=42](https://hatapayi.utkukose.com/present.html?demo=42&lang=tr) sunucu ve telefon gerektirmez.
+- **Tek başına prova:** [present.html?demo=42](https://hatapayi.utkukose.com/present.html?demo=42&lang=tr) sunucu ve telefon gerektirmez. Prova, kapaktaki düğmeyle ya da `→` tuşuyla başlar.
 - **Yalnız telefon ekranları:** [join.html?try=av](https://hatapayi.utkukose.com/join.html?try=av&lang=tr) bütün etkinlikleri oda açmadan gösterir.
 - **Simüle edilmiş telefonlarla prova:** `node tools/rehearsal.mjs https://hatapayi.utkukose.com <oda kodu> 40` komutu canlı odaya 40 simüle telefon ekler. Simüle edilen yanıtlar hiçbir zaman gerçek veri gibi sunulmamalıdır.
 - **Kendi sunucusu:** Atölyenin başka bir adreste nasıl çalıştırılacağı [deploy/DEPLOY.md](deploy/DEPLOY.md) dosyasında anlatılmaktadır. Nginx bulunan bir sunucuda bütün kurulumu `deploy/install.sh` yapar.

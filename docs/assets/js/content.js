@@ -6,7 +6,7 @@
   C.L = L;
 
   C.APP = {
-    version: '1.1.0',
+    version: '1.1.1',
     name: L('Hata Payı', 'Margin of Error'),
     tagline: L('YZ yanıtı verir, istatistikçi hata payını söyler.', 'AI gives the answer. The statistician gives the margin of error.'),
     title: L('Üretken Yapay Zeka Çağında İstatistik ve Veri Bilimi', 'Statistics and Data Science in the Age of Generative Artificial Intelligence'),
@@ -90,7 +90,9 @@
     live: L('Canlı', 'Live'), off: L('Bağlantı yok', 'Offline'), re: L('Yeniden bağlanılmaktadır', 'Reconnecting'), sample: L('Örnek veri', 'Sample data'), ended: L('Oturum sona erdi', 'Session ended'),
     simulated: L('Örnek veri: Simülasyon', 'Sample data: Simulation'),
     room: L('Oda', 'Room'), people: L('katılımcı', 'participants'), answers: L('yanıt', 'answers'),
+    go: L('Başlamak için → tuşuna basınız ya da tıklayınız', 'Press → or click here to begin'),
     begin: L('Başlatmak için → tuşuna basınız', 'Press → to open the activity'),
+    goTap: L('Başlamak için dokununuz', 'Tap to begin'), beginTap: L('Başlatmak için dokununuz', 'Tap to open the activity'),
     timeUp: L('Süre doldu', 'Time is up'), sec: L('sn', 's'),
     next: L('İleri', 'Next'), prev: L('Geri', 'Back'), deep: L('Derin katman', 'Deep layer'), refs: L('Kaynaklar', 'References'), close: L('Kapat', 'Close'),
     joinTitle: L('Gözlemevine katılınız', 'Join the observatory'),

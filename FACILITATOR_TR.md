@@ -28,6 +28,8 @@ Rehber öykünün sonunu da içerir. Katılımcılarla oturumdan önce paylaşı
 | `K`, `H` | Kaynaklar ve bütün kısayollar |
 | `E` | Oturumu sonlandırır |
 
+Fare hareket ettirildiğinde ekranın kenarlarında geri ve ileri düğmeleri görünür.
+
 ## Akış
 
 ### Açılış, 14 dakika
