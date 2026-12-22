@@ -21,9 +21,12 @@ say()  { printf '\n== %s\n' "$*"; }
 stop() { printf '\nSTOPPED: %s\n' "$*" >&2; exit 1; }
 busy() { [ -n "$(ss -ltnH "sport = :$1")" ]; }
 health() { [[ "$(curl -s --max-time 5 "$1/api/health" 2>/dev/null)" == *'"app":"margin-of-error"'* ]]; }
+# The scheduled renewal of the server waits for a random time of up to eight minutes and allows no second Certbot
+# meanwhile. The certificate gets its own name, so that Certbot never offers to replace another certificate.
 certificate() {
-  for _ in $(seq 1 24); do pgrep -x certbot >/dev/null || break; echo "Waiting for another Certbot process."; sleep 5; done
-  certbot --nginx -d "$DOMAIN" --redirect "$@" && return
+  if pgrep -x certbot >/dev/null; then echo "Certbot is renewing other certificates. This can take up to fifteen minutes."; fi
+  for _ in $(seq 1 90); do pgrep -x certbot >/dev/null || break; sleep 10; done
+  certbot --nginx -d "$DOMAIN" --cert-name "$DOMAIN" --redirect "$@" && return
   ps -o pid,etime,cmd -C certbot || true
   stop "Certbot did not finish. Everything else is ready. Run the script again after a few minutes."
 }

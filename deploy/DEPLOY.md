@@ -17,10 +17,11 @@ The script needs Nginx and Python 3.8 or later. It creates the Python environmen
 
 - **Another address or port:** `sudo bash deploy/install.sh statistics.example.org 8100`. Port 8095 is the default. If the port is taken, the next free port is used.
 - **Another run:** The script can be run again at any time outside a session. It repeats only what is missing, for example the certificate when the DNS record was not ready before.
+- **Other certificates on the server:** The scheduled renewal of Certbot can keep the script waiting for some minutes. If Certbot ever offers to expand or replace the certificate of another site, choose "Cancel".
 
 ## 3. Other ways
 
-- **Without the script:** Create a virtual environment in `.venv`, install `server/requirements.txt`, copy `deploy/margin-of-error.service` to `/etc/systemd/system/` and `deploy/nginx.conf` to the Nginx sites, and run `sudo certbot --nginx -d hatapayi.utkukose.com --redirect`.
+- **Without the script:** Create a virtual environment in `.venv`, install `server/requirements.txt`, copy `deploy/margin-of-error.service` to `/etc/systemd/system/` and `deploy/nginx.conf` to the Nginx sites, and run `sudo certbot --nginx -d hatapayi.utkukose.com --cert-name hatapayi.utkukose.com --redirect`.
 - **Docker:** `sudo docker compose up -d --build` starts the server on `127.0.0.1:8095`. The proxy is set up as above.
 - **Caddy:** Add the block in `deploy/Caddyfile` to the existing Caddyfile and run `sudo systemctl reload caddy`.
 - **Plesk:** Add the subdomain and issue a Let's Encrypt certificate for it. In "Apache & nginx Settings", turn off "Proxy mode" and paste the `location / { ... }` block of `deploy/nginx.conf` into "Additional nginx directives".
