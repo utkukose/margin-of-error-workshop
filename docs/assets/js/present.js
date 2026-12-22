@@ -71,17 +71,22 @@
       if (m.saved && !P.restored) restore(m.saved);
       P.restored = true;
       render();
+      if (P.askEnd) { P.askEnd = false; endSession(); }
     } else if (m.t === 'joined') { person(m); if (cur().id === 'katil') { X.play('pop'); render(true); } top(); }
     else if (m.t === 'roster') { P.online = m.online; top(); }
     else if (m.t === 'agg' && P.cur && m.id === P.cur.id && P.run) incoming(A.parse(m.data));
-    else if (m.t === 'closed') { P.ended = true; render(); }
+    else if (m.t === 'closed') {
+      P.ended = true;
+      X.store('hp.session', null);
+      if (!P.restored) { P.ended = false; P.live = null; P.msg = X.ui('gone'); goScreen(); } else render();
+    }
   }
   function connect(room, key) {
     P.room = room; P.key = key;
     X.store('hp.session', { room: room, key: key, at: Date.now() });
     P.live = new X.Live({ room: room, role: 'presenter', key: key, on: onMsg, state: function (s) {
       P.conn = s;
-      if (s === 'gone') { X.store('hp.session', null); P.live = null; P.msg = X.ui('noServer'); goScreen(); return; }
+      if (s === 'gone') { X.store('hp.session', null); P.live = null; P.msg = X.ui('gone'); goScreen(); return; }
       if (s === 'online' && P.cur && P.again) P.again();
       top();
     } });
@@ -99,7 +104,7 @@
       const a = P.act[k];
       if (a.status === 'done') act[k] = { sample: a.sample, lang: a.lang, rows: a.rows && pack(a.rows), list: a.list && a.list.map(pack), gens: a.gens, pool: a.pool };
     });
-    P.live.send({ t: 'save', blob: { i: P.i, step: P.step, act: act } });
+    P.live.send({ t: 'save', blob: { i: P.i, step: P.step, t0: P.t0, act: act } });
   }
   function restore(b) {
     Object.keys(b.act || {}).forEach(function (k) {
@@ -107,6 +112,7 @@
       P.act[k] = { status: 'done', sample: a.sample, lang: a.lang, rows: a.rows && unpack(a.rows), list: a.list && a.list.map(unpack), gens: a.gens, pool: a.pool };
       compute(k);
     });
+    if (b.t0) P.t0 = b.t0;
     P.i = Math.min(P.scenes.length - 1, b.i || 0);
     P.step = b.step || 0;
     if (cur().act && P.step >= 1 && !(P.act[cur().id] && P.act[cur().id].status === 'done')) P.step = 0;
@@ -192,6 +198,7 @@
     compute(sc.id);
     push(r.id, 'closed', { a: sc.act, l: a.lang, r: P.sample ? {} : results(P.pts[sc.id]), done: 1 });
     save();
+    keep();
     if (cur() === sc) render(true);
   }
   function compute(id) {
@@ -283,7 +290,7 @@
     const sc = cur(), a = P.act[sc.id];
     P.fwd = true;
     if (sc.act) {
-      if (P.step === 0) { P.step = 1; if (!(a && a.status === 'done')) open(sc); render(); return; }
+      if (P.step === 0) { P.step = 1; if (!(a && a.status === 'done')) { if (P.ended) fill(sc.id); else open(sc); } render(); return; }
       if (P.step === 1 && a && a.status === 'open') { if (P.run) finish(); else if (a.pause) { clearTimeout(a.pause); windowOpen(sc); render(true); } return; }
     }
     if (P.step < sc.steps) { P.step++; save(); render(); X.play('tick'); } else go(P.i + 1);
@@ -317,13 +324,15 @@
   P.finals = finals;
 
   /* ---------- frame ---------- */
-  let topEl, progEl, viewEl, stageEl, backEl, nextEl, still = null;
+  let topEl, infEl, saveEl, endEl, progEl, viewEl, stageEl, backEl, nextEl, still = null;
   function edge(cls, d, f) {
     return el('button.edge.' + cls, { type: 'button', tabindex: -1, onclick: function () { this.blur(); f(); } }, X.svg('svg', { viewBox: '0 0 10 16', 'aria-hidden': 'true' }, X.svg('path', { d: d })));
   }
   function frame() {
     X.clear(app);
-    topEl = el('div.top'); progEl = el('nav.prog', { 'aria-label': X.t(L('Akış', 'Flow')) }); viewEl = el('main.view');
+    saveEl = el('button.tb', { type: 'button', onclick: function () { this.blur(); saveFile(); } }, [X.svg('svg', { viewBox: '0 0 16 16', 'aria-hidden': 'true' }, X.svg('path', { d: 'M8 2v8M4.5 7 8 10.5 11.5 7M2.5 13.5h11' })), 'JSON']);
+    endEl = el('button.tb', { type: 'button', onclick: function () { this.blur(); endSession(); } });
+    topEl = el('div.top', [infEl = el('div.inf'), saveEl, endEl]); progEl = el('nav.prog', { 'aria-label': X.t(L('Akış', 'Flow')) }); viewEl = el('main.view');
     backEl = edge('l', 'M8 1 2 8l6 7', prev); nextEl = edge('r', 'M2 1l6 7-6 7', next);
     stageEl = el('div.stage' + (P.sample ? '.smp' : ''), [topEl, viewEl, progEl, backEl, nextEl]);
     app.appendChild(stageEl);
@@ -341,18 +350,20 @@
   P.coverHint = function () { return el('button.go1', { type: 'button', onclick: next }, X.ui(TOUCH ? 'goTap' : 'go')); };
   function top() {
     if (!topEl) return;
-    X.clear(topEl);
-    const sc = cur(), s = P.sample ? ['sample', X.ui('sample')] : P.conn === 'online' ? ['', X.ui('live')] : P.conn === 'reconnecting' ? ['off', X.ui('re')] : ['off', X.ui('off')];
+    X.clear(infEl);
+    saveEl.title = X.ui('data') + ' (J)'; saveEl.setAttribute('aria-label', X.ui('data'));
+    endEl.textContent = X.ui(P.ended ? 'endView' : P.sample ? 'endDemo' : 'end'); endEl.title = endEl.textContent + ' (E)';
+    const sc = cur(), s = P.ended ? ['done', X.ui('ended')] : P.sample ? ['sample', X.ui('sample')] : P.conn === 'online' ? ['', X.ui('live')] : P.conn === 'reconnecting' ? ['off', X.ui('re')] : ['off', X.ui('off')];
     const mins = P.t0 ? Math.floor((Date.now() - P.t0) / 60000) : 0, plan = P.scenes.slice(0, P.i + 1).reduce(function (a, x) { return a + x.min; }, 0);
     const d = new Date();
-    X.put(topEl, 
+    X.put(infEl,
       el('span.brand', [X.t(C.APP.name), ' ', el('b', '±')]),
       el('span.where', [el('b', X.t(C.SECTIONS[sc.sec])), X.t(sc.t)]),
       el('span.sp'),
-      el('span.st' + (s[0] ? '.' + s[0] : ''), [el('i'), P.ended ? X.ui('ended') : s[1]]),
+      el('span.st' + (s[0] ? '.' + s[0] : ''), [el('i'), s[1]]),
       el('span.st', [el('b', X.num(P.count())), X.ui('people')]),
       P.room && !P.sample ? el('span.st', [X.ui('room'), el('b', P.room)]) : null,
-      el('span.st', { title: X.t(L('Saat, geçen süre / planlanan süre', 'Clock, time used / time planned')) }, [el('span', String(d.getHours()).padStart(2, '0') + X.t(L('.', ':')) + String(d.getMinutes()).padStart(2, '0')), el('span', mins + ' / ' + plan + ' ' + X.t(L('dk', 'min')))])
+      el('span.st', { title: X.t(L('Saat ve geçen süre / planlanan süre', 'Clock, time used / time planned')) }, [el('span', String(d.getHours()).padStart(2, '0') + X.t(L('.', ':')) + String(d.getMinutes()).padStart(2, '0')), el('span', mins + ' / ' + plan + ' ' + X.t(L('dk', 'min')))])
     );
   }
   function prog() {
@@ -433,13 +444,75 @@
     over([el('div', { style: { width: P.room && !P.sample ? '36rem' : '30rem', textAlign: 'center' } }, P.room && !P.sample ? P.joinCard() : el('p', X.ui('demoHint')))]);
   }
   P.joinCard = function () {
+    if (P.ended) return el('div.qrc', el('p.body', X.ui('ended')));
     const u = X.joinUrl(P.room);
     return el('div.qrc', [X.qr(u), el('b', P.room), el('span', u.replace(/^https?:\/\//, '').replace(/\?.*$/, ''))]);
   };
-  function confirmBox(q, yes, f) {
-    over([el('h2', q), el('div.rowx', [el('button.btn.p', { onclick: function () { closeOver(); f(); } }, yes), el('button.btn', { onclick: closeOver }, X.ui('no'))])]);
+  /* A question with its buttons: [text, action]. The first one is the main one. */
+  function ask(title, text, buttons) {
+    over([el('h2', title), text ? el('p.ask', text) : null, el('div.rowx', buttons.map(function (b, i) { return el('button.btn' + (i || buttons.length < 2 ? '' : '.p'), { type: 'button', onclick: function () { closeOver(); if (b[1]) b[1](); } }, b[0]); }))]);
   }
-  function endSession() { confirmBox(X.ui('endQ'), X.ui('yes'), function () { if (P.live) P.live.send({ t: 'close' }); P.ended = true; X.store('hp.session', null); render(); }); }
+  function confirmBox(q, yes, f) { ask(q, null, [[yes, f], [X.ui('no')]]); }
+
+  /* ---------- the end of a session and its data ---------- */
+  /* The galaxy count needs the catalogue, which is still being computed in the first seconds after a reload. */
+  function whenReady(f) {
+    const a = P.act.gokada;
+    if (a && a.status === 'done' && !a.res && (P.sample || !a.sample)) H.Galaxy.catalogue(function (c) { P.cat = c; if (!a.res) compute('gokada'); f(); });
+    else f();
+  }
+  function saveFile() {
+    whenReady(function () {
+      if (!H.Export.any(P)) { ask(X.ui('data'), X.ui('dataNone'), [[X.ui('close')]]); return; }
+      const f = H.Export.file(P);
+      X.download(f.name, f.text);
+    });
+  }
+  /* The same file, kept in this browser in case the page is closed before the download. */
+  function keep() {
+    if (P.sample || !P.room) return;
+    whenReady(function () {
+      if (!H.Export.any(P)) return;
+      const f = H.Export.file(P);
+      X.store('hp.last', { room: P.room, at: Date.now(), name: f.name, text: f.text });
+    });
+  }
+  function endSession() {
+    if (P.ended) { endScreen(); return; }
+    if (P.sample) { ask(X.ui('endDemoQ'), X.ui('endDemoText'), [[X.ui('endDemo'), toStart], [X.ui('data'), saveFile], [X.ui('no')]]); return; }
+    const end = function (file) {
+      if (P.run) { const a = P.act[P.run.sc.id]; clearTimeout(a.pause); a.status = 'idle'; P.run = null; P.timer = null; }
+      if (P.live) P.live.send({ t: 'close' });
+      P.ended = true;
+      X.store('hp.session', null);
+      keep();
+      endScreen();
+      if (file) saveFile();
+    };
+    ask(X.ui('endQ'), X.ui('endText'), H.Export.any(P) ? [[X.ui('endSave'), function () { end(true); }], [X.ui('endOnly'), function () { end(false); }], [X.ui('no')]] : [[X.ui('end'), function () { end(false); }], [X.ui('no')]]);
+  }
+  function endScreen() {
+    P.started = false; P.page = 'end';
+    closeOver();
+    X.clear(app);
+    topEl = progEl = viewEl = stageEl = null;
+    const has = H.Export.any(P), late = P.i >= P.scenes.findIndex(function (s) { return s.id === 'final'; });
+    app.appendChild(el('div.cover', [D.night({ open: late }), el('div.tx', { style: { top: '9rem', width: '62rem' } }, [
+      el('h1', { style: { fontSize: '7.4rem' } }, X.ui('ended')), el('p.sub', { style: { fontSize: '1.9rem', maxWidth: '54rem', textWrap: 'pretty' } }, X.ui('endedText').replace('{r}', P.room)),
+      el('div.go', { style: { position: 'static', padding: '2.6rem 0 0', color: '#17233A' } }, [
+        has ? el('button.btn.p', { id: 'data', type: 'button', onclick: saveFile }, X.ui('data')) : null,
+        el('p.small', { style: { color: '#C9D2EE', maxWidth: '44rem' } }, X.ui(has ? 'dataNote' : 'dataNone')),
+        el('button.btn', { id: 'screens', type: 'button', onclick: function () { P.started = true; P.page = 'run'; frame(); render(true); } }, X.ui('toScreens')),
+        el('button.btn', { id: 'home', type: 'button', onclick: toStart }, X.ui('toStart'))
+      ])])]));
+  }
+  /* The last screen has no top bar, so it carries the button itself. */
+  P.endButton = function () { return el('button.go1', { type: 'button', onclick: P.ended ? saveFile : endSession }, X.ui(P.ended ? 'data' : P.sample ? 'endDemo' : 'end')); };
+  /* A fresh page, so that nothing of the old session stays behind. */
+  function toStart() {
+    const s = new URLSearchParams(location.search).get('server');
+    location.href = location.pathname + '?lang=' + X.lang + (s ? '&server=' + encodeURIComponent(s) : '');
+  }
   function resetSession() {
     confirmBox(X.ui('resetQ'), X.ui('reset'), function () { P.act = {}; P.pts = {}; P.run = null; P.timer = null; if (P.live) P.live.send({ t: 'reset' }); go(1); });
   }
@@ -465,17 +538,18 @@
     else if (c === 'm') X.mute();
     else if (c === 'f') { if (document.fullscreenElement) document.exitFullscreen(); else if (document.documentElement.requestFullscreen) document.documentElement.requestFullscreen(); }
     else if (c === 'e') endSession();
+    else if (c === 'j') saveFile();
     else if (c === 'x') resetSession();
   });
   document.addEventListener('click', function (e) {
     if (!P.started || P.over || e.target.closest('button,a,input,.prog,.deep,.nav')) return;
     if (TOUCH) { if (e.clientX < innerWidth * 0.25) prev(); else next(); }
   });
-  document.addEventListener('hp:lang', function () { if (P.started) render(true); else goScreen(); });
+  document.addEventListener('hp:lang', function () { if (P.started) render(true); else if (P.page === 'end') endScreen(); else goScreen(); });
 
   /* ---------- start ---------- */
   function begin() {
-    P.started = true; P.t0 = Date.now();
+    P.started = true; P.page = 'run'; P.t0 = Date.now();
     frame();
     setTimeout(function () { P.modelFor(X.lang); }, 300);
     setTimeout(function () { H.Galaxy.catalogue(function (c) { P.cat = c; }); }, 900);
@@ -493,13 +567,16 @@
     P.started = false;
     X.clear(app);
     topEl = progEl = viewEl = null;
-    const s = X.store('hp.session'), ok = s && Date.now() - s.at < 9 * 3600e3;
+    P.page = 'start';
+    const s = X.store('hp.session'), ok = s && Date.now() - s.at < 9 * 3600e3, z = X.store('hp.last');
+    const back = function () { begin(); connect(s.room, s.key); render(); };
     app.appendChild(el('div.cover', [D.night({}), el('div.tx', { style: { top: '9rem' } }, [
       el('h1', { style: { fontSize: '7.4rem' } }, X.t(C.APP.name)), el('p.sub', { style: { fontSize: '2rem' } }, X.t(C.APP.title)),
       el('div.go', { style: { position: 'static', padding: '2.6rem 0 0', color: '#17233A' } }, [
         P.msg ? el('p.note', P.msg) : null,
         el('button.btn.p', { id: 'live', onclick: startLive }, X.ui('start')),
-        ok ? el('button.btn', { onclick: function () { begin(); connect(s.room, s.key); render(); } }, X.ui('back') + ': ' + X.ui('room') + ' ' + s.room) : null,
+        ok ? el('div.rowx', [el('button.btn', { id: 'back', onclick: back }, X.ui('back') + ': ' + X.ui('room') + ' ' + s.room), el('button.btn', { id: 'endopen', onclick: function () { P.askEnd = true; back(); } }, X.ui('endOpen'))]) : null,
+        z && z.text && !(ok && s.room === z.room) ? el('button.btn', { id: 'last', onclick: function () { X.download(z.name, z.text); } }, X.ui('last') + ': ' + X.ui('room') + ' ' + z.room) : null,
         el('button.btn', { id: 'demo', onclick: function () { P.demo(); } }, X.ui('demo')),
         el('p.small', { style: { color: '#C9D2EE', maxWidth: '44rem' } }, X.ui('demoHint')),
         el('button.btn', { onclick: function () { X.setLang(X.lang === 'tr' ? 'en' : 'tr'); } }, X.lang === 'tr' ? 'English' : 'Türkçe')

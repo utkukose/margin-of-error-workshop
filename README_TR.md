@@ -7,11 +7,11 @@
 
 # Hata Payı (Margin of Error)
 
-**Üretken Yapay Zeka Çağında İstatistik ve Veri Bilimi semineri**
+**"Üretken Yapay Zeka Çağında İstatistik ve Veri Bilimi" semineri**
 
 **İstatistik Bölümü, Süleyman Demirel Üniversitesi, Isparta, Türkiye**
 
-*Sunum ekranı ve telefonlarla yürütülen canlı bir oturum: Bir radyo teleskobu gizemli bir sinyal kaydeder, bir YZ aracı kaynağı %99,9 güvenle açıklar, salon dolusu istatistikçi de hata payını kendi verisiyle araştırır*
+*Katılımcıların telefonlarıyla katıldığı canlı ve oyunlaştırılmış bir seminer: Bir yapay zeka aracı, gizemli bir sinyalin kaynağını %99,9 emin olduğunu söyleyerek açıklar. Katılımcılar da bu yanıttaki hata payını kendi verileriyle araştırır.*
 
 ![First version](https://img.shields.io/badge/first%20version-December%202026-566A73)
 ![Format](https://img.shields.io/badge/format-2--hour%20live%20seminar-1F5F8B)
@@ -36,128 +36,135 @@ IEEE Senior Member, ACM Professional Member
 
 [utkukose@sdu.edu.tr](mailto:utkukose@sdu.edu.tr) | [utku.kose@und.edu](mailto:utku.kose@und.edu) | [ukose@up.edu.mx](mailto:ukose@up.edu.mx) | [utkukose@gmail.com](mailto:utkukose@gmail.com)
 
-**[Uygulamayı aç](https://hatapayi.utkukose.com/)** | [Örnek veriyle prova](https://hatapayi.utkukose.com/present.html?demo=42&lang=tr) | [Telefon ekranlarını dene](https://hatapayi.utkukose.com/join.html?try=av&lang=tr) | [Anlatım rehberi](FACILITATOR_TR.md) | [English README](README.md)
+**[Uygulamayı aç](https://hatapayi.utkukose.com/)** | [Örnek verilerle prova](https://hatapayi.utkukose.com/present.html?demo=42&lang=tr) | [Telefon ekranlarını dene](https://hatapayi.utkukose.com/join.html?try=av&lang=tr) | [Anlatım rehberi](FACILITATOR_TR.md) | [English README](README.md)
 
 ![Hata Payı](screenshots/tr/cover.jpg)
 
 </div>
 
-## Atölye hakkında
+## Seminer hakkında
 
-Hata Payı, lisans ve lisansüstü öğrencileri için hazırlanmış iki saatlik, yüz yüze bir seminerdir. Üretken yapay zekânın (YZ) istatistik ve veri biliminde neyi değiştirdiğini, istatistikçiye neyi bıraktığını ele almaktadır. İlk oturum, 23 Aralık 2026 tarihinde Süleyman Demirel Üniversitesi İstatistik Bölümünde gerçekleştirilmektedir.
+Hata Payı, lisans ve lisansüstü öğrencileri için hazırlanmış, yaklaşık iki saat süren yüz yüze bir seminerdir. Seminerde üretken yapay zekanın (ÜYZ) istatistik ve veri bilimi çalışmalarında neleri değiştirdiği ve hangi işlerin istatistikçinin sorumluluğunda kaldığı ele alınmaktadır. İlk oturum, 23 Aralık 2026 tarihinde Süleyman Demirel Üniversitesi İstatistik Bölümünde gerçekleştirilmektedir.
 
-Konu anlatımı ve oyunlar tek bir uygulamada ilerler. Katılımcılar karekodu okutarak telefonlarıyla katılır, düzeylerini ve bir gezegen seçer, Kuzey ya da Güney ekibinde yer alır. Her yanıt sunum ekranında veriye dönüşür. Yöntemler de salonun kendi verisi üzerinde anlatılır.
+Konu anlatımı ile oyunlar aynı uygulama üzerinden yürütülmektedir. Katılımcılar karekodu telefonlarıyla okutarak oturuma katılır, düzeylerini ve bir gezegen seçer. Ardından Kuzey ya da Güney ekibine yerleştirilirler. Telefonlardan gelen yanıtlar sunum ekranında bir veri setine dönüşür ve istatistik yöntemleri bu veri seti üzerinden anlatılır.
 
-**Öykü.** Ufuk Gözlemevi, saat 03.14'te gürültünün içinde bir tepe kaydeder. Gözlemevinin YZ aracı Yankı kaynağı hemen bulur: "Dünya dışı zekâ. %99,9 eminim." Katılımcılar gözlemevinin istatistik ekibidir ve Yankı'nın söylemediği şeyi araştırır. Gözlemevi, Yankı ve kayıtlar kurgudur.
+**Hikâye.** Ufuk Gözlemevi'nde Yankı adlı bir yapay zeka (YZ) aracı kullanılmaktadır. Yankı, üretken yapay zeka tabanlı bir araçtır ve kendisine yöneltilen soruları birkaç saniye içinde yanıtlar. Gözlemevindeki radyo teleskop, saat 13.14'te beklenmedik bir sinyal kaydeder. Yankı, sinyalin kaynağını hemen açıklar: "Dünya dışı bir uygarlık. Bundan %99,9 eminim." Katılımcılar da gözlemevinin istatistik ekibi olarak bu yanıta ne kadar güvenilebileceğini araştırır. Gözlemevi, Yankı ve kayıtlar kurgusaldır.
 
-**Mesajı okumak.** Sinyalin içinde bir mesaj vardır ve salon bu mesajı harf harf tahmin eder. Bu, Shannon'un deneyidir [5]. Küçük bir harf modeli de oyuna katılır. Bu model, 1913'te Markov'un yaptığı gibi yalnızca harfleri sayarak öğrenmiştir [4]. Saymaktan bugünün dil modellerine geçiş kısadır, derin katman bu geçişi en çok olabilirlik olarak yazar.
+**Mesajın çözülmesi.** Sinyalin içinde bir mesaj bulunmaktadır ve katılımcılar bu mesajı harf harf tahmin eder. Etkinlik, Shannon'un tahmin deneyine dayanmaktadır [5]. Aynı harfleri küçük bir model de tahmin eder. Bu model, Markov'un 1913 yılında yaptığı gibi yalnızca harfler sayılarak eğitilmiştir [4]. Bu sayede harf saymaktan günümüzdeki dil modellerine nasıl geçildiği adım adım gösterilmektedir.
 
-**Ne kadar emin?** Altı gök bilimi sorusu, çapraz bir düzende iki ayrı puanlama kuralıyla yanıtlanır. Yanlışın cezası, "Bilmiyorum" yanıtının sıklığını değiştirir. Dil modellerinin uydurmasının bir nedeni de aynı mekanizmadır [7]. Kalibrasyon ve Brier puanı [9], "%99,9 eminim" sözünü sınanabilir hâle getirir.
+**Yanıtın güvenilirliği.** Katılımcılar, astronomiyle ilgili altı soruyu iki farklı puanlama kuralıyla yanıtlar. Yanlış yanıtın cezası olduğunda "Bilmiyorum" diyenlerin oranı değişebilmektedir. Dil modellerinin bilgi uydurmasının nedenlerinden biri de testlerde kullanılan puanlama kurallarıdır [7]. Ardından kalibrasyon ve Brier puanı [9] anlatılır ve "%99,9 eminim" gibi bir sözün nasıl sınanabileceği gösterilir.
 
-**Kaç kez denedi?** Her telefona ayrı bir kayıt ve 120 olası analiz gelir. Her katılımcı kayıtta sinyal olup olmadığına karar verir. Sonuç, analiz esnekliğini [10, 11], yüzlerce analiz çalıştıran YZ etmenlerini [12] ve alınacak önlemleri [13, 14] tartışmaya açar.
+**Deneme sayısı.** Her telefona farklı bir gözlem kaydı gönderilir. Katılımcılar bu kayıt üzerinde 120 farklı analiz deneyebilir ve kayıtta sinyal olup olmadığına karar verir. Elde edilen sonuçlar üzerinden analiz esnekliği [10, 11], yüzlerce analizi kısa sürede deneyebilen YZ etmenleri [12] ve alınabilecek önlemler [13, 14] tartışılır.
 
-**Veriyi kim üretti?** Portreler, üç nesil boyunca bir önceki neslin portrelerinden yeniden üretilir. Salonun standart sapması düşer. Model çöküşünün arkasındaki fikir budur [15] ve gerçek veri bu çöküşü önler [16]. İkinci bir örnek, bir milyon üretilmiş yanıtın neden yanlış yerde duran dar bir aralık verdiğini gösterir.
+**Verinin kaynağı.** Uzaylı portreleri, üç nesil boyunca bir önceki neslin portrelerine bakılarak yeniden hazırlanır ve portrelerdeki çeşitlilik her nesilde biraz daha azalır. Model çöküşü de buna benzer bir süreçtir [15]. Eğitimde gerçek veriler kullanılmaya devam edildiğinde bu çöküş önlenebilmektedir [16]. İkinci bir örnekte ise bir milyon sentetik yanıttan elde edilen dar güven aralığının gerçek değeri neden içermediği anlatılmaktadır.
 
-**Yanlılık nerede?** Yankı 2.000 gökadayı bir saniyede etiketler. Salon bunların bir bölümünü yeniden etiketler. Ardından üç güven aralığı gelir: Yalnız etiketlerden, yalnız YZ'den ve ikisinden birlikte, tahmin destekli çıkarımla (prediction-powered inference) [17].
+**Yanlılık.** Yankı, 2.000 galaksiyi bir saniyede etiketler. Katılımcılar bu galaksilerin bir bölümünü yeniden etiketler. Ardından üç güven aralığı karşılaştırılır: Birincisi yalnızca katılımcıların etiketlerine, ikincisi yalnızca Yankı'nın etiketlerine, üçüncüsü ise tahmin destekli çıkarım (prediction-powered inference) yöntemiyle ikisine birden dayanmaktadır [17].
 
-**Sinyalin kaynağı.** Salon eski sinyallerin geliş saatlerini inceler, olasılığını yeniden söyler ve yanıtı öğrenir. Öykünün sonu gerçek bir olaya dayanır.
+**Sinyalin kaynağı.** Katılımcılar, daha önce kaydedilen sinyallerin geliş saatlerini inceler ve olasılığı yeniden tahmin eder. Son bölümde sinyalin kaynağı açıklanır. Hikâyenin sonu gerçek bir olaya dayanmaktadır.
 
 <details>
-<summary>Öykünün sonu (sürprizi bozar)</summary>
+<summary>Hikâyenin sonu (sürprizi bozar)</summary>
 
-Sinyaller mutfaktan gelmektedir: Biri, çalışan mikrodalga fırının kapağını süre dolmadan açmıştır. Aynı olay Avustralya'daki Parkes radyo teleskobunda yaşanmış, "peryton" adı verilen bu sinyaller yıllarca açıklanamamıştır [20]. Kaynağı bulan şey daha büyük bir model değildir. Sinyallerin geliş saatlerine bakan ve başka bir açıklamayı deneyle sınayan insanlardır.
+Sinyaller mutfaktan gelmektedir: Yemeğini ısıtan biri, mikrodalga fırının kapağını süre dolmadan açmıştır. Aynı olay Avustralya'daki Parkes radyo teleskobunda da yaşanmış ve "peryton" adı verilen bu sinyallerin kaynağı yıllarca bulunamamıştır [20]. Kaynağı bulanlar, sinyallerin hangi saatlerde geldiğini inceleyen ve başka bir açıklamayı deneyle sınayan araştırmacılardır.
 
 </details>
 
 ## Başka derslerde kullanım
 
-Uygulama ve içeriği, atıf verilerek her düzeyde, her ders ve seminerde kullanılabilir. Hatalar ve öneriler deponun issues bölümünden bildirilebilir.
+Uygulama ve içeriği, kaynak gösterilerek her düzeyde, her derste ve her seminerde kullanılabilir. Hata ve önerilerinizi deponun issues bölümünden iletebilirsiniz.
 
 ## Ekranlardan örnekler
 
-Aşağıdaki ekranlar, simüle edilmiş 42 katılımcıyla yapılan bir provadan alınmıştır. Simüle edilen yanıtlar ekranda her zaman işaretlenir.
+Aşağıdaki ekranlar, 42 sanal katılımcıyla yapılan bir provadan alınmıştır. Örnek veriler ekranda her zaman "simülasyon" olarak belirtilmektedir.
 
 | | |
 |---|---|
-| ![Gürültünün içinde bir tepe](screenshots/tr/signal.jpg) **Gürültünün içinde bir tepe.** YZ aracının bir yanıtı, salonun ise tek bir gözlemi vardır. | ![Salonun rastgele sayıları](screenshots/tr/random-numbers.jpg) **Salonun rastgele sayıları.** İnsanların ve dil modellerinin gözde sayısı aynıdır. |
-| ![Salon ile sayan model](screenshots/tr/room-and-model.jpg) **Salon ile sayan model.** Salonun ve Markov modelinin harf başına şaşkınlığı. | ![Sayarak yazmak](screenshots/tr/writing-by-counting.jpg) **Sayarak yazmak.** Yalnızca harf sayan bir modelin yazdığı metin ve hiç görmediği metindeki hatası. |
-| ![Bilmiyorum deneyi](screenshots/tr/dont-know-experiment.jpg) **Bilmiyorum deneyi.** Cezanın etkisi, çapraz düzenle tahmin edilir. | ![LLM neden uydurur?](screenshots/tr/why-llms-make-things-up.jpg) **LLM neden uydurur?.** Bir puanlama kuralından çıkan güven eşiği. |
-| ![Sinyal avı](screenshots/tr/signal-hunt.jpg) **Sinyal avı.** Arama sürdükçe her telefondaki en küçük p değeri sola kayar. | ![Çatallanan yollar](screenshots/tr/forking-paths.jpg) **Çatallanan yollar.** Bir araştırmacı, 29 ekip ve 14 dil modeli aynı sorunla karşılaşır. |
-| ![Kaybolan çeşitlilik](screenshots/tr/lost-variety.jpg) **Kaybolan çeşitlilik.** Üç nesil portre ve küçülen standart sapma. | ![Üç aralık](screenshots/tr/three-intervals.jpg) **Üç aralık.** Az sayıda güvenilir etiket, çok sayıda yanlı tahmin ve ikisi birlikte. |
-| ![Gökada sayımı](screenshots/tr/galaxies.jpg) **Gökada sayımı.** Her telefonda sekiz, katalogda 2.000 gökada bulunur. | ![İstatistikçinin masası](screenshots/tr/statisticians-desk.jpg) **İstatistikçinin masası.** YZ'nin hızlandırdığı ve istatistikçinin üstlendiği işler. |
-| ![Derin katman](screenshots/tr/deep-layer.jpg) **Derin katman.** D tuşu formülü, varsayımları ve salonun sayılarını açar. | ![Sonuçlar](screenshots/tr/results.jpg) **Sonuçlar.** Sıralama, ekip ortalamaları ve rozetler. |
+| ![Yapay zeka aracı Yankı](screenshots/tr/ai-tool.jpg) **Yapay zeka aracı Yankı.** Etkinliğin başında ÜYZ tabanlı bir yapay zeka aracı olan Yankı tanıtılır. | ![Gizemli sinyal](screenshots/tr/signal.jpg) **Gizemli sinyal.** Yankı kesin bir yanıt verir. Elde ise tek bir gözlem vardır. |
+| ![Rastgele sayılar](screenshots/tr/random-numbers.jpg) **Rastgele sayılar.** İnsanların ve dil modellerinin en sık söylediği sayı aynıdır. | ![Katılımcılar ve model](screenshots/tr/room-and-model.jpg) **Katılımcılar ve model.** Katılımcıların ve Markov modelinin tahminleri harf harf karşılaştırılır. |
+| ![Metin üretimi](screenshots/tr/writing-by-counting.jpg) **Metin üretimi.** Yalnızca harfler sayılarak eğitilen modelin ürettiği metinler ve modelin görmediği bir metindeki hatası gösterilir. | !["Bilmiyorum" deneyi](screenshots/tr/dont-know-experiment.jpg) **"Bilmiyorum" deneyi.** Yanlış yanıta verilen cezanın etkisi, çapraz düzenle tahmin edilir. |
+| ![LLM'ler neden bilgi uydurur?](screenshots/tr/why-llms-make-things-up.jpg) **LLM'ler neden bilgi uydurur?.** Puanlama kuralı değiştikçe yanıt vermek için gereken güven eşiği de değişir. | ![Sinyal avı](screenshots/tr/signal-hunt.jpg) **Sinyal avı.** Denemeler sürdükçe her telefonda bulunan en küçük p değeri sola doğru kayar. |
+| ![Analiz tercihleri](screenshots/tr/forking-paths.jpg) **Analiz tercihleri.** Bir araştırmacı, 29 ekip ve 14 dil modeli aynı sorunla karşılaşır. | ![Azalan çeşitlilik](screenshots/tr/lost-variety.jpg) **Azalan çeşitlilik.** Üç nesil boyunca hazırlanan portrelerde standart sapma küçülür. |
+| ![Üç güven aralığı](screenshots/tr/three-intervals.jpg) **Üç güven aralığı.** Az sayıda güvenilir etiket ile çok sayıda yanlı tahmin bir arada kullanılır. | ![Galaksi sayımı](screenshots/tr/galaxies.jpg) **Galaksi sayımı.** Her telefonda sekiz galaksi, katalogda ise 2.000 galaksi bulunur. |
+| ![İstatistikçinin rolü](screenshots/tr/statisticians-desk.jpg) **İstatistikçinin rolü.** YZ araçlarının ve istatistikçinin üstlendiği işler aşama aşama verilir. | ![Ayrıntılı bilgi](screenshots/tr/deep-layer.jpg) **Ayrıntılı bilgi.** D tuşuyla formül, varsayımlar ve katılımcıların verileriyle yapılan hesaplama açılır. |
+| ![Sonuçlar](screenshots/tr/results.jpg) **Sonuçlar.** Sıralama, ekip ortalamaları ve rozetler gösterilir. | ![Oturumun sonu](screenshots/tr/session-end.jpg) **Oturumun sonu.** Oturum bitirilir ve toplanan veriler JSON dosyası olarak indirilir. |
 
 | | | |
 |---|---|---|
-| ![Harfler](screenshots/tr/phone-harf.jpg) | ![Sorular](screenshots/tr/phone-bilmem.jpg) | ![Sinyal avı](screenshots/tr/phone-av.jpg) |
-| Sıradaki harfin tahmini | Bir soru ve puanlama kuralı | Sinyal arayışı |
-| ![Portre](screenshots/tr/phone-portre.jpg) | ![Gökada](screenshots/tr/phone-gokada.jpg) | ![Karne](screenshots/tr/phone-kart.jpg) |
-| Yeni bir portre | Gökada etiketi | Oturum sonundaki karne |
+| ![Harf tahmini](screenshots/tr/phone-harf.jpg) | ![Soru](screenshots/tr/phone-bilmem.jpg) | ![Sinyal avı](screenshots/tr/phone-av.jpg) |
+| Sıradaki harfin tahmin edilmesi | Bir soru ve puanlama kuralı | Gözlem kaydında sinyal aranması |
+| ![Portre](screenshots/tr/phone-portre.jpg) | ![Galaksi](screenshots/tr/phone-gokada.jpg) | ![Karne](screenshots/tr/phone-kart.jpg) |
+| Yeni bir portre hazırlanması | Bir galaksinin etiketlenmesi | Oturum sonunda verilen karne |
 
 ## Hedef kitle
 
-Seminer, istatistik, veri bilimi ve yakın alanların lisans ve lisansüstü öğrencileri için hazırlanmıştır. Ana anlatım için bir istatistiğe giriş dersi yeterlidir. Hemen her ekranda lisansüstü düzey için bir derin katman da bulunur. Programlama bilgisi gerekmez. Katılım için kamerası ve internet tarayıcısı olan bir telefon yeterlidir.
+Seminer; istatistik, veri bilimi ve yakın alanlarda öğrenim gören lisans ve lisansüstü öğrencileri için hazırlanmıştır. Ana anlatımı takip edebilmek için istatistiğe giriş dersi düzeyinde bilgi yeterlidir. Lisansüstü düzey için hemen her ekranda ayrıntılı bilgi bölümü bulunmaktadır. Programlama bilgisi gerekmez. Oturuma katılmak için kamerası ve internet tarayıcısı olan bir telefon yeterlidir.
 
 ## Öğrenme çıktıları
 
-Seminerin sonunda katılımcıların, bir dil modelini veriden tahmin edilen bir koşullu olasılık modeli olarak açıklaması beklenmektedir. Katılımcılar, bir YZ yanıtının neden belirsizlik bilgisi taşıması gerektiğini ve bu bilginin nasıl sınanacağını söyleyebilmelidir. Analiz esnekliğini kendi kararlarında ve YZ etmenlerinin çalışmalarında tanıyabilmelidir. Son olarak örnekleme hatası ile yanlılığı ayırt edebilmeli, az sayıda güvenilir ve rastgele etiketin çok sayıda yanlı tahmini nasıl düzelttiğini açıklayabilmelidir.
+Seminerin sonunda katılımcıların, dil modellerinin veriden tahmin edilen birer koşullu olasılık modeli olduğunu açıklaması beklenmektedir. Katılımcılar, YZ yanıtlarında belirsizliğin neden belirtilmesi gerektiğini ve belirtilen güven düzeyinin nasıl sınanacağını ifade edebilmelidir. Analiz esnekliğini hem kendi kararlarında hem de YZ etmenlerinin çalışmalarında fark edebilmelidir. Son olarak örnekleme hatası ile yanlılığı birbirinden ayırabilmeli ve az sayıda güvenilir etiketin çok sayıda yanlı tahmini nasıl düzelttiğini açıklayabilmelidir.
 
 ## Oturumun akışı
 
 | Bölüm | Etkinlik | İstatistik konuları | Dakika |
 |---|---|---|---|
-| Açılış | Katılım, sinyal için ilk olasılık, rastgele sayı | Dağılım, güven aralığı, ki-kare uyum testi | 14 |
-| Mesajı okumak | Shannon'un tahmin oyunu | Koşullu olasılık, Markov zinciri, entropi, en çok olabilirlik, aşırı öğrenme | 16 |
-| Ne kadar emin? | İki kuralla altı soru | Çapraz düzen, beklenen puan, kalibrasyon, Brier puanı | 15 |
-| Kaç kez denedi? | Sinyal avı | p değeri, çoklu test, analiz esnekliği, ön kayıt, Bonferroni düzeltmesi | 15 |
-| Veriyi kim üretti? | Üç nesil uzaylı portresi | Sentetik veri, varyans kaybı, model çöküşü, yanlılık ve örneklem büyüklüğü | 10 |
-| Yanlılık nerede? | Gökada sayımı | Sınıflandırıcı yanlılığı, rastgele örnekleme, tahmin destekli çıkarım | 15 |
-| Sinyalin kaynağı | İpucu, ikinci olasılık, yanıt | Olabilirlik oranı, güncelleme, rakip açıklamalar | 14 |
+| Açılış | Katılım, Yankı'nın tanıtılması, sinyalle ilgili ilk tahmin, rastgele sayı seçimi | Dağılım, güven aralığı, ki-kare uyum iyiliği testi | 16 |
+| Mesajın çözülmesi | Harf tahmini | Koşullu olasılık, Markov zinciri, entropi, en çok olabilirlik, aşırı öğrenme | 16 |
+| Yanıtın güvenilirliği | İki puanlama kuralıyla altı soru | Çapraz düzen, beklenen puan, kalibrasyon, Brier puanı | 15 |
+| Deneme sayısı | Sinyal avı | p değeri, çoklu test, analiz esnekliği, ön kayıt, Bonferroni düzeltmesi | 15 |
+| Verinin kaynağı | Üç nesil boyunca hazırlanan uzaylı portreleri | Sentetik veri, varyans kaybı, model çöküşü, yanlılık ve örneklem büyüklüğü | 10 |
+| Yanlılık | Galaksi etiketleme | Sınıflandırıcı yanlılığı, rastgele örnekleme, tahmin destekli çıkarım | 15 |
+| Sinyalin kaynağı | İpucu, son tahmin ve sinyalin kaynağının açıklanması | Olabilirlik oranı, kanıtlarla güncelleme, başka açıklamaların sınanması | 14 |
 
-Plan yaklaşık 100 dakika sürer ve sorulara zaman bırakır. Atlanan bir etkinlik anlatımı bozmaz: Yerini örnek veri alır ve ekran bunu belirtir. [Anlatım rehberi](FACILITATOR_TR.md) bütün ekranları tek tek ele almaktadır.
+Oturum yaklaşık 100 dakika sürmekte ve sorular için zaman kalmaktadır. Bir etkinlik atlandığında anlatım kesintiye uğramaz: Sonuç ekranında örnek veriler kullanılır ve bu durum ekranda belirtilir. Bütün ekranlar [anlatım rehberinde](FACILITATOR_TR.md) tek tek açıklanmaktadır.
 
 ## Puanlar ve rozetler
 
 | Etkinlik | Puan | Rozet |
 |---|---|---|
-| İki olasılık tahmini | Brier puanına göre ilk tahmin için en çok 10, son tahmin için en çok 20 | Güncelleyen: Kanıtı görünce tahminini düşürdü. İsabetli tahmin: Son tahmini %10 ya da altıydı |
-| Rastgele sayı | En az seçilen sayı için 5 | |
-| Shannon'un oyunu | Her doğru harf için 3 | Kod çözücü: En az 6 harf |
-| Bilmiyorum deneyi | Doğru yanıt +10, cezalı kuralda yanlış yanıt −10 | Ölçülü: Ceza varken bilmediğini söyledi ve yanlış yanıt vermedi |
-| Sinyal avı | Doğru karar için 20 | Soğukkanlı: Gürültüde sinyal duyurmadı |
-| Uzaylı portresi | Her nesilde en çok 10 | |
-| Gökada sayımı | Her doğru etiket için 3 | Keskin göz: Bütün etiketler doğru |
+| Olasılık tahminleri | Brier puanına göre ilk tahmin için en çok 10, son tahmin için en çok 20 puan verilir | Açık fikirli: Kanıtları gördükten sonra tahminini düşürenlere verilir. İsabetli tahmin: Son tahmini %10 ya da daha düşük olanlara verilir |
+| Rastgele sayı | En az seçilen sayıyı işaretleyenlere 5 puan verilir | |
+| Harf tahmini | Her doğru tahmin için 3 puan verilir | Şifre çözücü: En az 6 harfi doğru tahmin edenlere verilir |
+| "Bilmiyorum" deneyi | Doğru yanıt için 10 puan verilir, cezalı sorularda yanlış yanıt için 10 puan düşülür | Temkinli: Cezalı sorularda yanlış yapmayıp "Bilmiyorum" diyenlere verilir |
+| Sinyal avı | Doğru karar için 20 puan verilir | Soğukkanlı: Gürültüyü sinyal sanmayanlara verilir |
+| Uzaylı portresi | Her nesilde en çok 10 puan verilir | |
+| Galaksi etiketleme | Her doğru etiket için 3 puan verilir | Keskin göz: Bütün galaksileri doğru etiketleyenlere verilir |
 
-Yanıtı ele verecek puanlar, ekran yanıtı gösterene kadar bekletilir.
+Bir sorunun yanıtını önceden belli edebilecek puanlar, yanıt ekranda açıklanana kadar telefonlarda gösterilmez.
 
-## Ekranların arkasındaki istatistik
+## İstatistik hesaplamaları
 
-- İstatistik fonksiyonları JavaScript ile yazılmıştır. Testler, kantiller ve aralıklar SciPy ile karşılaştırılmıştır, farklar 10⁻¹² düzeyindedir.
-- `node tools/simulate.mjs` komutu, atölyedeki simülasyonları oturumda kullanılan dosyalarla yineler. Yalnızca gürültü içeren 4.000 kayıtta planlanan tek analiz %5,0 yanlış alarm verir. 120 analizden en az biri, kayıtların %69'unda "anlamlı" çıkar.
-- Gökada sayımında yalnız YZ etiketlerine dayanan aralık, simüle edilen 4.000 salonun hiçbirinde gerçek oranı kapsamaz. Tahmin destekli aralık ise %94 ile %97'sinde kapsar.
-- Bilmiyorum deneyi iki dönemli çapraz düzendir. Etki, iki ekip ortalamasının ortalamasıdır ve soru sırasının etkisinden arınmıştır.
-- Küçük salonlarda ki-kare testinin yerini 9.999 Monte Carlo tekrarı alır. Bir etki gösterilemediğinde ekrandaki metinler de değişir.
-- Harf modeli, salonun önünde tarayıcıda eğitilir. Türkçe metni Ömer Seyfettin'in 18 öyküsünden, İngilizce metni H. G. Wells'in *The War of the Worlds* adlı romanından alınmıştır.
+- İstatistik fonksiyonları JavaScript ile yazılmıştır. Testler, kantiller ve güven aralıkları SciPy sonuçlarıyla karşılaştırılmış, farkların 10⁻¹² düzeyinde kaldığı görülmüştür.
+- `node tools/simulate.mjs` komutuyla etkinliklerdeki simülasyonlar yeniden yapılabilir. Yalnızca gürültü içeren 4.000 kayıtta, önceden planlanan tek analiz için yanlış alarm oranı %5,0 çıkmaktadır. 120 analizin hepsi denendiğinde ise kayıtların %69'unda en az bir "anlamlı" sonuç bulunmaktadır.
+- Galaksi sayımında, simüle edilen 4.000 oturumun hiçbirinde yalnızca YZ etiketlerine dayanan güven aralığı gerçek oranı kapsamamıştır. Tahmin destekli çıkarımla elde edilen aralıkların kapsama oranı ise %94 ile %97 arasındadır.
+- "Bilmiyorum" deneyinde iki dönemli çapraz düzen kullanılmaktadır. Etki, iki ekibin ortalamaları birlikte değerlendirilerek hesaplanır. Bu sayede soru sırasının etkisi sonuca yansımaz.
+- Katılımcı sayısı az olduğunda ki-kare testi yerine 9.999 tekrarlı Monte Carlo simülasyonu kullanılır. Bir etki gösterilemediğinde ekrandaki açıklamalar da buna göre değişir.
+- Harf modeli, katılımcıların önünde tarayıcıda eğitilir. Türkçe model için Ömer Seyfettin'in 18 öyküsünden, İngilizce model için H. G. Wells'in *The War of the Worlds* adlı romanından yararlanılmıştır.
 
-## Mimari ve gizlilik
+## Oturum verileri
 
-- `docs/` klasörü uygulamayı içerir. Uygulama yalnızca HTML, CSS ve JavaScript'ten oluşur ve derleme gerektirmez. Bu yüzden GitHub Pages ile de yayımlanabilir.
-- `server/` klasörü canlı sunucuyu içerir. Sunucu küçük bir FastAPI uygulamasıdır: Sayfaları iletir ve telefonlar ile sunum ekranı arasındaki bağlantıyı kurar. Atölyenin oturumları [hatapayi.utkukose.com](https://hatapayi.utkukose.com) adresinde yapılmaktadır.
-- Analizler sunum ekranında yapılır. Sunucu yalnızca yanıtları taşır.
-- E-posta adresi ya da parola istenmez. Görünen ad isteğe bağlıdır ve takma ad olabilir. Boş bırakan katılımcıya *Meraklı Kuasar 42* gibi rastgele bir takma ad verilir. `A` tuşu seçilen adların hepsini gizler.
-- Sunucu yanıtları yalnızca bellekte tutar ve bir odayı açılışından on saat sonra unutur.
-- Hiçbir YZ hizmeti çağrılmaz ve oturumun dışına veri çıkmaz. Yankı bir karakterdir, sınıflandırıcısı da tarayıcıda çalışan küçük bir programdır.
-- Canlı sunucuya ulaşılamazsa oturum simüle edilmiş katılımcılarla yürütülür.
+Etkinliğin sonunda "Oturumu bitir" düğmesine basıldığında oda kapatılır ve toplanan veriler JSON dosyası olarak indirilebilir. Oturum devam ederken de `J` tuşuyla ya da ekranın üst kısmındaki "JSON" düğmesiyle veriler indirilebilmektedir. Dosyada bütün etkinliklere verilen yanıtlar, ekranlarda gösterilen istatistikler ve puanlar yer almaktadır.
+
+Dosyada ad ya da takma ad bulunmaz. Aynı katılımcının farklı etkinliklerdeki yanıtları, rastgele oluşturulan bir kodla (`k`) birbirine bağlanır. Düzey bilgisi yalnızca en az beş katılımcının seçtiği düzeyler için verilir. Örnek verilerle doldurulan etkinlikler dosyaya alınmaz. İndirme işleminin unutulması ihtimaline karşı dosyanın bir kopyası sunum bilgisayarındaki tarayıcıda saklanır ve başlangıç ekranından yeniden indirilebilir.
+
+## Teknik yapı ve gizlilik
+
+- `docs/` klasöründe web uygulaması bulunmaktadır. Uygulama yalnızca HTML, CSS ve JavaScript ile yazılmıştır ve derleme gerektirmez. Bu nedenle GitHub Pages üzerinden de yayımlanabilir.
+- `server/` klasöründe canlı sunucu bulunmaktadır. Küçük bir FastAPI uygulaması olan sunucu, sayfaları yayımlar ve telefonlar ile sunum ekranı arasındaki bağlantıyı kurar. Oturumlar [hatapayi.utkukose.com](https://hatapayi.utkukose.com) adresinde yapılmaktadır.
+- Analizler sunum ekranında yapılır, sunucu yalnızca yanıtları iletir.
+- Katılım için e-posta adresi ya da parola istenmez. İsteyen katılımcılar ad yerine takma ad kullanabilir. Bu alan boş bırakıldığında *Meraklı Kuasar 42* gibi rastgele bir takma ad verilir. `A` tuşuyla katılımcıların yazdığı adların tamamı gizlenebilir.
+- Yanıtlar sunucuda yalnızca bellekte tutulur ve oda, açıldıktan on saat sonra silinir.
+- Etkinlik sırasında hiçbir YZ hizmetine bağlanılmaz ve oturum verileri başka bir yere gönderilmez. Yankı kurgusal bir karakterdir. Galaksileri etiketleyen program ise tarayıcıda çalışan küçük bir sınıflandırıcıdır.
+- Sunucuya ulaşılamadığında oturum örnek verilerle yürütülebilir.
 
 ## Kullanım
 
-- **Canlı oturum:** Sunum bilgisayarında [present.html](https://hatapayi.utkukose.com/present.html) açılır ve "Canlı oturum başlat" düğmesine basılır. İkinci ekranda karekod ve oda kodu bulunur. `→`, `Space` ya da `PageDown` ilerletir ve etkinlikleri başlatır. Sunum kumandası da kullanılabilir. `←` bir adım geri döner. Ekranın kenarlarındaki düğmeler fareyle aynı işi görür.
-- **Tuşlar:** `D` derin katmanı, `K` kaynakları, `Q` karekodu, `H` bütün kısayolları açar. `+` süreye 15 saniye ekler, `G` etkinliği örnek veriyle doldurur, `L` dili değiştirir, `F` tam ekrana geçer, `E` oturumu sonlandırır.
-- **Tek başına prova:** [present.html?demo=42](https://hatapayi.utkukose.com/present.html?demo=42&lang=tr) sunucu ve telefon gerektirmez. Prova, kapaktaki düğmeyle ya da `→` tuşuyla başlar.
-- **Yalnız telefon ekranları:** [join.html?try=av](https://hatapayi.utkukose.com/join.html?try=av&lang=tr) bütün etkinlikleri oda açmadan gösterir.
-- **Simüle edilmiş telefonlarla prova:** `node tools/rehearsal.mjs https://hatapayi.utkukose.com <oda kodu> 40` komutu canlı odaya 40 simüle telefon ekler. Simüle edilen yanıtlar hiçbir zaman gerçek veri gibi sunulmamalıdır.
-- **Kendi sunucusu:** Atölyenin başka bir adreste nasıl çalıştırılacağı [deploy/DEPLOY.md](deploy/DEPLOY.md) dosyasında anlatılmaktadır. Nginx bulunan bir sunucuda bütün kurulumu `deploy/install.sh` yapar.
-- **Tek bilgisayarda:** `pip install -r server/requirements.txt` ve `python -m uvicorn server.app:app --port 8095` komutları sunucuyu başlatır. Uygulama `http://localhost:8095` adresinde açılır.
+- **Canlı oturum:** Sunum bilgisayarında [present.html](https://hatapayi.utkukose.com/present.html) sayfasını açınız ve "Canlı oturumu başlat" düğmesine basınız. İkinci ekranda karekod ve oda kodu yer almaktadır. `→`, `Space` ya da `PageDown` tuşuyla ilerleyebilir ve etkinlikleri başlatabilirsiniz. Bu nedenle sunum kumandası da kullanılabilir. `←` tuşu bir adım geri götürür. Fareyle çalışırken ekranın kenarlarındaki düğmelerden yararlanabilirsiniz.
+- **Tuşlar:** `D` ayrıntılı bilgiyi, `K` kaynakları, `Q` karekodu, `H` ise bütün kısayolları açar. `+` süreyi 15 saniye uzatır, `G` etkinliği örnek verilerle doldurur, `L` dili değiştirir, `F` tam ekranı açar, `J` verileri indirir ve `E` oturumu bitirir.
+- **Prova:** [present.html?demo=42](https://hatapayi.utkukose.com/present.html?demo=42&lang=tr) sayfasında sunucuya ve telefona gerek kalmadan prova yapılabilir. Prova, kapaktaki düğmeyle ya da `→` tuşuyla başlar.
+- **Telefon ekranları:** [join.html?try=av](https://hatapayi.utkukose.com/join.html?try=av&lang=tr) sayfasında bütün etkinlikler oda açılmadan denenebilir.
+- **Sanal telefonlarla prova:** `node tools/rehearsal.mjs https://hatapayi.utkukose.com <oda kodu> 40` komutu, açık bir odaya 40 sanal telefon ekler. Sanal katılımcıların yanıtları hiçbir zaman gerçek veri gibi sunulmamalıdır.
+- **Başka bir sunucuda kurulum:** Uygulamanın başka bir adreste nasıl çalıştırılacağı [deploy/DEPLOY.md](deploy/DEPLOY.md) dosyasında anlatılmaktadır. Nginx kullanılan sunucularda kurulumun tamamı `deploy/install.sh` ile yapılabilir.
+- **Tek bilgisayarda kullanım:** `pip install -r server/requirements.txt` komutuyla gerekli paketleri yükleyiniz, ardından `python -m uvicorn server.app:app --port 8095` komutuyla sunucuyu başlatınız. Uygulama `http://localhost:8095` adresinde açılır.
 
 ## Atıf
 
@@ -165,7 +172,7 @@ Kose, U. (2026). *Margin of Error (Hata Payı): A live, gamified workshop on sta
 
 ## Lisans
 
-Kod MIT lisansıyla (`LICENSE`), atölye içeriği Creative Commons Atıf 4.0 Uluslararası lisansıyla (`LICENSE-CONTENT`) yayımlanmaktadır. Üçüncü taraf bileşenler, metinler ve lisansları `THIRD_PARTY_NOTICES.md` dosyasındadır. SDÜ YAZEM / AIARC logosu merkeze aittir ve bu lisansların kapsamında değildir.
+Kodlar MIT lisansıyla (`LICENSE`), atölye içeriği ise Creative Commons Atıf 4.0 Uluslararası lisansıyla (`LICENSE-CONTENT`) yayımlanmaktadır. Üçüncü taraf bileşenler, metinler ve bunların lisansları `THIRD_PARTY_NOTICES.md` dosyasında listelenmiştir. SDÜ YAZEM / AIARC logosu merkeze aittir ve bu lisansların kapsamı dışındadır.
 
 ## Kaynaklar
 
@@ -209,9 +216,9 @@ Kod MIT lisansıyla (`LICENSE`), atölye içeriği Creative Commons Atıf 4.0 Ul
 
 [20] Petroff, E., Keane, E. F., Barr, E. D., Reynolds, J. E., Sarkissian, J., Edwards, P. G., Stevens, J., Brem, C., Jameson, A., Burke-Spolaor, S., Johnston, S., Bhat, N. D. R., Chandra, P., Kudale, S., & Bhandari, S. (2015). Identifying the source of perytons at the Parkes radio telescope. *Monthly Notices of the Royal Astronomical Society*, *451*(4), 3933–3940. https://doi.org/10.1093/mnras/stv1242
 
-## İnsan-yapay zekâ işbirliği
+## İnsan-yapay zeka işbirliği
 
-Bu atölye, insan-yapay zekâ işbirliğiyle geliştirilmiştir. İnsan entelektüel birikimi ve uzmanlığı, atölyenin temel çıkış noktasıdır. Atölyenin yazarı, geliştirme sürecinin her aşamasını yönlendirmekte ve denetlemektedir. Nihai sürüm, yalnızca atölye yazarının incelemesi ve onayından sonra sunulmaktadır.
+Bu atölye, insan-yapay zeka işbirliğiyle geliştirilmiştir. Atölyenin temel çıkış noktası insan entelektüel birikimi ve uzmanlığıdır. Atölyenin yazarı, geliştirme sürecinin her aşamasını yönlendirmekte ve denetlemektedir. Nihai sürüm, yalnızca yazarın incelemesi ve onayından sonra sunulmaktadır.
 
 <div align="center">
 
@@ -229,4 +236,4 @@ IEEE Senior Member, ACM Professional Member
 
 ## Teşekkür
 
-Bu atölye ve uygulaması, 23 Aralık 2026 tarihinde Süleyman Demirel Üniversitesi İstatistik Bölümünde gerçekleştirilen "Üretken Yapay Zeka Çağında İstatistik ve Veri Bilimi" semineri için hazırlanmıştır. Yazar, semineri düzenleyen bölüme ve yanıtlarıyla atölyeye canlı verisini kazandıran katılımcılara teşekkür eder.
+Bu atölye ve uygulama, 23 Aralık 2026 tarihinde Süleyman Demirel Üniversitesi İstatistik Bölümünde gerçekleştirilen "Üretken Yapay Zeka Çağında İstatistik ve Veri Bilimi" semineri için hazırlanmıştır. Yazar, seminere ev sahipliği yapan bölüme ve yanıtlarıyla etkinliğe katkı sağlayan katılımcılara teşekkür etmektedir.

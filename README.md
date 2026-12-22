@@ -48,7 +48,7 @@ Margin of Error is a two-hour, in-person seminar for undergraduate and graduate 
 
 The lecture and the games run in one application. Participants join with their phones by scanning a QR code. They choose their level and a planet, and they join one of two teams, North or South. Every answer becomes data on the main screen, and each method is then explained on the data of the room itself.
 
-**The story.** At 03:14, Ufuk Observatory records a peak in the noise. Yankı (Turkish for "echo"), the AI tool of the observatory, finds the source at once: "Extraterrestrial intelligence. I am 99.9% sure." The participants are the statistics team of the observatory. They look for what Yankı left out. The observatory, Yankı and the recordings are fictional.
+**The story.** Ufuk Observatory uses an AI tool called Yankı (Turkish for "echo"). It is based on generative AI and answers every question within seconds. At 13:14, the radio telescope records a peak in the noise. Yankı names the source at once: "Extraterrestrial intelligence. I am 99.9% sure." The participants are the statistics team of the observatory, and they find out how far this answer can be trusted. The observatory, Yankı and the recordings are fictional.
 
 **Reading the message.** The signal contains a message, and the room guesses it letter by letter. This is the experiment of Shannon [5]. A small letter model plays along. It has learned only by counting letters, as Markov did in 1913 [4]. The step from counting to today's language models is short, and the deep layer writes it as maximum likelihood.
 
@@ -79,13 +79,14 @@ The screens below come from a rehearsal with 42 simulated participants. Simulate
 
 | | |
 |---|---|
-| ![A peak in the noise](screenshots/en/signal.jpg) **A peak in the noise.** The AI tool has an answer. The room has one observation. | ![The room's random numbers](screenshots/en/random-numbers.jpg) **The room's random numbers.** People and language models share the same favourite number. |
-| ![The room and the counting model](screenshots/en/room-and-model.jpg) **The room and the counting model.** Surprise per letter, for the room and for a Markov model. | ![Writing by counting](screenshots/en/writing-by-counting.jpg) **Writing by counting.** Text written by a model that only counts letters, and its error on unseen text. |
-| ![The "I don't know" experiment](screenshots/en/dont-know-experiment.jpg) **The "I don't know" experiment.** The effect of a penalty, estimated with a crossover design. | ![Why LLMs make things up](screenshots/en/why-llms-make-things-up.jpg) **Why LLMs make things up.** The confidence threshold that follows from a scoring rule. |
-| ![Signal hunt](screenshots/en/signal-hunt.jpg) **Signal hunt.** The smallest p-value on each phone moves to the left as the search goes on. | ![Forking paths](screenshots/en/forking-paths.jpg) **Forking paths.** One researcher, 29 teams and 14 language models face the same problem. |
-| ![Lost variety](screenshots/en/lost-variety.jpg) **Lost variety.** Three generations of portraits and the shrinking standard deviation. | ![Three intervals](screenshots/en/three-intervals.jpg) **Three intervals.** Few reliable labels, many biased predictions, and both together. |
-| ![Counting galaxies](screenshots/en/galaxies.jpg) **Counting galaxies.** Eight galaxies on every phone, 2,000 in the catalogue. | ![The statistician's desk](screenshots/en/statisticians-desk.jpg) **The statistician's desk.** What AI speeds up and what the statistician takes on. |
-| ![Deep layer](screenshots/en/deep-layer.jpg) **Deep layer.** The D key opens the formula, its assumptions and the numbers of the room. | ![Results](screenshots/en/results.jpg) **Results.** Standings, team averages and badges. |
+| ![Yankı, the AI tool](screenshots/en/ai-tool.jpg) **Yankı, the AI tool.** The session begins by introducing Yankı, a tool based on generative AI. | ![A peak in the noise](screenshots/en/signal.jpg) **A peak in the noise.** The AI tool has an answer. The room has one observation. |
+| ![The room's random numbers](screenshots/en/random-numbers.jpg) **The room's random numbers.** People and language models share the same favourite number. | ![The room and the counting model](screenshots/en/room-and-model.jpg) **The room and the counting model.** Surprise per letter, for the room and for a Markov model. |
+| ![Writing by counting](screenshots/en/writing-by-counting.jpg) **Writing by counting.** Text written by a model that only counts letters, and its error on unseen text. | ![The "I don't know" experiment](screenshots/en/dont-know-experiment.jpg) **The "I don't know" experiment.** The effect of a penalty, estimated with a crossover design. |
+| ![Why LLMs make things up](screenshots/en/why-llms-make-things-up.jpg) **Why LLMs make things up.** The confidence threshold that follows from a scoring rule. | ![Signal hunt](screenshots/en/signal-hunt.jpg) **Signal hunt.** The smallest p-value on each phone moves to the left as the search goes on. |
+| ![Forking paths](screenshots/en/forking-paths.jpg) **Forking paths.** One researcher, 29 teams and 14 language models face the same problem. | ![Lost variety](screenshots/en/lost-variety.jpg) **Lost variety.** Three generations of portraits and the shrinking standard deviation. |
+| ![Three intervals](screenshots/en/three-intervals.jpg) **Three intervals.** Few reliable labels, many biased predictions, and both together. | ![Counting galaxies](screenshots/en/galaxies.jpg) **Counting galaxies.** Eight galaxies on every phone, 2,000 in the catalogue. |
+| ![The statistician's desk](screenshots/en/statisticians-desk.jpg) **The statistician's desk.** What AI speeds up and what the statistician takes on. | ![Deep layer](screenshots/en/deep-layer.jpg) **Deep layer.** The D key opens the formula, its assumptions and the numbers of the room. |
+| ![Results](screenshots/en/results.jpg) **Results.** Standings, team averages and badges. | ![End of the session](screenshots/en/session-end.jpg) **End of the session.** The session is closed and the collected data are downloaded as a JSON file. |
 
 | | | |
 |---|---|---|
@@ -106,7 +107,7 @@ By the end of the seminar, participants are expected to explain a language model
 
 | Section | Activity | Statistical topics | Minutes |
 |---|---|---|---|
-| Opening | Joining, a first probability for the signal, a random number | Distribution, confidence interval, chi-square goodness of fit | 14 |
+| Opening | Joining, meeting Yankı, a first probability for the signal, a random number | Distribution, confidence interval, chi-square goodness of fit | 16 |
 | Reading the message | Shannon's guessing game | Conditional probability, Markov chain, entropy, maximum likelihood, overfitting | 16 |
 | How sure? | Six questions under two rules | Crossover design, expected score, calibration, Brier score | 15 |
 | How many tries? | Signal hunt | p-value, multiple testing, analytic flexibility, preregistration, Bonferroni correction | 15 |
@@ -139,6 +140,12 @@ Points that would give an answer away are held back until the screen has shown i
 - With small rooms, the chi-square test switches to 9,999 Monte Carlo replications. Texts on the screen change when an effect is not shown.
 - The letter model is trained in the browser while the audience watches. Its Turkish text comes from 18 stories by Ömer Seyfettin, its English text from *The War of the Worlds* by H. G. Wells.
 
+## Session data
+
+At the end of the session, the button "End the session" closes the room, and the collected data can be downloaded as a JSON file. The `J` key and the "JSON" button at the top of the screen download the data at any other time. The file holds the answers to every activity, the statistics shown on the screens and the points.
+
+It holds no names and no nicknames. A random code (`k`) links the answers of one participant across the activities. The level is given only for levels chosen by at least five participants. Activities that were filled with sample data are left out. In case the download is forgotten, a copy of the file stays in the browser of the presenter's computer and can be downloaded from the start screen.
+
 ## Architecture and privacy
 
 - `docs/` holds the web application. It is plain HTML, CSS and JavaScript without a build step, so it can also be published with GitHub Pages.
@@ -146,13 +153,13 @@ Points that would give an answer away are held back until the screen has shown i
 - The analysis runs on the projector page. The server only carries the answers.
 - No e-mail address or password is requested. A display name is optional and can be a nickname. Participants who leave it empty receive a random nickname such as *Curious Quasar 42*. The `A` key hides all chosen names.
 - The server keeps the answers in memory only and forgets a room ten hours after it was created.
-- No AI service is called and no data leave the session. Yankı is a character, and its classifier is a small program that runs in the browser.
+- No AI service is called, and the data of a session are sent nowhere else. Yankı is a character, and its classifier is a small program that runs in the browser.
 - If the live server cannot be reached, the session runs on simulated participants.
 
 ## Running the materials
 
 - **Live session:** Open [present.html](https://hatapayi.utkukose.com/present.html) on the presenter's computer and press "Start a live session". The second screen shows the QR code and the room code. `→`, `Space` or `PageDown` moves forward and opens the activities, so a presentation clicker works as well. `←` goes back one step. With a mouse, the buttons at the edges of the screen do the same.
-- **Keys:** `D` opens the deep layer, `K` the references, `Q` the QR code and `H` the list of all keys. `+` adds 15 seconds, `G` fills an activity with sample data, `L` switches the language, `F` toggles full screen and `E` ends the session.
+- **Keys:** `D` opens the deep layer, `K` the references, `Q` the QR code and `H` the list of all keys. `+` adds 15 seconds, `G` fills an activity with sample data, `L` switches the language, `F` toggles full screen, `J` downloads the data and `E` ends the session.
 - **Rehearsal alone:** [present.html?demo=42](https://hatapayi.utkukose.com/present.html?demo=42&lang=en) needs no server and no phones. The button on the cover or the `→` key begins the rehearsal.
 - **Phone screens alone:** [join.html?try=av](https://hatapayi.utkukose.com/join.html?try=av&lang=en) shows every activity without a room.
 - **Rehearsal with simulated phones:** `node tools/rehearsal.mjs https://hatapayi.utkukose.com <room code> 40` lets 40 simulated phones join a live room. Simulated answers must never be presented to an audience as real data.

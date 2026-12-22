@@ -1,141 +1,150 @@
 # Anlatım rehberi
 
-*Hata Payı oturumunun ekran ekran akışı. 23 Aralık 2026 tarihli seminer için hazırlanmıştır, başka ders ve seminerlerde de kullanılabilir.*
+*Hata Payı seminerinin ekran ekran anlatımı. Rehber, 23 Aralık 2026 tarihli seminer için hazırlanmıştır ve başka ders ya da seminerlerde de kullanılabilir.*
 
 **Bu rehber, alandaki güncel gelişmelere göre güncellenmektedir. İlk sürüm: Aralık 2026.**
 
-Rehber öykünün sonunu da içerir. Katılımcılarla oturumdan önce paylaşılmamalıdır.
+Rehberde hikâyenin sonu da anlatılmaktadır. Bu nedenle rehberin oturumdan önce katılımcılarla paylaşılmaması önerilir.
 
 ## Oturumdan önce
 
-1. Sunum bilgisayarında [hatapayi.utkukose.com/present.html](https://hatapayi.utkukose.com/present.html) açılır, "Canlı oturum başlat" düğmesine basılır ve `F` ile tam ekrana geçilir.
-2. İki telefonla odaya katılım denenir. Telefonlardan biri mobil veri, biri salonun kablosuz ağını kullanmalıdır.
-3. Deneme bittikten sonra `X` tuşu odayı sıfırlar. Yeni bir oturum açmak da mümkündür.
-4. İnternet bağlantısı kesilirse oturum "Örnek veriyle prova" düğmesiyle sürdürülebilir. Ekranlar aynıdır, veriler simülasyondur ve ekranda böyle işaretlenir.
+1. Sunum bilgisayarında [hatapayi.utkukose.com/present.html](https://hatapayi.utkukose.com/present.html) adresini açınız ve "Canlı oturumu başlat" düğmesine basınız. `F` tuşuyla tam ekrana geçebilirsiniz.
+2. İki telefonla odaya katılarak bağlantıyı deneyiniz. Telefonlardan birinde mobil veri, diğerinde seminer yapılacak yerdeki kablosuz ağ kullanılmalıdır.
+3. Deneme bittikten sonra `X` tuşuyla yanıtları silebilir ya da oturumu bitirip yeni bir oturum başlatabilirsiniz.
+4. İnternet bağlantısı kesilirse "Örnek verilerle prova" düğmesiyle devam edebilirsiniz. Bu durumda aynı ekranlar örnek verilerle gösterilir ve verilerin simülasyon olduğu ekranda belirtilir.
 
 ## Temel tuşlar
 
 | Tuş | İşlevi |
 |---|---|
-| `→`, `Space`, `PageDown` | İlerletir, etkinliği başlatır, açık etkinliği erken bitirir |
-| `←`, `PageUp` | Bir adım geri döner |
-| `Shift` + `→` | Sonraki sahneye atlar |
-| `D` | Derin katmanı açar ve kapatır |
-| `+` | Süreye 15 saniye ekler |
-| `Q` | Geç gelenler için karekodu gösterir |
-| `G` | Etkinliği örnek veriyle doldurur |
-| `A` | Uygunsuz bir ad yazılırsa bütün adları takma adlara çevirir |
-| `K`, `H` | Kaynaklar ve bütün kısayollar |
-| `E` | Oturumu sonlandırır |
+| `→`, `Space`, `PageDown` | İlerler, etkinliği başlatır, açık olan etkinliği erken bitirir |
+| `←`, `PageUp` | Bir adım geri gider |
+| `Shift` + `→` | Sonraki ekrana geçer |
+| `D` | Ayrıntılı bilgi bölümünü açar ya da kapatır |
+| `+` | Süreyi 15 saniye uzatır |
+| `Q` | Sonradan gelenler için karekodu gösterir |
+| `G` | Etkinliği örnek verilerle doldurur |
+| `A` | Uygunsuz bir ad yazılması durumunda bütün adların yerine takma ad gösterir |
+| `J` | Toplanan verileri JSON dosyası olarak indirir |
+| `E` | Oturumu bitirir |
+| `K`, `H` | Kaynakları ve bütün kısayolları açar |
 
-Fare hareket ettirildiğinde ekranın kenarlarında geri ve ileri düğmeleri görünür.
+Fare hareket ettirildiğinde ekranın kenarlarında geri ve ileri düğmeleri görünür. Ekranın üst kısmında "JSON" ve "Oturumu bitir" düğmeleri yer almaktadır.
 
 ## Akış
 
-### Açılış, 14 dakika
+### Açılış (16 dakika)
 
-**Kapak, 2 dk.** Katılımcılar yerleşirken ekranda kalır.
+**Kapak (2 dk).** Katılımcılar yerlerine geçerken bu ekran açık kalabilir.
 
-**Katılım, 4 dk.** Karekod okutulur. Herkesin katılması beklenmez, sonradan gelenler oturumun her anında katılabilir.
+**Katılım (4 dk).** Katılımcılar karekodu telefonlarıyla okutur, düzeylerini ve gezegenlerini seçer. Herkesin katılmasını beklemek gerekmez, sonradan gelenler oturumun her anında katılabilir.
 
-**Bir sinyal, 3 dk.** İlk `→` Yankı'yı konuşturur, ikincisi salonun rolünü, üçüncüsü gerçek "Wow!" sinyalini gösterir. Ana fikir: Elde tek bir gözlem ve tek bir kesin yanıt vardır. İkisinden de hata payı çıkmaz.
+**Yapay zeka aracı Yankı (2 dk).** Bu ekranda Yankı, üretken yapay zeka (ÜYZ) tabanlı bir yapay zeka aracı olarak tanıtılır ve üretken yapay zekanın ne olduğu açıklanır. İlk `→` ile Yankı'nın hangi işlerde kullanıldığı, ikincisi ile katılımcıların görevi anlatılır. Yankı'nın hava durumu sorusuna verdiği kesin yanıta dikkat çekilebilir, ancak hata payı konusuna burada girilmemesi önerilir.
 
-**İlk tahmin, 2 dk.** `→` ile 35 saniyelik süre başlar. Sonuç ekranında noktalar salonun dağılımını, kırmızı çizgi ortalamanın güven aralığını gösterir. Aynı sorunun sonda yeniden sorulacağı hatırlatılır.
+**Gizemli sinyal (3 dk).** İlk `→` ile Yankı sinyalin kaynağını açıklar. İkinci adımda Yankı'nın hata payından söz etmediği vurgulanır, üçüncü adımda gerçek "Wow!" sinyali anlatılır. Ana fikir: Elde tek bir gözlem ve tek bir kesin yanıt vardır. Bu bilgilerle hata payı hesaplanamaz.
 
-**Rastgele sayı, 3 dk.** Süre 20 saniyedir. Salon büyük olasılıkla 7 sayısına yığılır. Son adımda aynı eğilimin LLM'lerde de görüldüğü anlatılır. Ana fikir: Üretilen yanıt, örneklem değildir.
+**İlk tahmin (2 dk).** `→` tuşuna basıldığında 35 saniyelik süre başlar. Sonuç ekranındaki noktalar katılımcıların tahminlerini, kırmızı çizgi ise ortalamanın güven aralığını göstermektedir. Aynı sorunun oturumun sonunda yeniden sorulacağını hatırlatınız.
 
-### Mesajı okumak, 16 dakika
+**Rastgele sayı (3 dk).** Süre 20 saniyedir. En çok seçilen sayı büyük olasılıkla 7 olacaktır. Son adımda LLM'lerin de aynı sayıyı seçme eğiliminde olduğu anlatılır. Ana fikir: Bir LLM'den alınan yanıt, rastgele seçilmiş bir örneklem gibi değerlendirilemez.
 
-**Sıradaki harf, 4 dk.** Markov, Shannon ve bugünün dil modelleri aynı koşullu olasılığı tahmin eder. Fark, bağlamın uzunluğu ve parametre sayısıdır. Derin katmanda zincir kuralı ve Markov'un kendi sayımı bulunur.
+### Mesajın çözülmesi (16 dakika)
 
-**Shannon'un oyunu, 3 dk.** On bir harf vardır, her harf için 9 saniye verilir. Herkes yanıtladıysa `→` süreyi erken bitirir. Harfler arasında salonun tahminleri görünür ve sonraki harf kendiliğinden açılır.
+**Sıradaki harf (4 dk).** Markov, Shannon ve günümüzdeki dil modelleri aynı koşullu olasılığı tahmin etmektedir. Aralarındaki fark, kullanılan bağlamın uzunluğu ve parametre sayısıdır. Ayrıntılı bilgi bölümünde zincir kuralı ve Markov'un kendi sayımı yer almaktadır.
 
-**Salon ile model, 3 dk.** Salonun ve harf sayan modelin harf başına şaşkınlığı bit olarak karşılaştırılır. Yankı mesajı uzay gemisine yorar. Derin katmanda çapraz entropi ve perplexity vardır.
+**Harf tahmini (3 dk).** Mesajda tahmin edilecek 11 harf vardır ve her harf için 9 saniye verilir. Herkes yanıt verdiyse `→` tuşuyla süre erken bitirilebilir. Her harften sonra katılımcıların tahminleri gösterilir ve sonraki harfe otomatik olarak geçilir.
 
-**Sayarak yazmak, 4 dk.** Her `→` bağlamı bir harf uzatır ve metin Türkçeye benzemeye başlar. `1` ile `9` arasındaki tuşlar yeni metin üretir. Son adım, hiç görülmemiş metindeki hatayı gösterir: Bağlam uzadıkça hata önce düşer, sonra artar.
+**Katılımcılar ve model (3 dk).** Katılımcıların ve harf sayan modelin tahminleri, harf başına bit değeriyle karşılaştırılır. Yankı, mesajı bir uzay gemisiyle ilişkilendirir. Ayrıntılı bilgi bölümünde çapraz entropi ve perplexity açıklanmaktadır.
 
-**Dört soru, 2 dk.** Oturumun kalanı bu dört sorunun çevresinde kurulmuştur.
+**Metin üretimi (4 dk).** Her adımda bağlam uzar ve üretilen metin Türkçeye daha çok benzer. `1` ile `9` arasındaki tuşlarla yeni metinler üretilebilir. Son adımda modelin görmediği bir metindeki hatası gösterilir: Bağlam uzadıkça hata önce azalır, sonra artar.
 
-### Ne kadar emin?, 15 dakika
+**Dört soru (2 dk).** Oturumun bundan sonraki bölümlerinde bu dört soru ele alınmaktadır.
 
-**Bilmiyorum deneyi, 5 dk.** Altı soru 100 saniyede yanıtlanır. Kuzey ekibi ilk üç soruyu cezasız, son üçünü cezalı yanıtlar. Güney ekibinde sıra terstir. Sonuç ekranı cezanın etkisini güven aralığıyla verir, sonraki adım doğru yanıtları gösterir. Aralık sıfırı içeriyorsa ekrandaki cümle kendiliğinden değişir.
+### Yanıtın güvenilirliği (15 dakika)
 
-**LLM neden uydurur?, 5 dk.** Yanlışın cezası `1` ile `4` arasındaki tuşlarla değiştirilebilir. Eşik, ceza c iken c / (1 + c) olur. Ana fikir: Yalnızca doğruların sayıldığı sınavda uydurmak hiçbir zaman zarar vermez.
+**"Bilmiyorum" deneyi (5 dk).** Altı soru için toplam 100 saniye verilir. Kuzey ekibi ilk üç soruyu cezasız, son üç soruyu cezalı kuralla yanıtlar. Güney ekibinde sıra tam tersidir. Sonuç ekranında cezanın etkisi güven aralığıyla birlikte verilir, sonraki adımda doğru yanıtlar gösterilir. Güven aralığı sıfırı içeriyorsa ekrandaki açıklama buna göre değişir.
 
-**Emin olmanın ölçüsü, 4 dk.** Kalibrasyon tek yanıtla ölçülemez. Brier puanında en iyi strateji, inanılan olasılığı söylemektir. Derin katmanda ayrıştırma bulunur.
+**LLM'ler neden bilgi uydurur? (5 dk).** Yanlış yanıtın cezası `1` ile `4` arasındaki tuşlarla değiştirilebilir. Ceza c olduğunda eşik c / (1 + c) olur. Ana fikir: Yalnızca doğru yanıtların sayıldığı bir testte tahminde bulunmanın hiçbir zararı yoktur.
 
-**Sıralama, 1 dk.** Kısa bir nefes payıdır.
+**Tahminin güvenilirliği (4 dk).** Tek bir yanıta bakılarak kalibrasyon ölçülemez. Brier puanında en iyi sonuç, gerçekten inanılan olasılık söylendiğinde elde edilir. Formülün ayrıntıları ayrıntılı bilgi bölümünde yer almaktadır.
 
-### Kaç kez denedi?, 15 dakika
+**Ara sıralama (1 dk).** Kısa bir ara vermek için kullanılabilir.
 
-**Sinyal avı, 3 dk.** Süre 90 saniyedir. Kayıtların yalnızca gürültü içerdiği bu ekranda söylenmemelidir. Ekrandaki noktalar, arama sürdükçe 0,05'in altına kayar.
+### Deneme sayısı (15 dakika)
 
-**Avın sonucu, 5 dk.** İlk ekranda duyurulan sinyaller okunur ve kısa bir süre beklenir. `→` ile "Hepsi gürültüydü" yazısı gelir. Ardından planlanan tek analiz ile bulunan en küçük p değerleri yan yana görünür. Son adım, 120 analizin tamamı denendiğinde kayıtların kaçında "anlamlı" sonuç çıktığını gösterir. Bu oran beklenen değerde %70 dolayındadır.
+**Sinyal avı (3 dk).** Süre 90 saniyedir. Kayıtlarda yalnızca gürültü bulunduğu bu aşamada söylenmemelidir. Denemeler sürdükçe ekrandaki noktalar 0,05'in altına doğru kayar.
 
-**Çatallanan yollar, 4 dk.** Aynı sorun araştırmacılarda, 29 ekipte ve LLM'lerde görülür. Üçüncü grafik şemadır, sayısal değer taşımaz.
+**Sinyal avının sonucu (5 dk).** İlk ekranda duyurulan sinyaller okunur ve kısa bir süre beklenir. `→` tuşuna basıldığında "Hepsi gürültüydü" yazısı görünür. Ardından önceden planlanan tek analizin ve denemelerde bulunan en küçük p değerlerinin dağılımı yan yana gösterilir. Son adımda, 120 analizin tamamı denendiğinde kayıtların yüzde kaçında "anlamlı" bir sonuç çıktığı verilir. Bu oranın %70 civarında olması beklenir.
 
-**Analizi YZ'ye vermeden önce, 3 dk.** Dört önlem vardır: Plan, deneme sayısı, eşik düzeltmesi, bütün yollar.
+**Analiz tercihleri (4 dk).** Aynı sorunun araştırmacılarda, 29 ekipte ve LLM'lerde nasıl ortaya çıktığı anlatılır. Üçüncü grafik bir şemadır ve sayısal değer içermez.
 
-### Veriyi kim üretti?, 10 dakika
+**Analiz öncesinde yapılacaklar (3 dk).** Alınabilecek dört önlem sırayla açıklanır: Analiz planının önceden yazılması, bütün denemelerin kaydedilmesi, anlamlılık eşiğinin düzeltilmesi ve makul analizlerin tümünün sunulması.
 
-**Uzaylı portresi, 3 dk.** Üç nesil arka arkaya 24'er saniye sürer ve kendiliğinden ilerler.
+### Verinin kaynağı (10 dakika)
 
-**Kaybolan çeşitlilik, 4 dk.** Standart sapmanın nesilden nesile nasıl düştüğü gösterilir. Son adımda kesikli çizgi, gerçek veri havuzda kalsaydı ne olacağını simülasyonla verir.
+**Uzaylı portresi (3 dk).** Etkinlik üç nesil sürer. Her nesil için 24 saniye verilir ve sonraki nesle otomatik olarak geçilir.
 
-**Bir milyon üretilmiş yanıt, 3 dk.** Örneklem büyüdükçe aralık daralır ama yanlış yerde durur.
+**Azalan çeşitlilik (4 dk).** Standart sapmanın nesilden nesile nasıl küçüldüğü gösterilir. Son adımdaki kesikli çizgi, gerçek veriler korunsaydı nasıl bir sonuç alınacağını göstermektedir. Bu çizgi bir simülasyondan elde edilmiştir.
 
-### Yanlılık nerede?, 15 dakika
+**Bir milyon sentetik yanıt (3 dk).** Örneklem büyüdükçe güven aralığı daralır, ancak gerçek değere yaklaşmaz.
 
-**Gökada sayımı, 3 dk.** Süre 60 saniyedir. Yandan görünen sarmalların da sarmal olduğu, başlamadan önce vurgulanmalıdır.
+### Yanlılık (15 dakika)
 
-**Üç aralık, 5 dk.** Her `→` bir aralık ekler. Dördüncü adımda gerçek oran görünür. Son adım, Yankı'nın neyi kaçırdığını gösterir: Eğitim verisinde yalnızca önden görünen gökadalar vardır.
+**Galaksi sayımı (3 dk).** Süre 60 saniyedir. Etkinlik başlamadan önce, yandan görünen sarmalların da sarmal galaksi olduğu mutlaka hatırlatılmalıdır.
 
-**Az etiket, çok tahmin, 3 dk.** Aynı fikir Science dergisinde gerçek gökada verileriyle sınanmıştır.
+**Üç güven aralığı (5 dk).** Her adımda yeni bir güven aralığı eklenir. Dördüncü ekranda gerçek oran gösterilir. Son adımda Yankı'nın nerede yanıldığı açıklanır: Yankı yalnızca önden görünen galaksilerle eğitilmiştir.
 
-**İstatistikçinin masası, 4 dk.** YZ'nin hızlandırdığı işler ile istatistikçinin üstlendiği işler yan yana verilir.
+**Tahmin destekli çıkarım (3 dk).** Aynı yöntem, Science dergisinde yayımlanan bir çalışmada gerçek galaksi verileri üzerinde denenmiştir.
 
-### Sinyalin kaynağı, 14 dakika
+**İstatistikçinin rolü (4 dk).** YZ araçlarının üstlendiği işler ile istatistikçinin üstlendiği işler yan yana gösterilir.
 
-**Bir ipucu, 3 dk.** Yirmi beş eski sinyalin hepsi mesai saatlerindedir. Kaynak burada açıklanmamalıdır.
+### Sinyalin kaynağı (14 dakika)
 
-**Son tahmin, 2 dk.** Süre 30 saniyedir. Değişim, iki soruyu da yanıtlayan kişiler içinde hesaplanır.
+**Arşivdeki ipucu (3 dk).** Daha önce kaydedilen 25 sinyalin hepsi mesai saatlerinde gelmiştir. Sinyalin kaynağı bu ekranda açıklanmamalıdır.
 
-**Sinyalin kaynağı, 4 dk.** `→` ile görüntü mutfağa yaklaşır ve mikrodalga fırın görünür. Sonraki adım gerçek olayı, son adım Brier puanlarını verir.
+**Son tahmin (2 dk).** Süre 30 saniyedir. Tahminlerdeki değişim, iki soruyu da yanıtlayan kişiler üzerinden hesaplanır.
 
-**Kontrol listesi, 2 dk.** Bir YZ sonucuna sorulacak altı soru vardır.
+**Sinyalin kaynağı (4 dk).** `→` tuşuna basıldığında görüntü mutfağa yaklaşır ve mikrodalga fırın görünür. Sonraki adımda gerçekte yaşanan olay anlatılır, son adımda Brier puanları verilir.
 
-**Sonuçlar, 2 dk.** Telefonlarda kişisel karne açılır. Karne yazdırılabilir ya da PDF olarak kaydedilebilir.
+**Kontrol listesi (2 dk).** YZ sonuçları için altı kontrol sorusu sırayla açılır.
 
-**Teşekkürler, 1 dk.** Karekod depoya götürür. Sorulardan sonra `E` tuşu oturumu sonlandırır.
+**Sonuçlar (2 dk).** Bu ekran açıldığında telefonlarda kişisel karneler görünür. Katılımcılar karnelerini yazdırabilir ya da PDF olarak kaydedebilir.
+
+**Teşekkürler (1 dk).** Ekrandaki karekod GitHub deposunu açar. Soru ve yanıtlardan sonra oturum bitirilir.
+
+## Oturumun bitirilmesi ve verilerin indirilmesi
+
+"Oturumu bitir" düğmesine ya da `E` tuşuna basıldığında bir onay penceresi açılır. "Bitir ve verileri indir" seçildiğinde oda kapatılır, telefonlarda kapanış ekranı açılır ve toplanan veriler bilgisayara indirilir. Dosyada ad ya da takma ad bulunmaz.
+
+Oturum bitirilmeden sayfa kapatılırsa aynı bilgisayarda sunum sayfasını yeniden açınız. Başlangıç ekranında "Açık oturuma dön" ve "Açık oturumu bitir" düğmeleri yer almaktadır. Son oturumun verileri de bu ekrandan yeniden indirilebilir.
 
 ## Süre kısalırsa
 
-Bir ekran `Shift` + `→` ile atlanabilir. En az kayıpla atlanabilecek ekranlar, "Bir milyon üretilmiş yanıt", "Az etiket, çok tahmin" ve "Çatallanan yollar" ekranlarıdır (10 dakika). Portre oyunu ile sonucu da atlanırsa 7 dakika daha kazanılır. Atlanan bir etkinliğin sonuç ekranı açılırsa yerini örnek veri alır.
+Bir ekran `Shift` + `→` ile atlanabilir. Süre kısaldığında öncelikle "Bir milyon sentetik yanıt", "Tahmin destekli çıkarım" ve "Analiz tercihleri" ekranlarının atlanması önerilir (toplam 10 dakika). "Uzaylı portresi" ile "Azalan çeşitlilik" ekranları da atlanırsa 7 dakika daha kazanılır. Atlanan bir etkinliğin sonuç ekranı açılırsa sonuçlar örnek verilerle gösterilir.
 
 ## Beklenmedik durumlar
 
-| Durum | Yapılacak |
+| Durum | Yapılacak işlem |
 |---|---|
-| Sunum sayfası kapandı ya da yenilendi | Aynı bilgisayarda sayfa yeniden açılır ve "Açık oturuma dön" düğmesine basılır. Yanıtlar ve puanlar korunur |
-| Bir telefonun bağlantısı koptu | Telefon kendiliğinden yeniden bağlanır, yanıtları korunur |
-| Bir telefon karekodu okuyamadı | `Q` ile açılan adres yazılır ve oda kodu girilir |
-| Canlı sunucuya ulaşılamadı | "Örnek veriyle prova" ile devam edilir |
+| Sunum sayfasının kapanması ya da yenilenmesi | Aynı bilgisayarda sayfayı yeniden açınız ve "Açık oturuma dön" düğmesine basınız. Yanıtlar ve puanlar korunur |
+| Bir telefonda bağlantının kesilmesi | Telefon otomatik olarak yeniden bağlanır ve katılımcının yanıtları korunur |
+| Bir telefonda karekodun okunamaması | `Q` tuşuyla açılan adresin telefona yazılması ve oda kodunun girilmesi yeterlidir |
+| Sunucuya ulaşılamaması | "Örnek verilerle prova" düğmesiyle devam ediniz |
 
 ## Sorulabilecek sorular
 
-**Yankı gerçek bir LLM midir?** Hayır, kurgu bir karakterdir. Gökadaları etiketleyen program ise gerçektir: Yalnızca önden görünen gökadalarla eğitilmiş küçük bir sınıflandırıcıdır ve tarayıcıda çalışır.
+**Yankı gerçek bir LLM midir?** Hayır, Yankı kurgusal bir karakterdir. Galaksileri etiketleyen program ise gerçektir. Bu program, yalnızca önden görünen galaksilerle eğitilmiş küçük bir sınıflandırıcıdır ve tarayıcıda çalışmaktadır.
 
-**Yüz yirmi analiz bağımsız mıdır?** Hayır, aynı veriyi paylaşırlar. Bu yüzden en az bir yanlış alarm olasılığı %99,8 değil, simülasyonla %70 dolayındadır. Avın sonucu ekranındaki derin katman bunu açıklar.
+**120 analiz birbirinden bağımsız mıdır?** Hayır, analizlerin hepsi aynı veriye dayanmaktadır. Bu nedenle en az bir yanlış alarm bulunma olasılığı %99,8 değil, simülasyona göre yaklaşık %70'tir. Bu konu, "Sinyal avının sonucu" ekranındaki ayrıntılı bilgi bölümünde açıklanmaktadır.
 
-**Ekiplere atama rastgele midir?** Tam rastgele değildir, minimizasyona benzer: Atamada düzeylerin iki ekipte dengeli olması gözetilir, eşitlik durumunda kura çekilir.
+**Katılımcılar ekiplere rastgele mi dağıtılmaktadır?** Dağıtım tam olarak rastgele değildir ve minimizasyon yöntemine benzemektedir. Düzeylerin iki ekipte dengeli olması gözetilir, eşitlik durumunda kura çekilir.
 
-**Çapraz düzende taşıma etkisi var mıdır?** Kural her sorunun üstünde yeniden yazıldığı için küçük olması beklenir, ancak bu oturumda sınanmamıştır. Ekip ortalamalarının ortalaması yalnızca dönem etkisini giderir.
+**Çapraz düzende taşıma etkisi var mıdır?** Puanlama kuralı her sorunun üstünde yeniden yazıldığı için bu etkinin küçük olması beklenir. Ancak taşıma etkisi bu oturumda sınanmamıştır. İki ekibin ortalamalarının birlikte değerlendirilmesi yalnızca dönem etkisini ortadan kaldırmaktadır.
 
-**Tahmin destekli çıkarım ne zaman işe yaramaz?** Etiketlenen kayıtlar rastgele seçilmediyse yöntem geçerliliğini yitirir. YZ tahminleri etiketlerle ilişkili değilse aralık, yalnız etiketlerden kurulan aralıktan daha geniş olabilir.
+**Tahmin destekli çıkarım hangi durumlarda işe yaramaz?** Etiketlenen kayıtlar rastgele seçilmediğinde yöntem geçerliliğini yitirir. YZ tahminleri ile insan etiketleri arasında ilişki yoksa elde edilen güven aralığı, yalnızca insan etiketlerine dayanan aralıktan daha geniş olabilir.
 
-**Portre oyunu model çöküşüyle aynı şey midir?** Bir benzetimdir. Oyunda çeşitlilik ortalama alındığı için azalır. LLM eğitiminde çöküş, sonlu örneklemden ve yaklaşım hatasından doğar.
+**Portre etkinliği ile model çöküşü aynı şey midir?** Etkinlik, model çöküşünü anlatmak için hazırlanmış bir benzetmedir. Etkinlikte çeşitlilik, katılımcılar gördükleri portrelerin ortalamasına yaklaştığı için azalır. LLM eğitimindeki çöküş ise sonlu örneklemden ve yaklaşım hatasından kaynaklanmaktadır.
 
-**Neden 25 sinyal?** Parkes teleskobunda o güne kadar yayımlanan peryton sayısı da 25'tir. Yayına göre hepsi mesai saatlerinde, çoğu hafta içinde gelmiştir.
+**Neden 25 sinyal seçilmiştir?** Parkes teleskobunda o güne kadar yayımlanan peryton sayısı da 25'tir. Kaynak çalışmaya göre bu sinyallerin hepsi mesai saatlerinde, çoğu da hafta içinde gelmiştir.
 
 ---
 

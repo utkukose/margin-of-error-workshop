@@ -107,6 +107,12 @@
       [X.svg('rect', { x: -2, y: -2, width: n + 4, height: n + 4, fill: '#fff' }), X.svg('path', { d: d, fill: '#101733' })]);
   };
 
+  X.download = function (name, text) {
+    const a = X.el('a', { href: URL.createObjectURL(new Blob([text], { type: 'application/json' })), download: name });
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 60000);
+  };
+
   /* ---------- live connection ---------- */
   function Live(o) { this.o = o; this.tries = 0; this.q = []; this.state = 'idle'; }
   Live.prototype.connect = function () {

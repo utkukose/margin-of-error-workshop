@@ -10,7 +10,7 @@ The guide gives away the end of the story. It should not be shared with particip
 
 1. Open [hatapayi.utkukose.com/present.html](https://hatapayi.utkukose.com/present.html) on the presenter's computer, press "Start a live session" and switch to full screen with `F`.
 2. Join the room with two phones. One should use mobile data, the other the wireless network of the room.
-3. After the test, the `X` key resets the room. A new session can be opened as well.
+3. After the test, the `X` key deletes the answers. The session can also be ended and a new one started.
 4. If the internet connection fails, the session can continue with "Rehearse with sample data". The screens are the same. The data are simulated and marked as such.
 
 ## Main keys
@@ -25,20 +25,23 @@ The guide gives away the end of the story. It should not be shared with particip
 | `Q` | Shows the QR code for late arrivals |
 | `G` | Fills the activity with sample data |
 | `A` | Replaces all names with nicknames if somebody enters an unsuitable name |
-| `K`, `H` | References and all shortcuts |
+| `J` | Downloads the collected data as a JSON file |
 | `E` | Ends the session |
+| `K`, `H` | References and all shortcuts |
 
-When the mouse moves, back and forward buttons appear at the edges of the screen.
+When the mouse moves, back and forward buttons appear at the edges of the screen. The buttons "JSON" and "End the session" are at the top.
 
 ## Flow
 
-### Opening, 14 minutes
+### Opening, 16 minutes
 
 **Cover, 2 min.** It stays on the screen while people take their seats.
 
 **Joining, 4 min.** The room scans the code. There is no need to wait for everyone, since late arrivals can join at any time.
 
-**A signal, 3 min.** The first `→` lets Yankı speak, the second gives the room its role, and the third shows the real "Wow!" signal. Main idea: There is one observation and one certain answer. Neither of them gives a margin of error.
+**Yankı, the AI tool, 2 min.** This screen introduces Yankı as a tool based on generative AI and explains what generative AI is. The first `→` shows what Yankı is used for, and the second what the participants will do. The certain answer to the question about the weather can be pointed out, but the margin of error should not be discussed yet.
+
+**A signal, 3 min.** The first `→` lets Yankı name the source, the second points out that the answer has no margin of error, and the third shows the real "Wow!" signal. Main idea: There is one observation and one certain answer. Neither of them gives a margin of error.
 
 **First estimate, 2 min.** `→` starts a window of 35 seconds. On the result screen, the dots show the distribution of the room and the red line the confidence interval of the mean. The same question returns at the end.
 
@@ -106,7 +109,13 @@ When the mouse moves, back and forward buttons appear at the edges of the screen
 
 **Results, 2 min.** A personal card opens on the phones. It can be printed or saved as a PDF.
 
-**Thank you, 1 min.** The QR code leads to the repository. After the questions, `E` ends the session.
+**Thank you, 1 min.** The QR code leads to the repository. After the questions, the session is ended.
+
+## Ending the session and downloading the data
+
+The button "End the session" or the `E` key opens a dialog. "End and download the data" closes the room, shows the closing screen on the phones and downloads the collected data. The file holds no names or nicknames.
+
+If the page is closed before the session is ended, open the main screen again on the same computer. The start screen offers "Return to the open session" and "End the open session". The data of the last session can be downloaded there as well.
 
 ## When time is short
 

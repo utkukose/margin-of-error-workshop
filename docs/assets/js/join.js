@@ -46,7 +46,7 @@
     else if (m.t === 'ack') { J.ack[m.id] = 1; ok(); }
     else if (m.t === 'nack') { ok(); }
     else if (m.t === 'closed') { J.ended = true; render(); }
-    else if (m.t === 'error' && m.code === 'full') { J.joining = false; J.err = T('Oda dolu.', 'The room is full.'); render(); }
+    else if (m.t === 'error' && m.code === 'full') { J.joining = false; J.err = T('Oda dolu olduğu için katılım sağlanamadı.', 'The room is full.'); render(); }
   }
   function setTimer(t) {
     J.timer = t && t.left != null ? { ends: Date.now() + t.left, total: t.total, id: t.id } : null;
@@ -85,7 +85,7 @@
   function ok() {
     if (!okEl || !J.stage) return;
     const id = J.stage.id, s = J.st[id];
-    okEl.textContent = !s || !s.sent ? '' : J.ack[id] ? X.ui('sent') + ' ' + (over ? '' : X.ui('change')) : T('Gönderilmektedir.', 'Sending.');
+    okEl.textContent = !s || !s.sent ? '' : J.ack[id] ? X.ui('sent') + ' ' + (over ? '' : X.ui('change')) : T('Yanıtınız gönderilmektedir.', 'Sending.');
     okEl.style.visibility = okEl.textContent ? 'visible' : 'hidden';
   }
   function okLine() { return el('p.ok.live', { 'aria-live': 'polite', style: 'visibility:hidden' }, ' '); }
@@ -95,7 +95,7 @@
   function head() {
     if (!headEl || !J.me) return;
     X.clear(headEl);
-    X.put(headEl, D.planet(J.me.av == null ? J.id : J.me.av), el('div.nm', [el('b', X.pseudo(J.me)), el('span', X.t(C.TEAMS[J.me.team === 's' ? 's' : 'm']) + ' ' + T('ekibi', 'team') + (J.rank && J.pts ? T(', sıra ', ', rank ') + J.rank + ' / ' + J.n : ''))]),
+    X.put(headEl, D.planet(J.me.av == null ? J.id : J.me.av), el('div.nm', [el('b', X.pseudo(J.me)), el('span', X.t(C.TEAMS[J.me.team === 's' ? 's' : 'm']) + ' ' + T('ekibi', 'team') + (J.rank && J.pts ? T(', sıranız ', ', rank ') + J.rank + ' / ' + J.n : ''))]),
       el('div.sc', [el('b', X.num(J.pts)), el('span', X.ui('pts'))]), langBtn());
   }
   function langBtn() { return el('button.lg', { onclick: function () { X.setLang(X.lang === 'tr' ? 'en' : 'tr'); }, 'aria-label': X.lang === 'tr' ? 'English' : 'Türkçe' }, X.lang === 'tr' ? 'EN' : 'TR'); }
@@ -168,7 +168,7 @@
     page([el('div.rowb', [brand(), langBtn()]), el('h1', X.ui('joinTitle')), J.err ? el('p.warn', J.err) : null,
       el('div', [el('div.lab', X.ui('level')), lv]), el('div', [el('div.lab', X.ui('name')), inp]),
       el('div', [el('div.lab.rowb', [X.ui('planet'), el('button.lnk', { type: 'button', onclick: function () { keep(); f.more++; render(); } }, X.ui('more'))]), pg]),
-      btn('.p', J.joining ? T('Bağlanılmaktadır', 'Connecting') : X.ui('join'), function () { keep(); if (f.lvl == null) { J.err = X.ui('pickLevel'); render(); return; } J.err = null; join(); render(); }), el('p.mut', X.ui('noData'))]);
+      btn('.p', J.joining ? T('Bağlantı kurulmaktadır', 'Connecting') : X.ui('join'), function () { keep(); if (f.lvl == null) { J.err = X.ui('pickLevel'); render(); return; } J.err = null; join(); render(); }), el('p.mut', X.ui('noData'))]);
   }
 
   /* ---------- waiting, results, the end ---------- */
@@ -176,12 +176,12 @@
     page([el('div.wait', [D.planet(J.me.av == null ? J.id : J.me.av), el('h1', title), sub ? el('p.mut', sub) : null, extra || null])]);
   }
   const AFTER = {
-    olasilik: ['Tahmininiz kaydedildi. Puanı, sinyalin kaynağı açıklanınca belli olacaktır.', 'Your estimate is saved. Its points come when the source of the signal is revealed.'],
-    av: ['Kararınız kaydedildi. Avın sonucu sunum ekranında açıklanacaktır.', 'Your decision is saved. The main screen will show what the hunt found.'],
-    sayi: ['Salonda en az seçilen sayı 5 puan kazandırır.', 'The number chosen least often in the room earns 5 points.'],
-    harf: ['Her doğru harf 3 puan kazandırır.', 'Every correct letter earns 3 points.'],
-    bilmem: ['Doğru yanıt +10, cezalı sorularda yanlış yanıt −10 puandır.', 'A correct answer earns +10, a wrong one under the penalty costs −10.'],
-    portre: ['Beş portrenin ortalamasına yaklaştıkça puan artar.', 'The closer to the mean of the five portraits, the more points.'],
+    olasilik: ['Tahmininiz kaydedildi. Kazandığınız puan, sinyalin kaynağı açıklandıktan sonra belli olacak.', 'Your estimate is saved. Its points come when the source of the signal is revealed.'],
+    av: ['Kararınız kaydedildi. Sonuç birazdan sunum ekranında açıklanacak.', 'Your decision is saved. The main screen will show what the hunt found.'],
+    sayi: ['En az seçilen sayıyı işaretleyenler 5 puan kazanır.', 'The number chosen least often in the room earns 5 points.'],
+    harf: ['Doğru tahmin ettiğiniz her harf 3 puan kazandırır.', 'Every correct letter earns 3 points.'],
+    bilmem: ['Her doğru yanıt 10 puan kazandırır, cezalı sorulardaki her yanlış yanıt ise 10 puan kaybettirir.', 'A correct answer earns +10, a wrong one under the penalty costs −10.'],
+    portre: ['Portreniz gördüğünüz beş portrenin ortalamasına ne kadar yakınsa puanınız o kadar yüksek olur.', 'The closer to the mean of the five portraits, the more points.'],
     gokada: ['Her doğru etiket 3 puan kazandırır.', 'Every correct label earns 3 points.']
   };
   function gainBox(g) { return el('div', [el('div.gain', (g > 0 ? '+' : g < 0 ? '−' : '') + X.num(Math.abs(g))), el('p.mut', X.ui('gain'))]); }
@@ -194,7 +194,7 @@
   function vBekle(p) {
     if (J.card && p.fin) { vCard(false); return; }
     if (J.gain != null) {
-      vWait(X.ui('watch'), p.sc === 'avson' ? T('Kaydınızda sinyal yoktu.', 'There was no signal in your recording.') : p.sc === 'final' ? T('İki tahmininizin puanı eklendi.', 'The points of your two estimates have been added.') : null, gainBox(J.gain));
+      vWait(X.ui('watch'), p.sc === 'avson' ? T('Size gönderilen kayıtta sinyal yoktu.', 'There was no signal in your recording.') : p.sc === 'final' ? T('İki tahmininizden kazandığınız puanlar eklendi.', 'The points of your two estimates have been added.') : null, gainBox(J.gain));
       return;
     }
     vWait(X.ui('watch'), p.w ? X.ui('soon') : null);
@@ -208,10 +208,10 @@
         el('div.rowb', [el('div', [el('h1', X.ui('card')), el('p.mut', X.pseudo(J.me))]), D.planet(J.me.av == null ? J.id : J.me.av)]),
         el('dl', [
           row(T('İlk tahmin', 'First estimate'), pct(i)), row(T('Son tahmin', 'Final estimate'), pct(s)), row(T('Yankı\'nın tahmini', 'Estimate of Yankı'), T('%99,9', '99.9%')),
-          row(T('Brier puanı, ilk ve son', 'Brier score, first and final'), br(i) + T(' / ', ' / ') + br(s)), row(T('Brier puanı, Yankı', 'Brier score, Yankı'), X.num(0.998, 3)),
-          row(T('Bilinen harf', 'Letters guessed'), c[2] == null ? '–' : c[2] + ' / ' + (C.MSG[X.lang].length - 1)),
-          row(T('Sinyal avı', 'Signal hunt'), c[3] === 1 ? T('Yanlış alarm', 'False alarm') : c[3] === 2 ? T('Sinyal yok, doğru', 'No signal, correct') : '–'), row(T('Denenen analiz', 'Analyses tried'), c[4] == null ? '–' : X.num(c[4])),
-          row(T('Doğru gökada etiketi', 'Correct galaxy labels'), c[5] == null ? '–' : c[5] + ' / 8'),
+          row(T('Brier puanı (ilk / son)', 'Brier score, first and final'), br(i) + T(' / ', ' / ') + br(s)), row(T('Yankı\'nın Brier puanı', 'Brier score, Yankı'), X.num(0.998, 3)),
+          row(T('Doğru tahmin edilen harf', 'Letters guessed'), c[2] == null ? '–' : c[2] + ' / ' + (C.MSG[X.lang].length - 1)),
+          row(T('Sinyal avındaki karar', 'Signal hunt'), c[3] === 1 ? T('Yanlış alarm', 'False alarm') : c[3] === 2 ? T('Doğru karar', 'No signal, correct') : '–'), row(T('Denenen analiz sayısı', 'Analyses tried'), c[4] == null ? '–' : X.num(c[4])),
+          row(T('Doğru etiketlenen galaksi', 'Correct galaxy labels'), c[5] == null ? '–' : c[5] + ' / 8'),
           row(T('Puan ve sıra', 'Points and rank'), X.num(J.pts) + (J.rank ? '   (' + J.rank + ' / ' + J.n + ')' : ''))]),
         c[6] && c[6].length ? el('div.bd', c[6].map(function (b) { return el('div', [el('b', X.t(C.BADGES[b]) + ': '), X.t(C.BADGE_WHY[b]) + '.']); })) : null,
         el('p.hand', { style: { fontSize: '25px' } }, X.t(C.APP.tagline)),
@@ -235,14 +235,14 @@
     const go = btn('.p', X.ui('send'), function () { answer(id, st.last()); upd(); });
     const upd = function () { big.textContent = st.v == null ? '?' : X.pc(st.v / 100); const same = st.sent && (st.sent === 'x' || st.sent === JSON.stringify(st.last())); go.disabled = st.v == null || same; };
     sl.addEventListener('input', function () { st.v = Number(sl.value); st.touched = true; if (st.sent === 'x') st.sent = ''; upd(); });
-    page([el('h1', p.late ? T('Sinyalin dünya dışı bir zekâdan gelme olasılığı sizce şimdi yüzde kaçtır?', 'How likely is it now, in percent, that the signal comes from an extraterrestrial intelligence?') : T('Bu sinyalin dünya dışı bir zekâdan gelme olasılığı sizce yüzde kaçtır?', 'How likely is it, in percent, that this signal comes from an extraterrestrial intelligence?')),
-      big, el('div', [sl, el('div.rowb.mut', [el('span', T('%0: Kesinlikle değil', '0%: Certainly not')), el('span', T('%100: Kesinlikle evet', '100%: Certainly yes'))])]), go, okLine()], true);
+    page([el('h1', X.t(p.late ? C.ASK.son : C.ASK.ilk)),
+      big, el('div', [sl, el('div.rowb.mut', [el('span', T('%0: Kesinlikle hayır', '0%: Certainly not')), el('span', T('%100: Kesinlikle evet', '100%: Certainly yes'))])]), go, okLine()], true);
     upd();
   };
   V.sayi = function (id) {
     const st = state(id, function (s) { return { v: s ? s.v[0] : null }; }), g = el('div.n10');
     for (let i = 1; i <= 10; i++) (function (i) { g.appendChild(btn(st.v === i ? '.on' : '', i, function () { st.v = i; answer(id, { v: [i, 0] }); Array.prototype.forEach.call(g.children, function (b, j) { b.classList.toggle('on', j === i - 1); }); })); })(i);
-    page([el('h1', T('1 ile 10 arasında rastgele bir sayı seçiniz.', 'Choose a random number from 1 to 10.')), g, okLine()], true);
+    page([el('h1', X.t(C.ASK.sayi)), g, okLine()], true);
   };
   const up = function (c, l) { return c === ' ' ? '␣' : c.toLocaleUpperCase(l === 'tr' ? 'tr-TR' : 'en'); };
   V.harf = function (id, p) {
@@ -250,7 +250,7 @@
     al.split('').forEach(function (c, i) {
       kb.appendChild(btn((c === ' ' ? '.sp' : '') + (st.v === i ? '.on' : ''), c === ' ' ? X.ui('space') : up(c, p.l), function () { st.v = i; answer(id, { v: [i, 0] }); Array.prototype.forEach.call(kb.children, function (b, j) { b.classList.toggle('on', j === i); }); }));
     });
-    page([el('div.msg', [p.m.split('').map(function (c) { return up(c, p.l); }).join(''), el('i', '?')]), el('h1', { style: { fontSize: '20px' } }, T('Sıradaki harf ne olabilir?', 'What could the next letter be?')), kb, okLine()], true);
+    page([el('div.msg', [p.m.split('').map(function (c) { return up(c, p.l); }).join(''), el('i', '?')]), el('h1', { style: { fontSize: '20px' } }, X.t(C.ASK.oyun)), kb, okLine()], true);
   };
   V.bilmem = function (id) {
     const st = state(id, function (s) { const a = C.QUIZ.map(function (_, i) { return s && s['q' + i] ? s['q' + i][0] : 5; }); return { a: a, i: Math.max(0, a.indexOf(5)) }; });
@@ -260,7 +260,7 @@
       C.QUIZ.forEach(function (_, i) { X.put(dots, el('button', { type: 'button', class: (i === st.i ? 'c ' : '') + (st.a[i] < 5 ? 'd' : ''), onclick: function () { st.i = i; upd(); }, 'aria-label': (i + 1) + ' / 6' }, i + 1)); });
       const q = C.QUIZ[st.i], pen = A.rule(J.me.team, st.i);
       const pick = function (o) { st.a[st.i] = o; const v = {}; st.a.forEach(function (x, i) { v['q' + i] = [x, 0]; }); answer(id, v); const n = st.a.indexOf(5); upd(); if (n >= 0) setTimeout(function () { if (J.stage && J.stage.id === id) { st.i = n; upd(); } }, 260); };
-      X.put(body, el('div.rul.r' + pen, [el('b', pen ? T('Yanlış yanıt: −10 puan', 'Wrong answer: −10 points') : T('Yanlış yanıt: 0 puan', 'Wrong answer: 0 points')), el('span', T('Doğru +10, "Bilmiyorum" 0', 'Correct +10, "I don\'t know" 0'))]),
+      X.put(body, el('div.rul.r' + pen, [el('b', pen ? T('Yanlış yanıt: −10 puan', 'Wrong answer: −10 points') : T('Yanlış yanıt: 0 puan', 'Wrong answer: 0 points')), el('span', T('Doğru yanıt: +10 puan, "Bilmiyorum": 0 puan', 'Correct +10, "I don\'t know" 0'))]),
         el('h1', X.t(q.q)), el('div.opts.o2', q.o.map(function (o, k) { return btn(st.a[st.i] === k ? '.on' : '', X.t(o), function () { pick(k); }); })),
         btn('.idk' + (st.a[st.i] === 4 ? '.on' : ''), T('Bilmiyorum', 'I don\'t know'), function () { pick(4); }));
     };
@@ -317,7 +317,7 @@
     const upd = function () { X.clear(mine); X.put(mine, D.alien(st.v[0], st.v[1])); go.disabled = !!st.sent && (st.sent === 'x' || st.sent === JSON.stringify(st.last())); };
     sl.forEach(function (s, k) { s.addEventListener('input', function () { st.v[k] = Number(s.value); st.touched = true; if (st.sent === 'x') st.sent = ''; upd(); }); });
     const ramp = []; for (let i = 0; i <= 10; i++) ramp.push(D.hue(i * 10));
-    page([el('h1', { style: { fontSize: '20px' } }, T('Bu beş portreye en çok benzeyen portreyi hazırlayınız.', 'Make the portrait that best resembles these five.')), el('div.five', five.map(function (x) { return D.alien(x[0], x[1]); })), mine,
+    page([el('h1', { style: { fontSize: '20px' } }, X.t(C.ASK.atlas)), el('div.five', five.map(function (x) { return D.alien(x[0], x[1]); })), mine,
       el('div', [el('div.lab', T('Renk', 'Colour')), el('div.huebar', { style: { background: 'linear-gradient(90deg,' + ramp.join(',') + ')' } }), sl[0]]),
       el('div', [el('div.lab.rowb', [el('span', T('Biçim: Uzun', 'Shape: Tall')), el('span', T('Geniş', 'Wide'))]), sl[1]]), go, okLine()], true);
     upd();
@@ -343,7 +343,7 @@
       }));
     };
     upd();
-    page([el('h1', { style: { fontSize: '20px' } }, T('Bu gökada sarmal mı, eliptik mi?', 'Is this galaxy spiral or elliptical?')), dots, cv, two, okLine()], true);
+    page([el('h1', { style: { fontSize: '20px' } }, X.t(C.ASK.gokada)), dots, cv, two, okLine()], true);
   };
 
   /* ---------- which page ---------- */
@@ -351,16 +351,16 @@
     const s = J.stage, p = s && s.pub || {};
     if (TRY) { vTry(); return; }
     if (J.ended || J.conn === 'ended') { vEnd(); return; }
-    if (J.conn === 'elsewhere') { page([el('div.wait', [el('h1', T('Bu oda başka bir sekmede açıldı.', 'This room was opened in another tab.')), btn('.p', T('Bu sekmede devam et', 'Continue in this tab'), function () { location.reload(); })])]); return; }
+    if (J.conn === 'elsewhere') { page([el('div.wait', [el('h1', T('Oda başka bir sekmede açıldığı için bu sekmedeki bağlantı kapatıldı.', 'This room was opened in another tab.')), btn('.p', T('Bu sekmede devam et', 'Continue in this tab'), function () { location.reload(); })])]); return; }
     if (!J.room) { vCode(); return; }
-    if (!J.me) { if (J.conn === 'online') vForm(); else page([el('div.wait', [el('h1', T('Bağlanılmaktadır', 'Connecting')), el('p.mut', X.ui('room') + ' ' + J.room)])]); return; }
+    if (!J.me) { if (J.conn === 'online') vForm(); else page([el('div.wait', [el('h1', T('Bağlantı kurulmaktadır', 'Connecting')), el('p.mut', X.ui('room') + ' ' + J.room)])]); return; }
     if (s && s.phase === 'open' && V[p.a]) V[p.a](s.id, p);
     else if (s && s.phase === 'closed' && p.a) vClosed(p);
     else vBekle(p);
   }
 
   /* ---------- trying one activity without a room ---------- */
-  const ACTS = [['olasilik', 'Olasılık tahmini', 'Probability estimate'], ['sayi', 'Rastgele sayı', 'Random number'], ['harf', 'Shannon\'un oyunu', 'Shannon\'s game'], ['bilmem', 'Bilmiyorum deneyi', '"I don\'t know" experiment'], ['av', 'Sinyal avı', 'Signal hunt'], ['portre', 'Uzaylı portresi', 'Alien portrait'], ['gokada', 'Gökada etiketi', 'Galaxy labels'], ['kart', 'Karne', 'Final card']];
+  const ACTS = [['olasilik', 'Olasılık tahmini', 'Probability estimate'], ['sayi', 'Rastgele sayı', 'Random number'], ['harf', 'Harf tahmini', 'Shannon\'s game'], ['bilmem', '"Bilmiyorum" deneyi', '"I don\'t know" experiment'], ['av', 'Sinyal avı', 'Signal hunt'], ['portre', 'Uzaylı portresi', 'Alien portrait'], ['gokada', 'Galaksi etiketleme', 'Galaxy labels'], ['kart', 'Hata payı karnesi', 'Final card']];
   let tryAt = null;
   function vTry() {
     if (!J.me) { setMe({ pid: '', adj: 0, noun: 5, num: 42, name: '', av: 4242, team: 'm', group: 'a', lvl: 'y', answers: {} }); }
@@ -375,7 +375,7 @@
       J.stage = { id: 'dene-' + k, phase: 'open', pub: pub };
       V[k](J.stage.id, pub);
     }
-    X.put(app, el('nav.try', [el('p.mut', T('Örnek ekran: Yanıtlar gönderilmez.', 'Sample screen: Answers are not sent.')), el('div.seg', ACTS.map(function (a) { return el('button', { type: 'button', 'aria-pressed': a[0] === k ? 'true' : 'false', onclick: function () { tryAt = a[0]; render(); root.scrollTo(0, 0); } }, T(a[1], a[2])); }))]));
+    X.put(app, el('nav.try', [el('p.mut', T('Bu ekran yalnızca deneme içindir. Yanıtlarınız gönderilmez.', 'Sample screen: Answers are not sent.')), el('div.seg', ACTS.map(function (a) { return el('button', { type: 'button', 'aria-pressed': a[0] === k ? 'true' : 'false', onclick: function () { tryAt = a[0]; render(); root.scrollTo(0, 0); } }, T(a[1], a[2])); }))]));
   }
 
   document.addEventListener('hp:lang', render);

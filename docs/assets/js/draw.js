@@ -112,7 +112,7 @@
       '<rect x="28" y="52" width="46" height="52" fill="#1A2756"/><rect x="92" y="52" width="46" height="52" fill="#1A2756"/><rect x="268" y="50" width="42" height="98" fill="#1A2756"/>' +
       '<g class="kitchen"><rect x="160" y="46" width="88" height="62" fill="#FFD98A"/><rect x="160" y="94" width="88" height="14" fill="#C99A4B"/>' +
       '<rect x="164" y="50" width="22" height="16" fill="#E9BE6B"/><rect x="222" y="50" width="22" height="16" fill="#E9BE6B"/>' +
-      '<circle cx="237" cy="79" r="5.4" fill="#fff" stroke="#7A5A22" stroke-width="1"/><path d="M237 79V82.6M237 79L238.6 76.7" stroke="#17233A" stroke-width=".9" stroke-linecap="round"/>' +
+      '<circle cx="237" cy="79" r="5.4" fill="#fff" stroke="#7A5A22" stroke-width="1"/><path d="M237 79L240.7 78.6M237 79L238.6 76.9" stroke="#17233A" stroke-width=".9" stroke-linecap="round"/>' +
       '<g transform="translate(183 68) scale(.215)">' + micro(!!opts.open) + '</g></g>' +
       '<path d="M204 46V60M160 46h88" stroke="#1A2756" stroke-width="0"/></g>';
     return svg('<defs><linearGradient id="' + id + 'a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0A1233"/><stop offset=".62" stop-color="#1B2A63"/><stop offset="1" stop-color="#46508C"/></linearGradient>' +
