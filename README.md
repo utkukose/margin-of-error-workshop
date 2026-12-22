@@ -36,7 +36,7 @@ IEEE Senior Member, ACM Professional Member
 
 [utkukose@sdu.edu.tr](mailto:utkukose@sdu.edu.tr) | [utku.kose@und.edu](mailto:utku.kose@und.edu) | [ukose@up.edu.mx](mailto:ukose@up.edu.mx) | [utkukose@gmail.com](mailto:utkukose@gmail.com)
 
-**[Open the application](https://utkukose.github.io/margin-of-error-workshop/)** | [Rehearse with sample data](https://utkukose.github.io/margin-of-error-workshop/present.html?demo=42&lang=en) | [Try the phone screens](https://utkukose.github.io/margin-of-error-workshop/join.html?try=av&lang=en) | [Facilitator guide](FACILITATOR.md) | [Türkçe README](README_TR.md)
+**[Open the application](https://hatapayi.utkukose.com/)** | [Rehearse with sample data](https://hatapayi.utkukose.com/present.html?demo=42&lang=en) | [Try the phone screens](https://hatapayi.utkukose.com/join.html?try=av&lang=en) | [Facilitator guide](FACILITATOR.md) | [Türkçe README](README_TR.md)
 
 ![Margin of Error](screenshots/en/cover.jpg)
 
@@ -141,8 +141,8 @@ Points that would give an answer away are held back until the screen has shown i
 
 ## Architecture and privacy
 
-- `docs/` holds the web application. It is plain HTML, CSS and JavaScript and is published with GitHub Pages.
-- The phones and the projector talk through the live server of the [Final Say workshop](https://github.com/utkukose/final-say-NB-workshop), which is used without any change. The address is set in `docs/config.js`.
+- `docs/` holds the web application. It is plain HTML, CSS and JavaScript without a build step, so it can also be published with GitHub Pages.
+- `server/` holds the live server, a small FastAPI application. It delivers the pages and connects the phones to the projector. The sessions of the workshop run at [hatapayi.utkukose.com](https://hatapayi.utkukose.com).
 - The analysis runs on the projector page. The server only carries the answers.
 - No e-mail address or password is requested. A display name is optional and can be a nickname. Participants who leave it empty receive a random nickname such as *Curious Quasar 42*. The `A` key hides all chosen names.
 - The server keeps the answers in memory only and forgets a room ten hours after it was created.
@@ -151,12 +151,13 @@ Points that would give an answer away are held back until the screen has shown i
 
 ## Running the materials
 
-- **Live session:** Open `present.html` on the presenter's computer and press "Start a live session". The second screen shows the QR code and the room code. `→`, `Space` or `PageDown` moves forward and opens the activities, so a presentation clicker works as well. `←` goes back one step.
+- **Live session:** Open [present.html](https://hatapayi.utkukose.com/present.html) on the presenter's computer and press "Start a live session". The second screen shows the QR code and the room code. `→`, `Space` or `PageDown` moves forward and opens the activities, so a presentation clicker works as well. `←` goes back one step.
 - **Keys:** `D` opens the deep layer, `K` the references, `Q` the QR code and `H` the list of all keys. `+` adds 15 seconds, `G` fills an activity with sample data, `L` switches the language, `F` toggles full screen and `E` ends the session.
-- **Rehearsal alone:** [present.html?demo=42](https://utkukose.github.io/margin-of-error-workshop/present.html?demo=42&lang=en) needs no server and no phones.
-- **Phone screens alone:** [join.html?try=av](https://utkukose.github.io/margin-of-error-workshop/join.html?try=av&lang=en) shows every activity without a room.
-- **Rehearsal with simulated phones:** `node tools/rehearsal.mjs <live server> <room code> 40` lets 40 simulated phones join a live room. Simulated answers must never be presented to an audience as real data.
-- **Own server:** The live server is a small FastAPI application. The [Final Say repository](https://github.com/utkukose/final-say-NB-workshop) explains how to run it. The address of the pages has to be added to its `KARAR_ORIGINS` setting.
+- **Rehearsal alone:** [present.html?demo=42](https://hatapayi.utkukose.com/present.html?demo=42&lang=en) needs no server and no phones.
+- **Phone screens alone:** [join.html?try=av](https://hatapayi.utkukose.com/join.html?try=av&lang=en) shows every activity without a room.
+- **Rehearsal with simulated phones:** `node tools/rehearsal.mjs https://hatapayi.utkukose.com <room code> 40` lets 40 simulated phones join a live room. Simulated answers must never be presented to an audience as real data.
+- **Own server:** [deploy/DEPLOY.md](deploy/DEPLOY.md) explains how to run the workshop at another address. On a server with Nginx, `deploy/install.sh` does the whole installation.
+- **On one computer:** `pip install -r server/requirements.txt` and `python -m uvicorn server.app:app --port 8095` start the server, and the application opens at `http://localhost:8095`.
 
 ## Citing this workshop
 

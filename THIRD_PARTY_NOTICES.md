@@ -9,7 +9,7 @@
 | IBM Plex Sans, IBM Plex Mono | Interface typefaces (`docs/assets/fonts/ibm-plex-*`) | SIL Open Font License 1.1 |
 | Caveat | Handwriting typeface (`docs/assets/fonts/caveat-*`) | SIL Open Font License 1.1 |
 
-The font files of IBM Plex and Caveat were taken from the Fontsource packages without modification. The license texts are kept next to the files in `docs/assets/fonts`. The QR code generator carries its license notice in its own file header. The live server belongs to the [Final Say workshop](https://github.com/utkukose/final-say-NB-workshop) and is not part of this repository.
+The font files of IBM Plex and Caveat were taken from the Fontsource packages without modification. The license texts are kept next to the files in `docs/assets/fonts`. The QR code generator carries its license notice in its own file header. The live server (`server/app.py`) was developed from the live server of the [Final Say workshop](https://github.com/utkukose/final-say-workshop), which has the same author and license. It runs on FastAPI and Uvicorn. These packages are installed separately and are not part of this repository.
 
 The planets, the portraits, the galaxies, Yankı and the observatory are drawn by the code of this workshop. No image is taken from another source except the logo of the center.
 

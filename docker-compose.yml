@@ -1,0 +1,10 @@
+services:
+  margin-of-error:
+    build: .
+    container_name: margin-of-error
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8095:8095"
+    environment:
+      HP_ORIGINS: "https://utkukose.github.io"
+      HP_MAX_PARTICIPANTS: "400"

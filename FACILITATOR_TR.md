@@ -8,7 +8,7 @@ Rehber öykünün sonunu da içerir. Katılımcılarla oturumdan önce paylaşı
 
 ## Oturumdan önce
 
-1. Sunum bilgisayarında uygulama açılır, "Canlı oturum başlat" düğmesine basılır ve `F` ile tam ekrana geçilir.
+1. Sunum bilgisayarında [hatapayi.utkukose.com/present.html](https://hatapayi.utkukose.com/present.html) açılır, "Canlı oturum başlat" düğmesine basılır ve `F` ile tam ekrana geçilir.
 2. İki telefonla odaya katılım denenir. Telefonlardan biri mobil veri, biri salonun kablosuz ağını kullanmalıdır.
 3. Deneme bittikten sonra `X` tuşu odayı sıfırlar. Yeni bir oturum açmak da mümkündür.
 4. İnternet bağlantısı kesilirse oturum "Örnek veriyle prova" düğmesiyle sürdürülebilir. Ekranlar aynıdır, veriler simülasyondur ve ekranda böyle işaretlenir.

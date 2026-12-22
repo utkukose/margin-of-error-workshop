@@ -1,7 +1,7 @@
 // Simulated phones for a rehearsal of the live session.
 //
 //   node tools/rehearsal.mjs <live server> <room code> [number of phones]
-//   node tools/rehearsal.mjs http://localhost:8091 4821 40
+//   node tools/rehearsal.mjs https://hatapayi.utkukose.com 4821 40
 //
 // Open docs/present.html, start a live session, and give its room code here. The phones join the room and answer
 // every activity with the rules of docs/assets/js/bots.js. Needs Node 22 or later and no packages.

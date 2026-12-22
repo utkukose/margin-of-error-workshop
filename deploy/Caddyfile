@@ -1,0 +1,5 @@
+# Reverse proxy of the live server for Caddy, which obtains the certificate itself.
+hatapayi.utkukose.com {
+    encode gzip
+    reverse_proxy 127.0.0.1:8095
+}

@@ -36,7 +36,7 @@ IEEE Senior Member, ACM Professional Member
 
 [utkukose@sdu.edu.tr](mailto:utkukose@sdu.edu.tr) | [utku.kose@und.edu](mailto:utku.kose@und.edu) | [ukose@up.edu.mx](mailto:ukose@up.edu.mx) | [utkukose@gmail.com](mailto:utkukose@gmail.com)
 
-**[Uygulamayı aç](https://utkukose.github.io/margin-of-error-workshop/)** | [Örnek veriyle prova](https://utkukose.github.io/margin-of-error-workshop/present.html?demo=42&lang=tr) | [Telefon ekranlarını dene](https://utkukose.github.io/margin-of-error-workshop/join.html?try=av&lang=tr) | [Anlatım rehberi](FACILITATOR_TR.md) | [English README](README.md)
+**[Uygulamayı aç](https://hatapayi.utkukose.com/)** | [Örnek veriyle prova](https://hatapayi.utkukose.com/present.html?demo=42&lang=tr) | [Telefon ekranlarını dene](https://hatapayi.utkukose.com/join.html?try=av&lang=tr) | [Anlatım rehberi](FACILITATOR_TR.md) | [English README](README.md)
 
 ![Hata Payı](screenshots/tr/cover.jpg)
 
@@ -141,8 +141,8 @@ Yanıtı ele verecek puanlar, ekran yanıtı gösterene kadar bekletilir.
 
 ## Mimari ve gizlilik
 
-- `docs/` klasörü uygulamayı içerir. Uygulama yalnızca HTML, CSS ve JavaScript'ten oluşur ve GitHub Pages ile yayımlanır.
-- Telefonlar ile sunum ekranı, [Son Karar atölyesinin](https://github.com/utkukose/final-say-NB-workshop) canlı sunucusu üzerinden haberleşir. Sunucuda hiçbir değişiklik yapılmamıştır. Adresi `docs/config.js` dosyasındadır.
+- `docs/` klasörü uygulamayı içerir. Uygulama yalnızca HTML, CSS ve JavaScript'ten oluşur ve derleme gerektirmez. Bu yüzden GitHub Pages ile de yayımlanabilir.
+- `server/` klasörü canlı sunucuyu içerir. Sunucu küçük bir FastAPI uygulamasıdır: Sayfaları iletir ve telefonlar ile sunum ekranı arasındaki bağlantıyı kurar. Atölyenin oturumları [hatapayi.utkukose.com](https://hatapayi.utkukose.com) adresinde yapılmaktadır.
 - Analizler sunum ekranında yapılır. Sunucu yalnızca yanıtları taşır.
 - E-posta adresi ya da parola istenmez. Görünen ad isteğe bağlıdır ve takma ad olabilir. Boş bırakan katılımcıya *Meraklı Kuasar 42* gibi rastgele bir takma ad verilir. `A` tuşu seçilen adların hepsini gizler.
 - Sunucu yanıtları yalnızca bellekte tutar ve bir odayı açılışından on saat sonra unutur.
@@ -151,12 +151,13 @@ Yanıtı ele verecek puanlar, ekran yanıtı gösterene kadar bekletilir.
 
 ## Kullanım
 
-- **Canlı oturum:** Sunum bilgisayarında `present.html` açılır ve "Canlı oturum başlat" düğmesine basılır. İkinci ekranda karekod ve oda kodu bulunur. `→`, `Space` ya da `PageDown` ilerletir ve etkinlikleri başlatır. Sunum kumandası da kullanılabilir. `←` bir adım geri döner.
+- **Canlı oturum:** Sunum bilgisayarında [present.html](https://hatapayi.utkukose.com/present.html) açılır ve "Canlı oturum başlat" düğmesine basılır. İkinci ekranda karekod ve oda kodu bulunur. `→`, `Space` ya da `PageDown` ilerletir ve etkinlikleri başlatır. Sunum kumandası da kullanılabilir. `←` bir adım geri döner.
 - **Tuşlar:** `D` derin katmanı, `K` kaynakları, `Q` karekodu, `H` bütün kısayolları açar. `+` süreye 15 saniye ekler, `G` etkinliği örnek veriyle doldurur, `L` dili değiştirir, `F` tam ekrana geçer, `E` oturumu sonlandırır.
-- **Tek başına prova:** [present.html?demo=42](https://utkukose.github.io/margin-of-error-workshop/present.html?demo=42&lang=tr) sunucu ve telefon gerektirmez.
-- **Yalnız telefon ekranları:** [join.html?try=av](https://utkukose.github.io/margin-of-error-workshop/join.html?try=av&lang=tr) bütün etkinlikleri oda açmadan gösterir.
-- **Simüle edilmiş telefonlarla prova:** `node tools/rehearsal.mjs <canlı sunucu> <oda kodu> 40` komutu canlı odaya 40 simüle telefon ekler. Simüle edilen yanıtlar hiçbir zaman gerçek veri gibi sunulmamalıdır.
-- **Kendi sunucusu:** Canlı sunucu küçük bir FastAPI uygulamasıdır. Kurulumu [Son Karar deposunda](https://github.com/utkukose/final-say-NB-workshop) anlatılmaktadır. Sayfaların adresi, sunucunun `KARAR_ORIGINS` ayarına eklenmelidir.
+- **Tek başına prova:** [present.html?demo=42](https://hatapayi.utkukose.com/present.html?demo=42&lang=tr) sunucu ve telefon gerektirmez.
+- **Yalnız telefon ekranları:** [join.html?try=av](https://hatapayi.utkukose.com/join.html?try=av&lang=tr) bütün etkinlikleri oda açmadan gösterir.
+- **Simüle edilmiş telefonlarla prova:** `node tools/rehearsal.mjs https://hatapayi.utkukose.com <oda kodu> 40` komutu canlı odaya 40 simüle telefon ekler. Simüle edilen yanıtlar hiçbir zaman gerçek veri gibi sunulmamalıdır.
+- **Kendi sunucusu:** Atölyenin başka bir adreste nasıl çalıştırılacağı [deploy/DEPLOY.md](deploy/DEPLOY.md) dosyasında anlatılmaktadır. Nginx bulunan bir sunucuda bütün kurulumu `deploy/install.sh` yapar.
+- **Tek bilgisayarda:** `pip install -r server/requirements.txt` ve `python -m uvicorn server.app:app --port 8095` komutları sunucuyu başlatır. Uygulama `http://localhost:8095` adresinde açılır.
 
 ## Atıf
 

@@ -87,9 +87,10 @@
 
   /* ---------- addresses and QR ---------- */
   const CFG = root.HP_CONFIG || {};
+  /* The pages use the server that they come from. Pages opened from GitHub Pages or from a folder use the address in config.js. */
   X.liveBase = function () {
-    const q = new URLSearchParams(location.search).get('server');
-    return (q || CFG.liveServer || '').replace(/\/$/, '');
+    const q = new URLSearchParams(location.search).get('server'), away = location.protocol === 'file:' || /\.github\.io$/.test(location.hostname);
+    return (q || (away ? CFG.liveServer : location.origin) || '').replace(/\/$/, '');
   };
   X.appBase = function () { return location.origin + location.pathname.replace(/[^/]*$/, ''); };
   X.joinUrl = function (room) {

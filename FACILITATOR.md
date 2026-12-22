@@ -8,7 +8,7 @@ The guide gives away the end of the story. It should not be shared with particip
 
 ## Before the session
 
-1. Open the application on the presenter's computer, press "Start a live session" and switch to full screen with `F`.
+1. Open [hatapayi.utkukose.com/present.html](https://hatapayi.utkukose.com/present.html) on the presenter's computer, press "Start a live session" and switch to full screen with `F`.
 2. Join the room with two phones. One should use mobile data, the other the wireless network of the room.
 3. After the test, the `X` key resets the room. A new session can be opened as well.
 4. If the internet connection fails, the session can continue with "Rehearse with sample data". The screens are the same. The data are simulated and marked as such.
