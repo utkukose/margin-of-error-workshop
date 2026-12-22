@@ -230,7 +230,7 @@
     if (s >= 4) {
       const miss = (r.missed.length ? r.missed : [26, 30]).slice(0, 6);
       X.put(v, el('div.cols', { style: { gridTemplateColumns: '43rem minmax(0,1fr)', marginTop: '.6rem', alignItems: 'center' } }, [el('div', { style: { display: 'flex', gap: '.5rem' } }, miss.map(function (i) { return gal(i, 6.7, 110); })),
-        el('p.body', [el('b', T('Yankı nerede yanıldı? ', 'What did Yankı miss? ')), T('Yankı yalnızca önden görünen galaksilerle eğitilmişti. Bu nedenle yandan görünen sarmalları doğru tanıma oranı ', 'Its training data had only galaxies seen from above. It recognised only ') + X.pc(r.ai.edge) + T(' düzeyinde kaldı. Genel doğruluk oranı ', ' of the spirals seen from the side. Its overall accuracy is ') + X.pc(r.ai.acc) + T(' olsa da hatalar rastgele dağılmamış, hep aynı yönde olmuştur.', ', but its error is one-sided and not random.')])]));
+        el('p.body', [el('b', T('Yankı nerede yanıldı? ', 'What did Yankı miss? ')), T('Yankı yalnızca önden görünen galaksilerle eğitilmişti. Bu nedenle yandan görünen sarmalları doğru tanıma oranı ', 'Its training data had only galaxies seen from above. It recognised only ') + X.pc(r.ai.edge) + T(' düzeyinde kaldı. Genel doğruluk oranı ', ' of the spirals seen from the side. Its overall accuracy is ') + X.pc(r.ai.acc) + T(' olsa da hatalar rastgele dağılmamış, neredeyse tamamı aynı yönde olmuştur.', ', but its errors are not random: Almost all of them go in the same direction.')])]));
     }
   }, deep: function () {
     const r = P.res('gokada');

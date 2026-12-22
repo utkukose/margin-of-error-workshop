@@ -120,7 +120,7 @@ table.t th{text-align:left;font-weight:600;color:var(--ink2);font-size:1.25rem;p
 table.t td{padding:.95rem 1.2rem;vertical-align:top}
 table.t tr:nth-child(odd) td{background:var(--bar)}
 table.t td:first-child{font-weight:600}
-table.t.keys td{padding:.42rem 1.2rem;font-size:1.4rem}
+table.t.keys td{padding:.28rem 1.2rem;font-size:1.36rem}
 table.t.tall td{padding:1.45rem 1.2rem;vertical-align:middle}
 .tight .stack>*+*{margin-top:.8rem}
 .key{display:flex;gap:1.6rem;flex-wrap:wrap;font-size:1.25rem;color:var(--ink2)}
