@@ -27,9 +27,12 @@ Rehberde hikâyenin sonu da anlatılmaktadır. Bu nedenle rehberin oturumdan ön
 | `A` | Uygunsuz bir ad yazılması durumunda bütün adların yerine takma ad gösterir |
 | `J` | Toplanan verileri JSON dosyası olarak indirir |
 | `E` | Oturumu bitirir |
+| `L` | Sunum ekranının dilini değiştirir |
 | `K`, `H` | Kaynakları ve bütün kısayolları açar |
 
-Fare hareket ettirildiğinde ekranın kenarlarında geri ve ileri düğmeleri görünür. Ekranın üst kısmında "JSON" ve "Oturumu bitir" düğmeleri yer almaktadır.
+Fare hareket ettirildiğinde ekranın kenarlarında geri ve ileri düğmeleri görünür. Ekranın üst kısmında dil, "JSON" ve "Oturumu bitir" düğmeleri yer almaktadır.
+
+Sunumun her aşamasında dil düğmesiyle ya da `L` tuşuyla Türkçe ve İngilizce arasında geçiş yapılabilir. Dil değiştiğinde aynı ekranda kalınır, açık etkinlik ve toplanan yanıtlar korunur. Telefonların dili bundan etkilenmez, her katılımcı kendi dilini sağ üst köşedeki düğmeyle seçebilir. Harf tahmini etkinliğindeki mesaj ise etkinlik hangi dilde başlatıldıysa o dilde tamamlanır.
 
 ## Akış
 

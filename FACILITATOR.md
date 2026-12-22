@@ -27,9 +27,12 @@ The guide gives away the end of the story. It should not be shared with particip
 | `A` | Replaces all names with nicknames if somebody enters an unsuitable name |
 | `J` | Downloads the collected data as a JSON file |
 | `E` | Ends the session |
+| `L` | Switches the language of the main screen |
 | `K`, `H` | References and all shortcuts |
 
-When the mouse moves, back and forward buttons appear at the edges of the screen. The buttons "JSON" and "End the session" are at the top.
+When the mouse moves, back and forward buttons appear at the edges of the screen. The language button, "JSON" and "End the session" are at the top.
+
+The language button and the `L` key switch between English and Turkish at any time. The screen, the open activity and the collected answers stay as they are. The phones are independent: Each participant can change the language with the button at the top right. The message of the letter game stays in the language in which the game was opened.
 
 ## Flow
 

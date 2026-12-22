@@ -6,7 +6,7 @@
   C.L = L;
 
   C.APP = {
-    version: '1.3.0',
+    version: '1.4.0',
     name: L('Hata Payı', 'Margin of Error'),
     tagline: L('Her yanıtın bir hata payı vardır.', 'AI gives the answer. The statistician gives the margin of error.'),
     title: L('Üretken Yapay Zeka Çağında İstatistik ve Veri Bilimi', 'Statistics and Data Science in the Age of Generative Artificial Intelligence'),
@@ -91,7 +91,7 @@
     noServer: L('Sunucuya ulaşılamadı. İsterseniz örnek verilerle devam edebilirsiniz.', 'The live server could not be reached. The session can continue with sample data.'),
     live: L('Canlı', 'Live'), off: L('Bağlantı yok', 'Offline'), re: L('Bağlantı yeniden kurulmaktadır', 'Reconnecting'), sample: L('Örnek veri', 'Sample data'), ended: L('Oturum sona erdi', 'Session ended'),
     simulated: L('Örnek veri (simülasyon)', 'Sample data: Simulation'),
-    room: L('Oda', 'Room'), people: L('katılımcı', 'participants'), answers: L('yanıt', 'answers'), decisions: L('karar', 'decisions'),
+    other: L('English', 'Türkçe'), room: L('Oda', 'Room'), people: L('katılımcı', 'participants'), answers: L('yanıt', 'answers'), decisions: L('karar', 'decisions'),
     go: L('Başlamak için → tuşuna basınız ya da buraya tıklayınız', 'Press → or click here to begin'),
     begin: L('Etkinliği başlatmak için → tuşuna basınız', 'Press → to open the activity'),
     goTap: L('Başlamak için dokununuz', 'Tap to begin'), beginTap: L('Etkinliği başlatmak için dokununuz', 'Tap to open the activity'),

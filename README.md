@@ -9,7 +9,7 @@
 
 **Seminar on statistics and data science in the age of generative artificial intelligence**
 
-**Department of Statistics, Süleyman Demirel University, Isparta, Türkiye**
+**Venue: Department of Statistics, Süleyman Demirel University, Isparta, Türkiye**
 
 *A live session for the projector and the phones: A radio telescope records a mysterious signal, an AI tool names its source with 99.9% confidence, and a room full of statisticians looks for the margin of error with its own data*
 
@@ -161,6 +161,7 @@ It holds no names and no nicknames. A random code (`k`) links the answers of one
 
 - **Live session:** Open [present.html](https://hatapayi.utkukose.com/present.html) on the presenter's computer and press "Start a live session". The second screen shows the QR code and the room code. `→`, `Space` or `PageDown` moves forward and opens the activities, so a presentation clicker works as well. `←` goes back one step. With a mouse, the buttons at the edges of the screen do the same.
 - **Keys:** `D` opens the deep layer, `K` the references, `Q` the QR code and `H` the list of all keys. `+` adds 15 seconds, `G` fills an activity with sample data, `L` switches the language, `F` toggles full screen, `J` downloads the data and `E` ends the session.
+- **Language:** The language button at the top of the screen and the `L` key switch between English and Turkish at any time. The screen, the open activity and the collected answers stay as they are. The phones are independent: Each participant can change the language with the button at the top right.
 - **Rehearsal alone:** [present.html?demo=42](https://hatapayi.utkukose.com/present.html?demo=42&lang=en) needs no server and no phones. The button on the cover or the `→` key begins the rehearsal.
 - **Phone screens alone:** [join.html?try=av](https://hatapayi.utkukose.com/join.html?try=av&lang=en) shows every activity without a room.
 - **Rehearsal with simulated phones:** `node tools/rehearsal.mjs https://hatapayi.utkukose.com <room code> 40` lets 40 simulated phones join a live room. Simulated answers must never be presented to an audience as real data.

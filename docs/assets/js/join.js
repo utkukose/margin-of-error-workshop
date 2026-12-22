@@ -164,7 +164,7 @@
   function brand() { return el('div.br', [X.t(C.APP.name), ' ', el('b', '±')]); }
   function vForm() {
     const f = J.form, lv = el('div.opts.o2', C.LEVELS.map(function (l) { return btn(f.lvl === l.id ? '.on' : '', X.t(l.t), function () { f.lvl = l.id; keep(); render(); }, { 'aria-pressed': f.lvl === l.id ? 'true' : 'false', style: 'font-size:16px;padding:12px 8px' }); }));
-    const inp = el('input.inp', { maxlength: 20, placeholder: X.ui('namePh'), value: f.name, autocomplete: 'off', 'aria-label': X.ui('name') });
+    const inp = el('input.inp', { maxlength: 20, placeholder: X.ui('namePh'), value: f.name, autocomplete: 'off', 'aria-label': X.ui('name'), oninput: function () { f.name = this.value; } });
     const keep = function () { f.name = inp.value.trim(); };
     const pg = el('div.pg', { role: 'radiogroup', 'aria-label': X.ui('planet') }, planets().map(function (a) { return el('button', { type: 'button', role: 'radio', 'aria-checked': f.av === a ? 'true' : 'false', onclick: function () { keep(); f.av = a; Array.prototype.forEach.call(pg.children, function (b, i) { b.setAttribute('aria-checked', J.pool[i] === a ? 'true' : 'false'); }); } }, D.planet(a)); }));
     page([el('div.rowb', [brand(), langBtn()]), el('h1', X.ui('joinTitle')), J.err ? el('p.warn', J.err) : null,
@@ -217,13 +217,13 @@
         el('dl', [
           row(T('İlk tahmin', 'First estimate'), pct(i)), row(T('Son tahmin', 'Final estimate'), pct(s)), row(T('Yankı\'nın tahmini', 'Estimate of Yankı'), T('%99,9', '99.9%')),
           row(T('Brier puanı (ilk / son)', 'Brier score, first and final'), br(i) + T(' / ', ' / ') + br(s)), row(T('Yankı\'nın Brier puanı', 'Brier score, Yankı'), X.num(0.998, 3)),
-          row(T('Doğru tahmin edilen harf', 'Letters guessed'), c[2] == null ? '–' : c[2] + ' / ' + (C.MSG[X.lang].length - 1)),
+          row(T('Doğru tahmin edilen harf', 'Letters guessed'), c[2] == null ? '–' : c[2] + ' / ' + (c[7] || C.MSG[X.lang].length - 1)),
           row(T('Sinyal avındaki karar', 'Signal hunt'), c[3] === 1 ? T('Yanlış alarm', 'False alarm') : c[3] === 2 ? T('Doğru karar', 'No signal, correct') : '–'), row(T('Denenen analiz sayısı', 'Analyses tried'), c[4] == null ? '–' : X.num(c[4])),
           row(T('Doğru etiketlenen galaksi', 'Correct galaxy labels'), c[5] == null ? '–' : c[5] + ' / 8'),
           row(T('Puan ve sıra', 'Points and rank'), X.num(J.pts) + (J.rank ? '   (' + J.rank + ' / ' + J.n + ')' : ''))]),
         c[6] && c[6].length ? el('div.bd', c[6].map(function (b) { return el('div', [el('b', X.t(C.BADGES[b]) + ': '), X.t(C.BADGE_WHY[b]) + '.']); })) : null,
         el('p.hand', { style: { fontSize: '25px' } }, X.t(C.APP.tagline)),
-        el('p.mut', { style: { fontSize: '13px' } }, X.t(C.APP.title) + '. ' + C.APP.presenter + ', ' + X.t(C.APP.host) + ', ' + X.t(C.APP.date))]),
+        el('p.mut', { style: { fontSize: '13px' } }, [X.t(C.APP.title), el('br'), T('Konuşmacı: ', 'Speaker: ') + C.APP.presenter, el('br'), T('Yer ve tarih: ', 'Place and date: ') + X.t(C.APP.host) + ', ' + X.t(C.APP.date)])]),
       btn('', X.ui('print'), function () { root.print(); }),
       el('a.lnk', { href: 'https://' + C.APP.repo, target: '_blank', rel: 'noopener', style: 'text-align:center' }, C.APP.repo)]);
   }

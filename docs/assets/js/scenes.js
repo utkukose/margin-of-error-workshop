@@ -25,12 +25,21 @@
   U.idLine = function () { return [el('span', C.APP.email), el('span', 'ORCID ' + C.APP.orcid), el('span', C.APP.web)]; };
 
   /* ================= opening ================= */
+  /* The presenter: each post on its own line. */
+  U.who = function () { const p = X.t(C.APP.position), i = p.indexOf(', '); return el('div.who', [el('b', C.APP.presenter), p.slice(0, i), el('br'), p.slice(i + 2), el('br'), U.idLine()]); };
+  /* Place and time of the session. It stands apart from the lines about the presenter. */
+  U.when = function () {
+    const row = function (d, t, name) { return el('p', { 'aria-label': name + ': ' + t.join(', ') }, [X.svg('svg', { viewBox: '0 0 24 24', 'aria-hidden': 'true' }, X.svg('path', { d: d })), el('span', t.map(function (x, i) { return i ? [el('br'), x] : x; }))]); };
+    return el('div.when', [
+      row('M4 6h16v14H4zM4 10.5h16M8.5 3.5V8M15.5 3.5V8', [X.t(C.APP.date)], T('Tarih ve saat', 'Date and time')),
+      row('M12 21.2c4.3-4.3 6.6-7.9 6.6-11.2a6.6 6.6 0 0 0-13.2 0c0 3.3 2.3 6.9 6.6 11.2zM12 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z', X.t(C.APP.host).split(', '), T('Yer', 'Place'))]);
+  };
   SC.kapak = { bleed: true, view: function (v) {
     X.put(v, el('div.cover', [D.night({}), el('div.tx.now', [
-      el('h1', { style: X.lang === 'en' ? { fontSize: '8.3rem', whiteSpace: 'nowrap', lineHeight: 1.1 } : {} }, X.t(C.APP.name)), el('div', { style: { width: X.lang === 'en' ? '55rem' : '43rem', margin: '-.6rem 0 0 .4rem' } }, D.under('now')),
-      el('p.sub', X.t(C.APP.title)), el('p.hand.tag', { style: X.lang === 'en' ? { fontSize: '2.5rem', whiteSpace: 'nowrap' } : {} }, X.t(C.APP.tagline)),
+      el('h1' + (X.lang === 'en' ? '.en' : ''), X.t(C.APP.name)), el('div', { style: { width: X.lang === 'en' ? '55rem' : '43rem', maxWidth: '96%', margin: '-.6rem 0 0 .4rem' } }, D.under('now')),
+      el('p.sub', X.t(C.APP.title)), el('p.hand.tag' + (X.lang === 'en' ? '.en' : ''), X.t(C.APP.tagline)),
       P.coverHint()
-    ]), el('div.who', [el('b', C.APP.presenter), X.t(C.APP.position), el('br'), U.idLine(), el('br'), X.t(C.APP.host) + ', ' + X.t(C.APP.date)]),
+    ]), U.who(), U.when(),
     el('div.logo', el('img', { src: 'assets/img/aiarc-logo.png', alt: 'SDÜ AIARC / YAZEM' }))]));
   } };
 
@@ -194,26 +203,27 @@
     return [P.formula('zinc'), P.formula('onegin'), el('p', T('k, modelin tahmin yaparken geriye doğru baktığı harf sayısıdır. Markov\'un saydığı metinde 8.638 ünlü ve 11.362 ünsüz vardır. Harfler birbirinden bağımsız olsaydı iki oran da 0,432 çıkardı.', 'k is the number of previous letters the model sees. Markov counted 8,638 vowels and 11,362 consonants. Under independence, both ratios would be 0.432.'))];
   } };
 
-  U.tiles = function (msg, shown, ask, fresh) {
-    return el('div.tiles', msg.split('').map(function (c, i) { return el('span' + (i === ask ? '.q' : i >= shown ? '.f' : i === fresh ? '.new' : ''), i < shown ? (c === ' ' ? '␣' : c.toLocaleUpperCase(X.lang === 'tr' ? 'tr-TR' : 'en')) : i === ask ? '?' : '·'); }));
+  /* Letters are written in capitals by the rules of the language in which the game was played. */
+  U.up = function (c, lang) { return c === ' ' ? '␣' : c.toLocaleUpperCase((lang || X.lang) === 'tr' ? 'tr-TR' : 'en'); };
+  U.tiles = function (msg, shown, ask, fresh, lang) {
+    return el('div.tiles', msg.split('').map(function (c, i) { return el('span' + (i === ask ? '.q' : i >= shown ? '.f' : i === fresh ? '.new' : ''), i < shown ? U.up(c, lang) : i === ask ? '?' : '·'); }));
   };
-  U.up = function (c) { return c === ' ' ? '␣' : c.toLocaleUpperCase(X.lang === 'tr' ? 'tr-TR' : 'en'); };
   SC.oyun = { view: function (v, s) {
     const a = P.act.oyun, lang = a && a.lang || X.lang, msg = C.MSG[lang];
     X.put(v, el('h1', T('Harfleri bu kez siz tahmin edeceksiniz', 'Shannon\'s game')));
     if (s === 0) {
-      X.put(v, el('p.lead', { style: { margin: '1rem 0 3.6rem' } }, T('Sinyalin içindeki mesaj harf harf açılacak. Sıradaki harfi telefonunuzdan tahmin ediniz. Her harf için 9 saniyeniz var ve her doğru tahmin 3 puan kazandırır.', 'The message in the signal arrives letter by letter. Guess the next letter on your phone. There are 9 seconds for each letter, and each correct letter earns 3 points.')), U.tiles(msg, 1, 1), el('div', { style: { marginTop: '3rem' } }, P.startHint()));
+      X.put(v, el('p.lead', { style: { margin: '1rem 0 3.6rem' } }, T('Sinyalin içindeki mesaj harf harf açılacak. Sıradaki harfi telefonunuzdan tahmin ediniz. Her harf için 9 saniyeniz var ve her doğru tahmin 3 puan kazandırır.', 'The message in the signal arrives letter by letter. Guess the next letter on your phone. There are 9 seconds for each letter, and each correct letter earns 3 points.')), U.tiles(msg, 1, 1, -1, lang), el('div', { style: { marginTop: '3rem' } }, P.startHint()));
       return;
     }
     const done = a.status === 'done', k = a.list.length, open = !!P.run;
-    X.put(v, el('div', { style: { margin: '2.6rem 0 2.8rem' } }, U.tiles(msg, done ? msg.length : k + 1, open ? k + 1 : -1, open || done ? -1 : k)));
+    X.put(v, el('div', { style: { margin: '2.6rem 0 2.8rem' } }, U.tiles(msg, done ? msg.length : k + 1, open ? k + 1 : -1, open || done ? -1 : k, lang)));
     if (open) { X.put(v, el('div', { style: { maxWidth: '56rem' } }, P.timerBox())); return; }
     const rows = a.list[k - 1] || [], al = H.Markov.ALPHA[lang], c = {}, ok = msg[k];
     rows.forEach(function (r) { const x = al[r.v.v[0]]; c[x] = (c[x] || 0) + 1; });
     const top = Object.keys(c).sort(function (x, y) { return c[y] - c[x]; }).slice(0, 6), n = rows.length || 1, g = [];
     top.forEach(function (x, i) {
       const W = 460 * c[x] / n;
-      g.push(tx(34, 26 + i * 34, U.up(x), { 'text-anchor': 'middle', class: 'v', 'font-size': 24, 'font-family': 'IBM Plex Mono' }), rc(64, 8 + i * 34, Math.max(3, W), 22, x === ok ? GRN : GR, { rx: 3 }), tx(72 + W, 25 + i * 34, X.pc(c[x] / n), { class: 'v', 'font-size': 16 }));
+      g.push(tx(34, 26 + i * 34, U.up(x, lang), { 'text-anchor': 'middle', class: 'v', 'font-size': 24, 'font-family': 'IBM Plex Mono' }), rc(64, 8 + i * 34, Math.max(3, W), 22, x === ok ? GRN : GR, { rx: 3 }), tx(72 + W, 25 + i * 34, X.pc(c[x] / n), { class: 'v', 'font-size': 16 }));
     });
     X.put(v, el('div.cols', { style: { gridTemplateColumns: '58rem minmax(0,1fr)' } }, [
       done ? el('div.stack', [el('h2', T('Mesaj tamamlandı.', 'The message is complete.')), el('p.lead', T('Harfleri siz mi daha iyi tahmin ettiniz, yoksa yalnızca harf sayarak eğitilen bir model mi?', 'Who predicted better, the room or a model that learned by counting letters? The next screen has the answer.'))]) : ch(58, 21, g, T('Katılımcıların tahminleri', 'Guesses of the room')),
@@ -226,7 +236,7 @@
     const g = [];
     [0, 3, 6, 9].forEach(function (b) { g.push(ln(30, y(b), w - 12, y(b), { stroke: '#DDE4D8' }), tx(22, y(b) + 5, b, { 'text-anchor': 'end' })); });
     g.push(tx(0, 14, T('Bit', 'Surprise (bits)'), { 'font-size': 14 }));
-    r.letters.forEach(function (l, i) { g.push(tx(x(i), h - 16, U.up(l.ch), { 'text-anchor': 'middle', class: 'v', 'font-size': 20, 'font-family': 'IBM Plex Mono' })); });
+    r.letters.forEach(function (l, i) { g.push(tx(x(i), h - 16, U.up(l.ch, lang), { 'text-anchor': 'middle', class: 'v', 'font-size': 20, 'font-family': 'IBM Plex Mono' })); });
     [['model', OCH], ['room', BLUE]].forEach(function (q) {
       g.push(sv('path', { d: U.path(r.letters.map(function (l, i) { return [x(i), y(l[q[0]])]; })), fill: 'none', stroke: q[1], 'stroke-width': 2.4, 'stroke-linejoin': 'round' }));
       r.letters.forEach(function (l, i) { g.push(sv('circle', { cx: x(i), cy: y(l[q[0]]), r: 5.5, fill: q[1], stroke: '#FBFCF8', 'stroke-width': 2 })); });
@@ -234,7 +244,7 @@
     const num = function (t, c, b, k) { return el('div.rule', [el('div.key', el('span', [el('i', { style: { '--k': c } }), el('b', { style: { color: '#17233A' } }, t)])), el('div.rowx', { style: { marginTop: '.5rem' } }, [el('span.mid', X.num(b, 2)), el('span.unit', [T('bit / harf', 'bits per letter'), el('br'), k + ' / ' + n + ' ' + T('harfte ilk tahmin doğru', 'letters with a correct first guess')])])]); };
     const win = r.room < r.model;
     X.put(v, el('h1', T('Sizin tahminleriniz ve modelin tahminleri', 'The room and the counting model')),
-      el('div', { style: { margin: '1.2rem 0 1.6rem' } }, U.say(T('Mesajı çözdüm: "Kapak açıldı." Demek ki bir uzay gemisinin kapağı açılmış!', 'I decoded the message: "Door opened." The door of a spaceship has opened!'), '', s === 0)),
+      el('div', { style: { margin: '1.2rem 0 1.6rem' } }, U.say(lang === X.lang ? T('Mesajı çözdüm: "Kapak açıldı." Demek ki bir uzay gemisinin kapağı açılmış!', 'I decoded the message: "Door opened." The door of a spaceship has opened!') : T('Mesajı çözdüm: "Door opened", yani "Kapak açıldı." Demek ki bir uzay gemisinin kapağı açılmış!', 'I decoded the message: "Kapak açıldı", which means "Door opened." The door of a spaceship has opened!'), '', s === 0)),
       at(1, el('div.cols', { style: { gridTemplateColumns: '58rem minmax(0,1fr)' } }, [ch(58, 27, g, T('Harf başına bit: Katılımcılar ve Markov modeli', 'Surprise per letter: The room and the Markov model')),
         el('div.stack', [num(T('Katılımcılar', 'The room'), BLUE, r.room, r.roomOk), num(T('Markov modeli (son 4 harf)', 'Markov model, last 4 letters'), OCH, r.model, r.modelOk)])])),
       at(2, el('p.lead', { style: { maxWidth: '88rem', marginTop: '1.2rem' } }, win ?

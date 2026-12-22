@@ -9,7 +9,7 @@
 
 **"Üretken Yapay Zeka Çağında İstatistik ve Veri Bilimi" semineri**
 
-**İstatistik Bölümü, Süleyman Demirel Üniversitesi, Isparta, Türkiye**
+**Etkinlik yeri: Süleyman Demirel Üniversitesi, İstatistik Bölümü, Isparta, Türkiye**
 
 *Katılımcıların telefonlarıyla katıldığı canlı ve oyunlaştırılmış bir seminer: Bir yapay zeka aracı, gizemli bir sinyalin kaynağını %99,9 emin olduğunu söyleyerek açıklar. Katılımcılar da bu yanıttaki hata payını kendi verileriyle araştırır.*
 
@@ -161,6 +161,7 @@ Dosyada ad ya da takma ad bulunmaz. Aynı katılımcının farklı etkinliklerde
 
 - **Canlı oturum:** Sunum bilgisayarında [present.html](https://hatapayi.utkukose.com/present.html) sayfasını açınız ve "Canlı oturumu başlat" düğmesine basınız. İkinci ekranda karekod ve oda kodu yer almaktadır. `→`, `Space` ya da `PageDown` tuşuyla ilerleyebilir ve etkinlikleri başlatabilirsiniz. Bu nedenle sunum kumandası da kullanılabilir. `←` tuşu bir adım geri götürür. Fareyle çalışırken ekranın kenarlarındaki düğmelerden yararlanabilirsiniz.
 - **Tuşlar:** `D` ayrıntılı bilgiyi, `K` kaynakları, `Q` karekodu, `H` ise bütün kısayolları açar. `+` süreyi 15 saniye uzatır, `G` etkinliği örnek verilerle doldurur, `L` dili değiştirir, `F` tam ekranı açar, `J` verileri indirir ve `E` oturumu bitirir.
+- **Dil:** Sunumun her aşamasında, üst kısımdaki dil düğmesiyle ya da `L` tuşuyla diğer dile geçilebilir. Dil değiştiğinde aynı ekranda kalınır, açık etkinlik ve toplanan yanıtlar korunur. Telefonların dili bundan etkilenmez, her katılımcı kendi dilini sağ üst köşedeki düğmeyle seçebilir.
 - **Prova:** [present.html?demo=42](https://hatapayi.utkukose.com/present.html?demo=42&lang=tr) sayfasında sunucuya ve telefona gerek kalmadan prova yapılabilir. Prova, kapaktaki düğmeyle ya da `→` tuşuyla başlar.
 - **Telefon ekranları:** [join.html?try=av](https://hatapayi.utkukose.com/join.html?try=av&lang=tr) sayfasında bütün etkinlikler oda açılmadan denenebilir.
 - **Sanal telefonlarla prova:** `node tools/rehearsal.mjs https://hatapayi.utkukose.com <oda kodu> 40` komutu, açık bir odaya 40 sanal telefon ekler. Sanal katılımcıların yanıtları hiçbir zaman gerçek veri gibi sunulmamalıdır.

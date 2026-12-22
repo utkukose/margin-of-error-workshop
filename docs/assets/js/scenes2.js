@@ -376,7 +376,7 @@
     const u = 'https://' + C.APP.repo;
     X.put(v, el('div.cover', [D.night({ open: true }), el('div.tx', [el('h1', { style: { fontSize: '8.4rem' } }, T('Teşekkürler', 'Thank you')), el('p.hand.tag', X.t(C.APP.tagline)), el('p.sub', { style: { fontSize: '1.9rem', maxWidth: '46rem' } }, T('Uygulamaya, kaynaklara ve kodlara bu adresten ulaşabilirsiniz. Sorularınızı yanıtlamaktan memnuniyet duyarım.', 'The application, the references and the code are open. Questions are welcome.')), P.endButton()]),
       el('div', { style: { position: 'absolute', right: '4rem', top: '3.6rem', width: '20rem', background: '#fff', padding: '1rem', borderRadius: '.6rem', textAlign: 'center', color: INK } }, [X.qr(u), el('span', { style: { fontSize: '1.15rem', lineHeight: 1.25, display: 'block', wordBreak: 'normal' } }, [C.APP.repo.split('/').slice(0, 2).join('/') + '/', el('br'), C.APP.repo.split('/')[2]])]),
-      el('div.who', [el('b', C.APP.presenter), X.t(C.APP.position), el('br'), U.idLine()]),
+      U.who(),
       el('div.logo', el('img', { src: 'assets/img/aiarc-logo.png', alt: 'SDÜ AIARC / YAZEM' }))]));
   } };
 })(window);

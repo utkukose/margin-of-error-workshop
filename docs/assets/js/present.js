@@ -318,7 +318,7 @@
       if (v.g === 8) bd.push('goz');
       if (v.i != null && v.s != null && v.s < v.i) bd.push('guncel');
       if (v.s != null && v.s <= 10) bd.push('isabet');
-      o[id] = [v.i, v.s, v.h, v.d, v.t, v.g, bd];
+      o[id] = [v.i, v.s, v.h, v.d, v.t, v.g, bd, h ? C.MSG[P.act.oyun.lang].length - 1 : null];
     });
     P.finalCards = o;
     return o;
@@ -326,7 +326,10 @@
   P.finals = finals;
 
   /* ---------- frame ---------- */
-  let topEl, infEl, saveEl, endEl, progEl, viewEl, stageEl, backEl, nextEl, still = null;
+  let topEl, infEl, langEls = [], saveEl, endEl, progEl, viewEl, stageEl, backEl, nextEl, still = null;
+  /* The other language on the same screen: scene, step, open activity and answers stay as they are. */
+  function flip() { closeOver(); X.setLang(X.lang === 'tr' ? 'en' : 'tr'); }
+  function langButton(cls) { return el('button.' + cls, { type: 'button', onclick: function () { this.blur(); flip(); } }); }
   function edge(cls, d, f) {
     return el('button.edge.' + cls, { type: 'button', tabindex: -1, onclick: function () { this.blur(); f(); } }, X.svg('svg', { viewBox: '0 0 10 16', 'aria-hidden': 'true' }, X.svg('path', { d: d })));
   }
@@ -334,9 +337,10 @@
     X.clear(app);
     saveEl = el('button.tb', { type: 'button', onclick: function () { this.blur(); saveFile(); } }, [X.svg('svg', { viewBox: '0 0 16 16', 'aria-hidden': 'true' }, X.svg('path', { d: 'M8 2v8M4.5 7 8 10.5 11.5 7M2.5 13.5h11' })), 'JSON']);
     endEl = el('button.tb', { type: 'button', onclick: function () { this.blur(); endSession(); } });
-    topEl = el('div.top', [infEl = el('div.inf'), saveEl, endEl]); progEl = el('nav.prog', { 'aria-label': X.t(L('Akış', 'Flow')) }); viewEl = el('main.view');
+    langEls = [langButton('tb'), langButton('lgf')];
+    topEl = el('div.top', [infEl = el('div.inf'), langEls[0], saveEl, endEl]); progEl = el('nav.prog'); viewEl = el('main.view');
     backEl = edge('l', 'M8 1 2 8l6 7', prev); nextEl = edge('r', 'M2 1l6 7-6 7', next);
-    stageEl = el('div.stage' + (P.sample ? '.smp' : ''), [topEl, viewEl, progEl, backEl, nextEl]);
+    stageEl = el('div.stage' + (P.sample ? '.smp' : ''), [topEl, viewEl, progEl, backEl, nextEl, langEls[1]]);
     app.appendChild(stageEl);
     mouse(8000);
   }
@@ -353,6 +357,7 @@
   function top() {
     if (!topEl) return;
     X.clear(infEl);
+    langEls.forEach(function (b) { b.textContent = X.lang === 'tr' ? 'EN' : 'TR'; b.title = X.ui('other') + ' (L)'; b.setAttribute('aria-label', X.ui('other')); });
     saveEl.title = X.ui('data') + ' (J)'; saveEl.setAttribute('aria-label', X.ui('data'));
     endEl.textContent = X.ui(P.ended ? 'endView' : P.sample ? 'endDemo' : 'end'); endEl.title = endEl.textContent + ' (E)';
     const sc = cur(), s = P.ended ? ['done', X.ui('ended')] : P.sample ? ['sample', X.ui('sample')] : P.conn === 'online' ? ['', X.ui('live')] : P.conn === 'reconnecting' ? ['off', X.ui('re')] : ['off', X.ui('off')];
@@ -370,6 +375,7 @@
   }
   function prog() {
     X.clear(progEl);
+    progEl.setAttribute('aria-label', X.t(L('Akış', 'Flow')));
     [[backEl, 'prev', '←'], [nextEl, 'next', '→']].forEach(function (b) { const t = X.ui(b[1]) + ' (' + b[2] + ')'; b[0].title = t; b[0].setAttribute('aria-label', t); });
     backEl.hidden = P.i === 0;
     nextEl.hidden = P.i === P.scenes.length - 1 && P.step >= cur().steps;
@@ -505,7 +511,8 @@
         has ? el('button.btn.p', { id: 'data', type: 'button', onclick: saveFile }, X.ui('data')) : null,
         el('p.small', { style: { color: '#C9D2EE', maxWidth: '44rem' } }, X.ui(has ? 'dataNote' : 'dataNone')),
         el('button.btn', { id: 'screens', type: 'button', onclick: function () { P.started = true; P.page = 'run'; frame(); render(true); } }, X.ui('toScreens')),
-        el('button.btn', { id: 'home', type: 'button', onclick: toStart }, X.ui('toStart'))
+        el('button.btn', { id: 'home', type: 'button', onclick: toStart }, X.ui('toStart')),
+        el('button.btn', { type: 'button', onclick: flip }, X.ui('other'))
       ])])]));
   }
   /* The last screen has no top bar, so it carries the button itself. */
@@ -520,8 +527,9 @@
   }
 
   document.addEventListener('keydown', function (e) {
-    if (!P.started || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
     const k = e.key;
+    if (!P.started) { if (k === 'l' || k === 'L') flip(); return; }
     if (k === 'Escape') { closeOver(); if (P.deepOpen) { P.deepOpen = false; render(true); } return; }
     if (k === 'ArrowRight' && e.shiftKey) { go(P.i + 1); e.preventDefault(); return; }
     if (k === 'ArrowLeft' && e.shiftKey) { go(P.i - 1); e.preventDefault(); return; }
@@ -536,7 +544,7 @@
     else if (c === '+' || c === '=') { if (P.timer && P.run) { P.timer.ends += 15000; P.timer.total += 15000; if (P.live) P.live.send({ t: 'timer', id: P.run.id, phase: 'open', left: (P.timer.ends - Date.now()) / 1000, total: P.timer.total / 1000 }); } }
     else if (c === 'g') { const sc = cur(); if (sc.act) { if (P.run) { P.run = null; P.timer = null; push('b-' + sc.id, 'x', { a: 'bekle' }); } fill(sc.id); P.step = Math.max(P.step, Math.min(2, sc.steps)); render(); } }
     else if (c === 'a') { X.hideNames = !X.hideNames; render(true); }
-    else if (c === 'l') X.setLang(X.lang === 'tr' ? 'en' : 'tr');
+    else if (c === 'l') flip();
     else if (c === 'm') X.mute();
     else if (c === 'f') { if (document.fullscreenElement) document.exitFullscreen(); else if (document.documentElement.requestFullscreen) document.documentElement.requestFullscreen(); }
     else if (c === 'e') endSession();
@@ -547,14 +555,18 @@
     if (!P.started || P.over || e.target.closest('button,a,input,.prog,.deep,.nav')) return;
     if (TOUCH) { if (e.clientX < innerWidth * 0.25) prev(); else next(); }
   });
-  document.addEventListener('hp:lang', function () { if (P.started) render(true); else if (P.page === 'end') endScreen(); else goScreen(); });
+  document.addEventListener('hp:lang', function () { if (P.started) render(true); else if (P.page === 'end') endScreen(); else goScreen(); if (P.page !== 'start') warm(); });
 
   /* ---------- start ---------- */
   function begin() {
     P.started = true; P.page = 'run'; P.t0 = Date.now();
     frame();
-    setTimeout(function () { P.modelFor(X.lang); }, 300);
+    warm();
     setTimeout(function () { H.Galaxy.catalogue(function (c) { P.cat = c; }); }, 900);
+  }
+  /* The letter models of the language on the screen are prepared before they are needed. */
+  function warm() {
+    setTimeout(function () { P.modelFor(X.lang); }, 300);
     setTimeout(function () { P.heldFor(X.lang); }, 1600);
   }
   P.demo = function (n) {
@@ -581,7 +593,7 @@
         z && z.text && !(ok && s.room === z.room) ? el('button.btn', { id: 'last', onclick: function () { X.download(z.name, z.text); } }, X.ui('last') + ': ' + X.ui('room') + ' ' + z.room) : null,
         el('button.btn', { id: 'demo', onclick: function () { P.demo(); } }, X.ui('demo')),
         el('p.small', { style: { color: '#C9D2EE', maxWidth: '44rem' } }, X.ui('demoHint')),
-        el('button.btn', { onclick: function () { X.setLang(X.lang === 'tr' ? 'en' : 'tr'); } }, X.lang === 'tr' ? 'English' : 'Türkçe')
+        el('button.btn', { type: 'button', onclick: flip }, X.ui('other'))
       ])])]));
   }
   H.boot = function () {
